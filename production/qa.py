@@ -251,11 +251,19 @@ def lock_picture(directory, decision_file):
             or not decision["reviewer"]
             or not all(decision[k].strip() for k in ("shape","surface","cut"))):
         raise ValueError("Art and picture decisions must cite the current review and include observations")
+    if "reference_lock" in source:
+        from .reference_first import validated_look_review
+
+        look_review_sha256 = validated_look_review(root,build,source)
+        if decision.get("look_review_sha256") != look_review_sha256:
+            raise ValueError("The art decision must cite the current look comparison")
     lock = {"schema":"image2scene.cinematic-picture-lock/1","build_sha256":build["build_sha256"],
             "review_sha256":decision["review_sha256"],"reviewer":decision["reviewer"],
             "notes":{k:decision[k] for k in ("shape","surface","cut")},
             "shots":[{"id":s["id"],"start_frame":s["start_frame"],"frame_count":s["frame_count"]}
                      for s in source["shots"]],
             "gates":dict(report["gates"],Shape="VERIFIED",Surface="VERIFIED")}
+    if "reference_lock" in source:
+        lock["look_review_sha256"] = look_review_sha256
     (root/"qa/picture_lock.json").write_bytes(json_bytes(lock))
     return lock

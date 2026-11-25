@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from movie2scene.weave_facade import _point_gl, _shape_bound, _srgb_hex, _tuple, _weave_shape
 from .context import ROOT, digest, hash_file, identifier, json_bytes, number, plan, project_path, tool_versions, vector
-from .recipes import RECIPES
+from .recipes import RECIPES, pine_canopies, understory_plants
 from .timeline import bake
 
 INDEX = ROOT / "rag_library/multimodal_rag_index.json"
@@ -50,6 +50,15 @@ def assemble(project):
     materials = _materials(doc["materials"])
     objects, parts = {}, []
     picks = set()
+    fx = doc.get("look_fx",{})
+    canopies = fx.get("pine_canopies",[])
+    if len(canopies) != len(set(canopies)) or any(
+        doc["objects"].get(oid,{}).get("recipe_id") != "biome.clustered_pines" for oid in canopies
+    ):
+        raise ValueError("Pine canopies require unique clustered pine owners")
+    understory = fx.get("understory")
+    if understory and doc["objects"].get(understory["owner"],{}).get("category") != "terrain":
+        raise ValueError("Understory requires a terrain owner")
 
     def pick(name):
         code = int(sha256(name.encode()).hexdigest()[:6], 16)
@@ -73,19 +82,25 @@ def assemble(project):
         local = []
         used = set()
 
-        def add(name, slot, shape, collision=True):
+        def emit(name, material_id, shape, collision):
             identifier(name)
-            material_id = obj["materials"].get(slot)
             if material_id not in materials:
-                raise ValueError(f"{oid}.{name}: missing material for slot {slot}")
-            used.add(slot)
+                raise ValueError(f"{oid}.{name}: missing material {material_id}")
             part_id = f"{oid}.{name}"
             local.append({"id": part_id, "owner": oid, "object_pick": object_pick,
                           "part_pick": pick(part_id), "origin": origin, "shape": shape,
                           "slot": materials[material_id]["slot"], "material": material_id,
                           "collision": collision})
 
+        def add(name, slot, shape, collision=True):
+            used.add(slot)
+            emit(name,obj["materials"].get(slot),shape,collision)
+
+        if oid in canopies:
+            create = pine_canopies
         sockets = create(add, obj["params"], Random(f"{doc['seed']}:{oid}"))
+        if understory and understory["owner"] == oid:
+            understory_plants(emit,understory,Random(f"{doc['seed']}:{oid}:understory"))
         if used != obj["materials"].keys():
             raise ValueError(f"{oid}: unexpected material slot")
         physical = [{"id": p["id"], "origin": p["origin"], "shape": p["shape"]}
@@ -152,6 +167,37 @@ def merge(commands):
     return commands[0] if len(commands) == 1 else "merge(" + ",\n".join(commands) + ")"
 
 
+def resolve_look_fx(doc, compiled):
+    src=doc.get("look_fx")
+    if not src:
+        return None
+    wet=[0]*24
+    for name, amount in src.get("wet_materials",{}).items():
+        wet[compiled["materials"][name]["slot"]]=number(amount,name,0,1)
+    result={"wet_slots":wet,"dust_fraction":number(src.get("dust_fraction",0),"dust fraction",0,1)}
+    if cloud:=src.get("cloud"):
+        result["cloud"]={"amount":number(cloud["amount"],"cloud amount",0,.7),
+                         "period_s":number(cloud["period_s"],"cloud period",.25,120),
+                         "phase":number(cloud.get("phase",0),"cloud phase",-12,12)}
+    if ref:=src.get("reflection"):
+        oid=ref["surface_id"]
+        surface=next((p for p in compiled["parts"] if p["id"]==f"{oid}.Water"),None)
+        if surface is None:
+            raise ValueError("Planar reflection must bind to a procedural water part")
+        result["reflection"]={"plane_cm":compiled["objects"][oid]["sockets"]["water"][2],
+                             "slot":surface["slot"],"strength":number(ref["strength"],"reflection strength",0,1)}
+    if volume:=src.get("volume"):
+        if volume["kind"] not in {"mist","smoke"}:
+            raise ValueError("Atmospheric volume kind must be mist or smoke")
+        result["volume"]={"kind":volume["kind"],
+            "center_cm":vector(volume["center_cm"],"volume center"),
+            "extent_cm":vector(volume["extent_cm"],"volume extent",1,8000),
+            "flow_cm_per_s":vector(volume["flow_cm_per_s"],"volume flow",-400,400),
+            "color_linear":vector(volume["color_linear"],"volume color",0,1),
+            "density":number(volume["density"],"volume density",0,4)}
+    return result
+
+
 def preview(project, compiled, timeline, build_id, path):
     from pipeline.map_scene_builder import emit_standalone_webgl2_html
 
@@ -188,11 +234,14 @@ def preview(project, compiled, timeline, build_id, path):
         number(weather[key],key,0,hi)
     for point in weather["shelter_box_cm"]:
         vector(point,"shelter box")
+    look_fx = resolve_look_fx(doc,compiled)
+    understory_owner=doc.get("look_fx",{}).get("understory",{}).get("owner")
     emit_standalone_webgl2_html(scene, calib, path, weave_facade={
         "source_sha256":build_id,"seed":doc["seed"],"parts":compiled["parts"],
         "cinema":{"timeline":timeline,"weather":weather,"practical":practical,
-                  "moving":moving,
-                  "sway":[name for name,obj in compiled["objects"].items() if obj["category"]=="vegetation"],
+                  "moving":moving,"look_fx":look_fx,
+                  "sway":[name for name,obj in compiled["objects"].items()
+                          if obj["category"]=="vegetation" or name==understory_owner],
                   "water_radius_cm":doc["objects"].get(doc["action"].get("droplet",{}).get("basin"),{}).get("params",{}).get("radius",0)},
     })
 

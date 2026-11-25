@@ -126,14 +126,31 @@ def probe_master(path, source, timeline, audio):
             "audio_cue_checks":cue_checks}
 
 
-def render_master(directory, channel):
-    root,build,source,timeline = load_build(directory)
+def master_evidence(root, build, source, review_cut):
     review = validated_review(root,build)
+    evidence = {"review_sha256":hash_file(root/"qa/review.json")}
+    if "reference_lock" in source:
+        from .reference_first import validated_look_review
+
+        evidence["look_review_sha256"] = validated_look_review(root,build,source)
+    if review_cut:
+        return review, review["gates"], evidence
+
     lock_file = root/"qa/picture_lock.json"
     lock = read_json(lock_file)
-    if (lock["build_sha256"] != build["build_sha256"] or lock["review_sha256"] != hash_file(root/"qa/review.json")
-        or lock["gates"]["Shape"] != "VERIFIED" or lock["gates"]["Surface"] != "VERIFIED"):
+    if (lock["build_sha256"] != build["build_sha256"] or lock["review_sha256"] != evidence["review_sha256"]
+            or lock["gates"]["Shape"] != "VERIFIED" or lock["gates"]["Surface"] != "VERIFIED"):
         raise ValueError("Current multi-view and cut decisions are required for the master")
+    if lock.get("look_review_sha256") != evidence.get("look_review_sha256"):
+        raise ValueError("Look review changed after picture lock")
+    evidence["picture_lock_sha256"] = hash_file(lock_file)
+    return review, lock["gates"], evidence
+
+
+def render_master(directory, channel, review_cut=False):
+    root,build,source,timeline = load_build(directory)
+    review,gates,evidence = master_evidence(root,build,source,review_cut)
+    destination = root/"review_cut" if review_cut else root
     ffmpeg = tool("ffmpeg")
     tool("ffprobe")
     size = source["profile"]["size"]
@@ -170,27 +187,36 @@ def render_master(directory, channel):
         shutil.copyfile(temp/f"frame_{hero:05}.png",temp/"detail_4k.png")
         (temp/"frames.json").write_bytes(json_bytes({"build_sha256":build["build_sha256"],"frames":records}))
         files = ["master.mp4","soundtrack.wav","opening_4k.png","detail_4k.png","frames.json"]
-        gates = lock["gates"]
+        release_status = "MASTER_VALIDATED_GATES_OPEN"
+        if review_cut:
+            release_status = "REVIEW_CUT"
+        elif all(s in ("VERIFIED","N/A - Static Scene") for s in gates.values()):
+            release_status = "VERIFIED_PILOT_SCOPE"
         result = {"schema":"image2scene.cinematic-master/1","build_sha256":build["build_sha256"],
-                  "source_sha256":build["source_sha256"],"picture_lock_sha256":hash_file(lock_file),"gates":gates,
-                  "release_status":"VERIFIED_PILOT_SCOPE" if all(s in ("VERIFIED","N/A - Static Scene") for s in gates.values())
-                                   else "MASTER_VALIDATED_GATES_OPEN",
+                  "source_sha256":build["source_sha256"],**evidence,"gates":gates,"release_status":release_status,
                   "scope":"Fixed-time WebGL2 master; authored Weave context; native export is rest pose geometry",
                   "files":{name:hash_file(temp/name) for name in files},"media":metadata,"audio":audio,
                   "preview":review["preview"],"capture":{"browser":browser,"seconds":elapsed,
                     "encoding_seconds":perf_counter()-encode_start,"detail_frame":hero}}
         (temp/"master.json").write_bytes(json_bytes(result))
+        destination.mkdir(exist_ok=True)
         for name in [*files,"master.json"]:
-            (temp/name).replace(root/name)
+            (temp/name).replace(destination/name)
     return result
 
 
-def verify_master(directory):
+def verify_master(directory, review_cut=False):
     root,build,source,timeline = load_build(directory)
-    validated_review(root,build)
-    report = read_json(root/"master.json")
-    if report["build_sha256"] != build["build_sha256"] or report["picture_lock_sha256"] != hash_file(root/"qa/picture_lock.json"):
-        raise ValueError("Master or picture lock is stale")
+    _,_,evidence = master_evidence(root,build,source,review_cut)
+    destination = root/"review_cut" if review_cut else root
+    report = read_json(destination/"master.json")
+    if report["build_sha256"] != build["build_sha256"] or (report["release_status"]=="REVIEW_CUT") != review_cut:
+        raise ValueError("Master or review cut is stale")
+    for key, expected in evidence.items():
+        if not review_cut and key=="review_sha256" and "look_review_sha256" not in evidence:
+            continue  # Older authored masters cite the review through their picture-lock hash.
+        if report.get(key) != expected:
+            raise ValueError(f"Master evidence is stale: {key}")
     for name, sha in report["files"].items():
-        checked_file(root,name,sha)
-    return probe_master(root/"master.mp4",source,timeline,report["audio"])
+        checked_file(destination,name,sha)
+    return probe_master(destination/"master.mp4",source,timeline,report["audio"])

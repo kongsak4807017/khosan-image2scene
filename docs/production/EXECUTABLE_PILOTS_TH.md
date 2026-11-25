@@ -16,7 +16,7 @@ python -B -m production review workspace/runs/rain_porch --browser-channel chrom
 
 เปิด `scene.html` เพื่อดูหลายมุม เล่นช็อตหรือเลื่อนเฟรม `scene.weave` แสดง geometry และแสงตั้งต้นที่ rest pose ใน native Weave ส่วนช็อต motion, water, rain และ final color เป็นขอบเขตของ cinematic WebGL2 runtime ที่ใช้ context เดียวกัน
 
-- `production_plan.json` เก็บ 16 ชนิดของงาน พร้อม job fingerprint, scope และ dependency
+- `production_plan.json` เก็บ 17 ชนิดของงาน พร้อม job fingerprint, scope และ dependency
 - `build.json` เก็บ hash ของ source, renderer และผล build รวม geometry/collider และ socket รายวัตถุ
 - `timeline.json` เก็บสถานะเฟรม คิวเสียง จังหวะชน และข้อมูลสำหรับ seek
 - `qa/multi_view.jpg`, `qa/time_strip.jpg` และ ID pass ใช้ตรวจแบบหลายมุมและตามวัตถุในช็อต

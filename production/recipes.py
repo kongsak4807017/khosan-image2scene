@@ -243,6 +243,60 @@ def pines(add, p, rng):
     return {}
 
 
+def pine_canopies(add, p, rng):
+    """Build split, tapered branches and curved needle sprays in world units."""
+    for index in range(int(p["count"])):
+        x = rng.uniform(-p["area_x"]/2,p["area_x"]/2)
+        y = rng.uniform(-p["area_y"]/2,p["area_y"]/2)
+        h = p["height"]*rng.uniform(.73,1.22)
+        lean = rng.uniform(-.044,.044)*h
+        trunk = tube([(x,y,-2),(x+lean*.34,y,h*.48),(x+lean,y,h)],
+                     [h*.017,h*.0085,h*.001],9)
+        add(f"CrownTrunk{index}", "bark", trunk,False)
+        yaw = rng.uniform(0,2*pi)
+        for band in range(9):
+            height = .32+.073*band
+            center = (x+lean*height,y,h*height)
+            parts = {"bark": ([],[]), "leaf": ([],[]), "young": ([],[])}
+
+            def extend(slot, shape):
+                points, faces = parts[slot]
+                offset = len(points)
+                points.extend(shape["points"])
+                faces.extend(tuple(i+offset for i in face) for face in shape["faces"])
+
+            for arm in range(5):
+                a = yaw+band*2.4+arm*2*pi/5+rng.uniform(-.24,.24)
+                dx,dy = cos(a),sin(a)
+                reach = h*(1-height)*.34*rng.uniform(.61,1.19)
+                mid = (center[0]+.61*reach*dx,center[1]+.61*reach*dy,center[2]-reach*.09)
+                tip = (center[0]+reach*dx,center[1]+reach*dy,center[2]+reach*.12)
+                extend("bark",tube([center,mid,tip],[reach*.035,reach*.019,reach*.004],5))
+                for along in (.32,.52,.72,.92):
+                    for side in (-1,1):
+                        span = reach*(1.16-along)*rng.uniform(.55,.90)
+                        a_leaf = a+side*rng.uniform(.68,1.13)
+                        ux,uy = cos(a_leaf),sin(a_leaf)
+                        ox = center[0]+reach*along*dx
+                        oy = center[1]+reach*along*dy
+                        oz = center[2]+reach*(along**3-.48*along)*.16
+                        vertices = []
+                        for t,width_scale in ((0,.045),(.44,.24),(.78,.155),(1,.005)):
+                            width = span*width_scale
+                            arc = span*(.22*sin(pi*t)+.13*t)
+                            px,py,pz = ox+span*t*ux,oy+span*t*uy,oz+arc
+                            vertices.extend(((px+uy*width,py-ux*width,pz-width*.2),
+                                             (px,py,pz+width*.62),
+                                             (px-uy*width,py+ux*width,pz-width*.2)))
+                        faces = [(i,i+1,i+4,i+3) for i in (0,1,3,4,6,7)]
+                        shade = "young" if (band+arm+index)%7==0 else "leaf"
+                        extend(shade,cage(vertices,faces))
+            for slot,(points,faces) in parts.items():
+                if points:
+                    add(f"Crown{index}_{band}_{slot}",slot,cage(points,faces),False)
+    return {}
+
+
 def arcade(add, p, _rng):
     r, h, d, w=p["radius"],p["spring"],p["depth"],p["trim"]
     for side in (-1,1):
@@ -275,3 +329,46 @@ RECIPES = {
     "biome.clustered_pines": ("vegetation",pines,{"count":(1,26),"area_x":(10,3000),"area_y":(10,6500),"height":(100,1400)}),
     "arch.stone_arcade": ("structure",arcade,{"radius":(45,225),"spring":(75,320),"depth":(20,150),"trim":(14,65)}),
 }
+
+
+def understory_plants(emit, spec, rng):
+    """Scatter rooted curved leaves from the authored clear ground zones."""
+    from .context import number, vector
+
+    count=spec["count"]
+    if type(count) is not int or not 1 <= count <= 160:
+        raise ValueError("Understory count must be 1..160 plants")
+    zones=[]
+    for bounds in spec["zones_cm"]:
+        lo=vector(bounds[0],"understory minimum")
+        hi=vector(bounds[1],"understory maximum")
+        if not all(a<b for a,b in zip(lo[:2],hi[:2])) or lo[2]!=hi[2]:
+            raise ValueError("Understory zones must describe level ground patches")
+        zones.append((lo,hi))
+    if not zones:
+        raise ValueError("Provide at least one clear ground patch for understory")
+    height=number(spec["height_cm"],"understory height",3,120)
+    for j in range(count):
+        lo,hi=zones[j%len(zones)]
+        x,y,z = rng.uniform(lo[0],hi[0]),rng.uniform(lo[1],hi[1]),lo[2]
+        foliage=spec["materials"][j%len(spec["materials"])]
+        points,faces=[],[]
+        for leaf in range(7):
+            offset=len(points)
+            angle=leaf*2*pi/7+rng.uniform(-.37,.37)
+            ux,uy=cos(angle),sin(angle)
+            span=height*rng.uniform(.64,1.31)
+            rise=height*rng.uniform(.27,.83)
+            for i in range(6):
+                q=i/5
+                reach=span*q
+                lift=rise*sin(pi*q*.78)+rise*.27*q
+                width=max(.12,span*.14*sin(pi*q)**.8)
+                points.extend(((x+ux*reach+uy*width,y+uy*reach-ux*width,z+lift),
+                               (x+ux*reach,y+uy*reach,z+lift+width*.43),
+                               (x+ux*reach-uy*width,y+uy*reach+ux*width,z+lift)))
+            for i in range(5):
+                for edge in (0,1):
+                    a=offset+i*3+edge
+                    faces.append((a,a+1,a+4,a+3))
+        emit(f"CrownGround{j:03}",foliage,cage(points,faces),False)

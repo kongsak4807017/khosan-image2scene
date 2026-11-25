@@ -2,7 +2,7 @@
 
 ชุดตั้งต้นสำหรับสร้าง location แบบ **Procedural 3D จาก Oriverse Weave** บนเครื่องใหม่ เริ่มจากฉากตัวอย่างที่ระบุมิติไว้ใน object plan แล้ว build เป็น `.weave.json`, `.weave` และ WebGL2 preview ที่ใช้ geometry เดียวกัน
 
-[แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
+[จากแปลนสู่ภาพอ้างอิงและฉาก Weave](docs/production/REFERENCE_FIRST_TH.md) · [แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
 
 ## ฉากนำร่องสำหรับงานผลิต
 
@@ -13,7 +13,7 @@ Rain Porch ใช้สองช็อตสำหรับตรวจแสง
 ใช้ Git, Python 3.12 และ Chrome หรือ Edge ที่เปิด WebGL2 ได้ ผลทดสอบของชุดตั้งต้นใช้ Python 3.12.10 บน Windows และ Chrome คำสั่งด้านล่างรันจาก PowerShell
 
 ~~~powershell
-git clone https://github.com/kongsak4807017/khosan-image2scene.git
+git clone --branch production/reference-first https://github.com/kongsak4807017/khosan-image2scene.git
 Set-Location khosan-image2scene
 python -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
@@ -33,8 +33,8 @@ $py = '.\.venv\Scripts\python.exe'
 ## เปิดโปรเจกต์จริง
 
 1. อ่าน `AGENTS.md` และทำสำเนา [แบบฟอร์มเปิดกอง](projects/_template/project_brief.md) ไปที่ `projects/<project_id>/project_brief.md` กำหนดเรื่อง สถานที่ รูปแบบภาพ และฉากนำร่อง
-2. ให้ฝ่ายภาพอ้างอิงและเขียนแบบลง `source_id`, hash, สิทธิ์ สเกล และส่วนที่ออกแบบ ตาม [การรับหลักฐานจากวิดีโอ](docs/production/VIDEO_EVIDENCE_TH.md) วิดีโอและเสียงจริงเก็บใน `workspace/inputs/` หรือพื้นที่เก็บสื่อของโปรเจกต์ และใช้ manifest ชี้กลับถึงไฟล์
-3. ทำ blueprint, shot plan และ object plan ให้มี `set_id`, `object_id` และ `shot_id` ที่เชื่อมกัน ใช้ `training_lodge.object-plan.json` ดูรูปแบบสำหรับ recipe อาคาร 6 ประเภทที่ compiler ตัวนี้รองรับ
+2. ทำ blueprint และกล้องตั้งต้นด้วย `set_id`, `object_id` และ `shot_id` เมื่อออกแบบสถานที่ใหม่ให้จับ clay view จากแบบ ส่งเข้าเครื่องมือสร้างภาพและผูกหลักฐานด้วย [ขั้นตอนจากแปลนสู่ภาพอ้างอิง](docs/production/REFERENCE_FIRST_TH.md)
+3. ทำ object plan จากตำแหน่งและมิติที่มีแหล่งที่มา ถ้ามีวิดีโอจริงให้ลง `source_id`, hash, สิทธิ์ สเกล และเฟรมตาม [ขั้นตอนรับวิดีโอ](docs/production/VIDEO_EVIDENCE_TH.md) วิดีโอและเสียงจริงเก็บใน `workspace/inputs/` หรือพื้นที่เก็บสื่อของโปรเจกต์และให้ manifest ชี้กลับถึงไฟล์
 4. ให้แต่ละฝ่ายส่ง build และหลักฐานตามสัญญา Harness ไฟล์ JSON เป็นข้อกำหนดลำดับงานและใบส่งต่อ สถานะอัตโนมัติข้ามทั้งกองเป็นงานในแผนพัฒนา
 5. ใช้ภาพจริงจาก target renderer ประกอบการรับงาน โดยเก็บผลคุณภาพ 4K และสมรรถนะ preview แยกตามเครื่องและ profile
 
@@ -43,7 +43,7 @@ $py = '.\.venv\Scripts\python.exe'
 | ส่วน | งานที่ใช้ต่อ |
 |---|---|
 | `AGENTS.md`, `docs/production/` และ `projects/_template/` | เปิดกอง แบ่งความรับผิดชอบ และประเมินคุณภาพซ้ำได้ |
-| `movie2scene/` และ `pipeline/` | สร้าง Weave façade, สำรวจเฟรมต้นทาง, ประเมิน camera/multi-view และสร้างรายงานร่วมกับ Harness |
+| `movie2scene/`, `production/` และ `pipeline/` | สร้าง Weave façade และ location, ล็อกแบบกับภาพอ้างอิง, สำรวจวิดีโอและตรวจ multi-view ของงานที่เรนเดอร์จริง |
 | `rag_library/` และ `.agents/skills/art-director-harness/` | สูตร PBR, structure grammar, Weave schema และบทเรียนจากการตรวจ |
 | `tests/`, `movie2scene/tests/` และ object plan ตัวอย่าง | ตรวจ geometry, collider, หน่วย, หลักฐาน, และ regression บนเครื่องใหม่ |
 | `requirements.txt`, `requirements-tested-win-py312.txt` และ `.gitignore` | ติดตั้งซ้ำ อ้างรุ่น dependency และจำกัดไฟล์ที่เข้า Git |

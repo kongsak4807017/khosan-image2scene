@@ -22,11 +22,28 @@ def main():
         p = cmd.add_parser(name)
         p.add_argument("directory",type=Path)
         p.add_argument("--browser-channel",choices=("chrome","msedge","chromium"),default="chrome")
+        if name=="master":
+            p.add_argument("--review-cut",action="store_true",help="Export inspected 4K frames before picture lock")
     p = cmd.add_parser("lock-picture")
     p.add_argument("directory",type=Path)
     p.add_argument("decisions",type=Path)
     p = cmd.add_parser("verify-master")
     p.add_argument("directory",type=Path)
+    p.add_argument("--review-cut",action="store_true")
+    p = cmd.add_parser("prepare-reference")
+    p.add_argument("project",type=Path)
+    p.add_argument("out",type=Path)
+    p.add_argument("--browser-channel",default="chrome")
+    p = cmd.add_parser("record-look")
+    p.add_argument("bundle",type=Path)
+    p.add_argument("regions",type=Path)
+    p.add_argument("--generator",default="ImageGen")
+    p = cmd.add_parser("bind-reference")
+    for name in ("project","bundle","out"):
+        p.add_argument(name,type=Path)
+    p = cmd.add_parser("compare-look")
+    p.add_argument("directory",type=Path)
+    p.add_argument("--browser-channel",default="chrome")
     p = cmd.add_parser("identify")
     for name in ("project", "observations", "out"):
         p.add_argument(name,type=Path)
@@ -52,8 +69,20 @@ def main():
             result = lock_picture(args.directory,args.decisions)
         elif args.action == "master":
             from .master import render_master
-            receipt = render_master(args.directory,args.browser_channel)
+            receipt = render_master(args.directory,args.browser_channel,args.review_cut)
             result = {k:receipt[k] for k in ("build_sha256","release_status","media","capture")}
+        elif args.action == "prepare-reference":
+            from .reference_first import prepare_reference
+            result = prepare_reference(read_project(args.project),args.out,args.browser_channel)
+        elif args.action == "record-look":
+            from .reference_first import record_look
+            result = record_look(args.bundle,args.regions,args.generator)
+        elif args.action == "bind-reference":
+            from .reference_first import bind_references
+            result = {"project":str(bind_references(args.project,args.bundle,args.out))}
+        elif args.action == "compare-look":
+            from .reference_first import compare_look
+            result = compare_look(args.directory,args.browser_channel)
         elif args.action == "identify":
             from .identify import identify
             result = identify(read_project(args.project),args.observations,args.out)
@@ -62,7 +91,7 @@ def main():
             result = survey(args.source,args.images,args.colmap_text,args.scale,args.out)
         else:
             from .master import verify_master
-            result = verify_master(args.directory)
+            result = verify_master(args.directory,args.review_cut)
     except (KeyError,ValueError,OSError,RuntimeError) as error:
         parser.error(str(error))
     print(json.dumps(result,indent=2,ensure_ascii=False))

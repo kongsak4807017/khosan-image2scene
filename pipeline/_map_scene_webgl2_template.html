@@ -971,6 +971,9 @@ uniform vec4 u_cinePractical, u_cineWater, u_cineShelter;
 uniform vec3 u_cinePracticalRGB;
 uniform vec2 u_cineWeather;
 uniform float u_cineEnabled;
+uniform sampler2D u_rfMirror;
+uniform vec4 u_rfMirrorState;
+uniform float u_rfWet[24];
 uniform float u_rough[24], u_metal[24];
 
 in vec3 v_wp, v_wn, v_op;
@@ -1044,6 +1047,7 @@ void main() {
   float hgt = A.h * 0.48 + B.h * 0.34 + C.h * 0.18;
   float vp = heitzVP(v_wp.xz * 0.28);
 
+  if (u_rfMirrorState.w > .5 && v_wp.y <= u_rfMirrorState.x + .0018) discard;
   int idx = clamp(v_mat, 0, 23);
   vec3 alb = u_palette[idx];
   float gloss = clamp(1.0 - u_rough[idx], 0.04, 0.96);
@@ -1280,6 +1284,7 @@ void main() {
   bool exposed = v_wp.x<u_cineShelter.x || v_wp.x>u_cineShelter.y ||
                  v_wp.z<u_cineShelter.z || v_wp.z>u_cineShelter.w || v_wp.y > 2.7;
   float wet = exposed ? u_cineWeather.x * smoothstep(.25,.92,n0.y) : 0.0;
+  wet = max(wet,u_rfWet[idx]*smoothstep(.25,.91,n0.y)*(.42+.58*ss(.15,.90,B.h)));
   if (v_mat != 14 && v_mat != 18 && v_mat != 23) {
     alb *= 1.0 - wet * 0.33;
     gloss = mix(gloss, .84, wet*.65);
@@ -1333,6 +1338,16 @@ void main() {
     c += skyAmb * ao * fres * (0.04 + 0.18 * gloss);
   }
 
+  if (u_rfWet[idx] > 0.0 && wet > 0.0) {
+    vec3 R = reflect(-V, N);
+    vec3 wetSky = fogColor(vec3(R.x, max(.04, R.y), R.z));
+    c += wetSky * wet * skyVis * (.12 + .88*fres) * (.25 + .75*gloss);
+  }
+  if (u_rfMirrorState.z > 0.0 && v_mat == int(u_rfMirrorState.y+.5)) {
+    vec2 uv = clamp(gl_FragCoord.xy*u_res.zw + (N.xz-n0.xz)*.015,.0,1.0);
+    vec4 reflected = texture(u_rfMirror,uv);
+    c = mix(c,reflected.rgb,u_rfMirrorState.z*reflected.a*(.18+.82*fres));
+  }
   c *= mix(vec3(1.0), vec3(1.02, 1.00, 0.97), calW);
   float fogRate = (v_mat == 19) ? 0.78 : 0.65;
   fragColor = vec4(clamp(applyFog(c, v_wp, fogRate), vec3(0.0), vec3(24.0)), 1.0);
@@ -1485,6 +1500,8 @@ const FS_RAYS = GL_COMMON + `
 uniform sampler2DShadow tSh;
 uniform sampler2D tDp;
 uniform sampler3D tV;
+uniform vec4 u_rfVolume;
+uniform vec3 u_rfVolumeSize, u_rfVolumeFlow, u_rfVolumeColor;
 in vec2 v_uv;
 out vec4 fragColor;
 float linDepth(float d) {
@@ -1502,6 +1519,7 @@ void main() {
   float dt = tm / 18.0;
   float j = ign(gl_FragCoord.xy);
   vec3 acc = vec3(0.0);
+  float volumeIntegral = 0.0;
   vec3 sx = normalize(u_sun.xyz);
   for (int n = 0; n < 18; n++) {
     float t = (float(n) + j) * dt;
@@ -1513,10 +1531,16 @@ void main() {
     vec3 vuvw = clamp((p - u_volMin.xyz) / max(u_volSize.xyz, vec3(1.0)), 0.01, 0.99);
     float skyOpen = texture(tV, vuvw).g;
     acc += exp(-u_skyTop.w * t) * vis * (0.35 + 0.65 * skyOpen);
+    if (u_rfVolume.w > 0.0) {
+      vec3 q = (p-u_rfVolume.xyz-u_rfVolumeFlow*u_cam.w)/max(u_rfVolumeSize,vec3(.01));
+      float noise = .67+.33*sin(q.x*10.2 + q.y*7.7 + u_cam.w*.94)*sin(q.z*12.8-q.y*4.3);
+      volumeIntegral += exp(-dot(q,q)*2.6) * noise * (.27+.57*skyOpen+.16*vis);
+    }
   }
   float mu = max(dot(rd, sx), 0.0);
   float ph = 0.28 + 1.65 * mu * mu * mu;
   vec3 rays = acc * dt * 0.0020 * vec3(1.12, 0.98, 0.78) * ph * u_cfg.y * smoothstep(2.5, 10.0, tm);
+  rays += u_rfVolumeColor * (1.0-exp(-volumeIntegral*dt*u_rfVolume.w));
   fragColor = vec4(min(rays, vec3(1.4)), zl);
 }`;
 
@@ -2545,6 +2569,7 @@ function bindSolidCommon(prog) {
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tSh); gl.uniform1i(gl.getUniformLocation(prog, 'tSh'), 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tDetail); gl.uniform1i(gl.getUniformLocation(prog, 'tD'), 1);
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, tVol); gl.uniform1i(gl.getUniformLocation(prog, 'tV'), 2);
+  gl.uniform1i(gl.getUniformLocation(prog, 'u_rfMirror'), 4);
   gl.uniform1f(gl.getUniformLocation(prog, 'u_shadowRes'), SHADOW_RES);
   gl.uniform4fv(gl.getUniformLocation(prog, 'u_matCalib'), CALIB.matCalib);
   gl.uniform3fv(gl.getUniformLocation(prog, 'u_palette'), palette);
@@ -2584,7 +2609,7 @@ function renderFrame() {
     rx, 0, rz, tanH * asp,
     ux, uy, uz, tanH,
     fx, fy, fz, NEAR,
-    SUN_DIR[0], SUN_DIR[1], SUN_DIR[2], sunInt,
+    SUN_DIR[0], SUN_DIR[1], SUN_DIR[2], sunInt * (isCinema && cine.look_fx ? referenceSunVisibility() : 1),
     W, H, 1 / W, 1 / H,
     expNow, rayStrength, FAR, flags,
     CALIB.skyTop[0], CALIB.skyTop[1], CALIB.skyTop[2], fogDens,
@@ -2624,6 +2649,8 @@ function renderFrame() {
     gl.bindVertexArray(null);
   }
 
+  if (isCinema && !semanticIdPass && cine.look_fx?.reflection) drawReferenceReflection(VP);
+
   // PASS 2: HDR Scene FBO (Tiered Architecture + Instanced Gravel + 42,500+ Curved Leaf Blades + Sky + Motes)
   gl.bindFramebuffer(gl.FRAMEBUFFER, fboScene);
   gl.viewport(0, 0, W, H);
@@ -2637,6 +2664,7 @@ function renderFrame() {
   gl.bindVertexArray(vaoSolid);
   if (isCinema) {
     bindCinemaLook(pSolid);
+    if (cine.look_fx) bindReferenceLook(pSolid);
     drawCinemaParts(pSolid, semanticIdPass && weaveIdMode !== null);
   } else if (SCENE_CFG.weaveFacade && semanticIdPass && weaveIdMode !== null) drawWeaveIds();
   else {
@@ -2666,10 +2694,11 @@ function renderFrame() {
   gl.useProgram(pSky); gl.bindVertexArray(vaoFS); gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.depthFunc(gl.LESS);
 
-  if (!semanticIdPass && activeRound >= 7 && !isCinema) {
+  const dustInstances = isCinema ? Math.floor(nDust * (cine.look_fx?.dust_fraction ?? 0)) : nDust;
+  if (!semanticIdPass && activeRound >= 7 && dustInstances > 0) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(pDust); gl.bindVertexArray(vaoDust);
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, nDust);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, dustInstances);
     gl.disable(gl.BLEND);
   }
   if (isCinema) drawCinemaRain();
@@ -2683,6 +2712,7 @@ function renderFrame() {
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tSh); gl.uniform1i(gl.getUniformLocation(pRays, 'tSh'), 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tDepth); gl.uniform1i(gl.getUniformLocation(pRays, 'tDp'), 1);
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, tVol); gl.uniform1i(gl.getUniformLocation(pRays, 'tV'), 2);
+  if (isCinema && cine.look_fx) bindReferenceAtmosphere();
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 
   gl.bindFramebuffer(gl.FRAMEBUFFER, fboRBlur);

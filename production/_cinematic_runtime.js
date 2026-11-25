@@ -147,7 +147,7 @@ function drawCinemaRain() {
   gl.disable(gl.BLEND);
 }
 
-function seekCinema(frame) {
+function seekCinema(frame, cameraFrame = frame) {
   if (!Number.isInteger(frame) || frame < 0 || frame >= cine.timeline.frame_count)
     throw new RangeError("Frame outside the locked cut");
   cineState = cine.timeline.frames[frame];
@@ -155,12 +155,14 @@ function seekCinema(frame) {
   cineOffsets.clear();
   for (const [name, offset] of Object.entries(cineState.offsets_cm)) cineOffsets.set(name,weavePointToGl(offset));
   renderTimeSec = cineState.time_s;
-  const [x,y,z] = weavePointToGl(cineState.eye_cm);
-  const [tx,ty,tz] = weavePointToGl(cineState.look_cm);
+  const camera = cine.timeline.frames[cameraFrame];
+  if (!camera || !Number.isInteger(cameraFrame)) throw new RangeError("Camera frame outside the locked cut");
+  const [x,y,z] = weavePointToGl(camera.eye_cm);
+  const [tx,ty,tz] = weavePointToGl(camera.look_cm);
   F.cx=x; F.cy=y; F.cz=z; F.flying=false;
   F.yaw=atan2(tx-x,z-tz);
   F.pit=atan2(ty-y,hypot(tx-x,tz-z));
-  F.fov=cineState.fov;
+  F.fov=camera.fov;
   renderFrame();
   return {
     ...cineState, build_sha256: SCENE_CFG.weaveFacade.source_sha256,

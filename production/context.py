@@ -154,6 +154,9 @@ class Project:
             if math.dist(eye, look) < 10 or math.hypot(eye[0] - look[0], eye[1] - look[1]) < 2:
                 raise ValueError(f"{name}: camera target or up vector degeneracy")
             number(view["fov_deg"], name, 15, 90)
+        if doc.get("reference_lock"):
+            from .reference_first import validate_reference_context
+            validate_reference_context(doc,self.root)
         return self
 
     def _verify_claim(self, claim, label):
@@ -168,10 +171,18 @@ class Project:
         anchor = obj["anchor_id"]
         sources = {entry["source_id"] for entry in obj["evidence"].values()}
         sources.add(self.doc["blueprint"]["evidence"][anchor]["source_id"])
-        return {"object": obj, "position_cm": self.doc["blueprint"]["anchors"][anchor],
-                "anchor_evidence": self.doc["blueprint"]["evidence"][anchor],
-                "materials": {v: self.doc["materials"][v] for v in sorted(set(obj["materials"].values()))},
-                "sources": {sid: self.doc["sources"][sid]["sha256"] for sid in sorted(sources)}}
+        inputs = {"object": obj, "position_cm": self.doc["blueprint"]["anchors"][anchor],
+                  "anchor_evidence": self.doc["blueprint"]["evidence"][anchor],
+                  "materials": {v: self.doc["materials"][v] for v in sorted(set(obj["materials"].values()))},
+                  "sources": {sid: self.doc["sources"][sid]["sha256"] for sid in sorted(sources)}}
+        fx = self.doc.get("look_fx",{})
+        if oid in fx.get("pine_canopies",[]):
+            inputs["pine_canopies"] = True
+        understory = fx.get("understory",{})
+        if oid == understory.get("owner"):
+            inputs["understory"] = understory
+            inputs["materials"].update({v: self.doc["materials"][v] for v in understory["materials"]})
+        return inputs
 
 
 def read_project(path):
@@ -215,8 +226,12 @@ def plan(project):
 
     intake = add("intake", project_id, {"profile": doc["profile"], "project_id": project_id})
     story = add("story", project_id, {"story": doc["story"]}, [intake])
-    ref = add("reference", set_id, {"sources": doc["sources"], "art_direction": doc["story"]["look"]}, [story])
-    bp = add("blueprint", set_id, {"blueprint": doc["blueprint"]}, [story, ref])
+    bp = add("blueprint", set_id, {"blueprint": doc["blueprint"]}, [story])
+    from .reference_first import layout_sha256
+
+    structure = add("structure", set_id, {"layout_sha256": layout_sha256(doc)}, [bp])
+    ref = add("reference", set_id, {"sources": doc["sources"], "art_direction": doc["story"]["look"],
+                                   "reference_lock": doc.get("reference_lock")}, [intake, story, bp, structure])
     prev = {}
     for shot in doc["shots"]:
         sid = shot["id"]
@@ -232,7 +247,8 @@ def plan(project):
     captures = []
     for shot in doc["shots"]:
         sid = shot["id"]
-        scene_inputs = {"scene": jobs[scene]["job_key"], "shot": shot}
+        scene_inputs = {"scene": jobs[scene]["job_key"], "shot": shot,
+                        "look_fx": doc.get("look_fx")}
         light = add("lighting", sid, {**scene_inputs, "look": doc["lighting"]}, [ref, scene, prev[sid]])
         motion = add("motion", sid, {**scene_inputs, "actions": doc["action"], "fps": doc["profile"]["fps"]},
                      [story, scene, prev[sid]])
