@@ -1,0 +1,3698 @@
+{
+  "version": "2.1",
+  "embedding_dim": 48,
+  "material_ir_supported": true,
+  "ledger_path": ".agents\\skills\\art-director-harness\\references\\LEARNED_PATTERNS_LEDGER.json",
+  "material_count": 22,
+  "grammar_count": 8,
+  "materials": {
+    "earth.laterite_road.tropical": {
+      "material_uid": "earth.laterite_road.tropical",
+      "category": "Soil/Rock",
+      "tags": [
+        "laterite",
+        "dirt",
+        "road",
+        "soil",
+        "rural",
+        "tropical",
+        "ruts",
+        "earth"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        0
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.16,
+          0.1,
+          0.058
+        ],
+        "albedo_linear_base": [
+          0.28,
+          0.19,
+          0.115
+        ],
+        "albedo_linear_peak": [
+          0.48,
+          0.35,
+          0.22
+        ],
+        "roughness_range": [
+          0.86,
+          0.96
+        ],
+        "metallic": 0.0,
+        "ior": 1.48,
+        "sss": 0.0,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 140.0,
+        "triplanar_scales": [
+          0.12,
+          0.45,
+          1.95,
+          6.8
+        ],
+        "heitz_vp": true,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 sand = mix(vec3(0.28,0.19,0.115), vec3(0.48,0.35,0.22), sat(heitzVP(v_wp.xz*0.28)*1.15)); gloss = 0.06;",
+        "oriverse_weave": "#texture LateriteRoad { albedo: (0.28, 0.19, 0.115); roughness: 0.94; scale_cm: 140.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.28,
+            0.19,
+            0.115,
+            1.0
+          ],
+          "Roughness": 0.94,
+          "Metallic": 0.0,
+          "IOR": 1.48
+        }
+      },
+      "swatch_generator": {
+        "pattern": "granular_earth",
+        "noise_freq": 6.0,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\earth.laterite_road.tropical.png",
+      "visual_embedding": [
+        0.316947,
+        0.311834,
+        0.340744,
+        0.028151,
+        0.000962,
+        0.001693,
+        0.281079,
+        0.316214,
+        0.353691,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.042655,
+        0.0,
+        0.0,
+        0.032786,
+        0.027063,
+        0.046215,
+        0.035658,
+        0.034044,
+        0.03012,
+        0.044846,
+        0.03442,
+        0.132457,
+        0.103438,
+        0.144417,
+        0.114185,
+        0.119595,
+        0.102504,
+        0.140831,
+        0.104623,
+        0.185348,
+        0.097183,
+        -0.057733,
+        0.297071,
+        -0.269145,
+        -0.011142,
+        -0.055526,
+        -0.188386,
+        0.027256,
+        0.017348,
+        0.007314,
+        0.039593,
+        0.034558,
+        0.005745,
+        0.009059,
+        0.028108
+      ],
+      "tokens": [
+        "115",
+        "140",
+        "19",
+        "28",
+        "94",
+        "albedo",
+        "dirt",
+        "earth",
+        "laterite",
+        "laterite_road",
+        "lateriteroad",
+        "road",
+        "rock",
+        "roughness",
+        "rural",
+        "ruts",
+        "scale_cm",
+        "soil",
+        "texture",
+        "tropical"
+      ]
+    },
+    "earth.rainforest_moss_soil": {
+      "material_uid": "earth.rainforest_moss_soil",
+      "category": "Soil/Rock",
+      "tags": [
+        "rainforest",
+        "moss",
+        "soil",
+        "root",
+        "humus",
+        "forest_floor",
+        "biome"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        0
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.055,
+          0.048,
+          0.022
+        ],
+        "albedo_linear_base": [
+          0.16,
+          0.13,
+          0.08
+        ],
+        "albedo_linear_peak": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "roughness_range": [
+          0.85,
+          0.95
+        ],
+        "metallic": 0.0,
+        "ior": 1.45,
+        "sss": 0.05,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 120.0,
+        "triplanar_scales": [
+          0.06,
+          0.24,
+          1.1,
+          4.2
+        ],
+        "heitz_vp": true,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 soil = mix(vec3(0.055,0.048,0.022), vec3(0.14,0.22,0.06), ss(0.45,0.75,vp)); gloss = 0.08;",
+        "oriverse_weave": "#texture RainforestMossSoil { albedo: (0.16, 0.13, 0.08); roughness: 0.92; scale_cm: 120.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.16,
+            0.13,
+            0.08,
+            1.0
+          ],
+          "Roughness": 0.92,
+          "Metallic": 0.0,
+          "IOR": 1.45
+        }
+      },
+      "swatch_generator": {
+        "pattern": "moss_soil",
+        "noise_freq": 5.5,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\earth.rainforest_moss_soil.png",
+      "visual_embedding": [
+        0.295435,
+        0.339331,
+        0.392145,
+        0.026909,
+        0.011005,
+        0.009277,
+        0.255721,
+        0.301968,
+        0.323732,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.044676,
+        0.000935,
+        0.0,
+        0.033636,
+        0.030893,
+        0.043628,
+        0.041945,
+        0.033049,
+        0.029926,
+        0.043712,
+        0.039243,
+        0.122434,
+        0.111575,
+        0.137373,
+        0.124765,
+        0.118613,
+        0.10083,
+        0.132891,
+        0.115091,
+        0.183093,
+        0.108178,
+        -0.07188,
+        0.302765,
+        -0.260916,
+        -0.026216,
+        -0.045609,
+        -0.190133,
+        0.012654,
+        0.011823,
+        0.020108,
+        0.029702,
+        0.015913,
+        0.008847,
+        0.012014,
+        0.012879
+      ],
+      "tokens": [
+        "08",
+        "120",
+        "13",
+        "16",
+        "92",
+        "albedo",
+        "biome",
+        "earth",
+        "forest_floor",
+        "humus",
+        "moss",
+        "rainforest",
+        "rainforest_moss_soil",
+        "rainforestmosssoil",
+        "rock",
+        "root",
+        "roughness",
+        "scale_cm",
+        "soil",
+        "texture"
+      ]
+    },
+    "earth.desert_sand.morroc": {
+      "material_uid": "earth.desert_sand.morroc",
+      "category": "Soil/Rock",
+      "tags": [
+        "desert",
+        "sand",
+        "morroc",
+        "dune",
+        "plaza",
+        "arid",
+        "oasis"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        0
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.36,
+          0.25,
+          0.14
+        ],
+        "albedo_linear_base": [
+          0.58,
+          0.42,
+          0.24
+        ],
+        "albedo_linear_peak": [
+          0.74,
+          0.56,
+          0.34
+        ],
+        "roughness_range": [
+          0.86,
+          0.95
+        ],
+        "metallic": 0.0,
+        "ior": 1.5,
+        "sss": 0.0,
+        "anisotropy": 0.2,
+        "real_world_tile_cm": 180.0,
+        "triplanar_scales": [
+          0.08,
+          0.35,
+          1.4,
+          5.2
+        ],
+        "heitz_vp": true,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 dune = mix(vec3(0.36,0.25,0.14), vec3(0.74,0.56,0.34), sat(vp)); gloss = 0.08;",
+        "oriverse_weave": "#texture DesertSand { albedo: (0.58, 0.42, 0.24); roughness: 0.92; scale_cm: 180.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.58,
+            0.42,
+            0.24,
+            1.0
+          ],
+          "Roughness": 0.92,
+          "Metallic": 0.0,
+          "IOR": 1.5
+        }
+      },
+      "swatch_generator": {
+        "pattern": "wind_ripples",
+        "noise_freq": 8.0,
+        "aniso_ratio": [
+          2.8,
+          0.6
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\earth.desert_sand.morroc.png",
+      "visual_embedding": [
+        0.343834,
+        0.250351,
+        0.286962,
+        0.018183,
+        0.000646,
+        0.001351,
+        0.31875,
+        0.345313,
+        0.366183,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.044752,
+        0.0,
+        0.0,
+        0.05498,
+        0.043367,
+        0.049634,
+        0.038848,
+        0.034045,
+        0.02845,
+        0.052674,
+        0.039395,
+        0.147456,
+        0.11212,
+        0.13916,
+        0.09953,
+        0.1166,
+        0.089932,
+        0.135437,
+        0.097064,
+        0.185893,
+        0.100208,
+        -0.061073,
+        0.299818,
+        -0.268676,
+        -0.01461,
+        -0.053719,
+        -0.189828,
+        0.016253,
+        0.010273,
+        0.00469,
+        0.024144,
+        0.02114,
+        0.003559,
+        0.005281,
+        0.016745
+      ],
+      "tokens": [
+        "180",
+        "24",
+        "42",
+        "58",
+        "92",
+        "albedo",
+        "arid",
+        "desert",
+        "desert_sand",
+        "desertsand",
+        "dune",
+        "earth",
+        "morroc",
+        "oasis",
+        "plaza",
+        "rock",
+        "roughness",
+        "sand",
+        "scale_cm",
+        "soil",
+        "texture"
+      ]
+    },
+    "wood.thai_hardwood.weathered": {
+      "material_uid": "wood.thai_hardwood.weathered",
+      "category": "Timber/Wood",
+      "tags": [
+        "wood",
+        "hardwood",
+        "timber",
+        "porch",
+        "plank",
+        "weathered",
+        "thai",
+        "clapboard"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        1
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.065,
+          0.04,
+          0.022
+        ],
+        "albedo_linear_base": [
+          0.12,
+          0.075,
+          0.044
+        ],
+        "albedo_linear_peak": [
+          0.24,
+          0.19,
+          0.135
+        ],
+        "roughness_range": [
+          0.76,
+          0.92
+        ],
+        "metallic": 0.0,
+        "ior": 1.52,
+        "sss": 0.0,
+        "anisotropy": 0.65,
+        "real_world_tile_cm": 60.0,
+        "triplanar_scales": [
+          0.12,
+          0.45,
+          1.95,
+          6.8
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 baseWood = mix(vec3(0.065,0.04,0.022), vec3(0.165,0.11,0.065), sat(fiber*1.25)); alb = mix(baseWood, vec3(0.24,0.19,0.135), bleach); gloss = 0.13;",
+        "oriverse_weave": "#texture ThaiHardwood { albedo: (0.12, 0.075, 0.044); roughness: 0.87; aniso_grain: true; scale_cm: 60.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.12,
+            0.075,
+            0.044,
+            1.0
+          ],
+          "Roughness": 0.87,
+          "Metallic": 0.0,
+          "IOR": 1.52
+        }
+      },
+      "swatch_generator": {
+        "pattern": "wood_grain",
+        "noise_freq": 9.0,
+        "aniso_ratio": [
+          6.5,
+          0.8
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\wood.thai_hardwood.weathered.png",
+      "visual_embedding": [
+        0.269314,
+        0.388436,
+        0.413668,
+        0.04232,
+        0.002232,
+        0.00162,
+        0.21977,
+        0.257864,
+        0.32819,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.040971,
+        0.0,
+        0.0,
+        0.090192,
+        0.072003,
+        0.088702,
+        0.065212,
+        0.077707,
+        0.063347,
+        0.101315,
+        0.075645,
+        0.10572,
+        0.078608,
+        0.113344,
+        0.084766,
+        0.112356,
+        0.082075,
+        0.114679,
+        0.082629,
+        0.177952,
+        0.090427,
+        -0.055801,
+        0.288145,
+        -0.262999,
+        -0.006726,
+        -0.053021,
+        -0.18027,
+        0.060352,
+        0.04034,
+        0.012658,
+        0.078678,
+        0.066704,
+        0.016757,
+        0.022028,
+        0.062762
+      ],
+      "tokens": [
+        "044",
+        "075",
+        "12",
+        "60",
+        "87",
+        "albedo",
+        "aniso_grain",
+        "clapboard",
+        "hardwood",
+        "plank",
+        "porch",
+        "roughness",
+        "scale_cm",
+        "texture",
+        "thai",
+        "thai_hardwood",
+        "thaihardwood",
+        "timber",
+        "true",
+        "weathered",
+        "wood"
+      ]
+    },
+    "wood.banyan_teak.carved": {
+      "material_uid": "wood.banyan_teak.carved",
+      "category": "Timber/Wood",
+      "tags": [
+        "banyan",
+        "teak",
+        "root",
+        "carved",
+        "stand",
+        "bark",
+        "wood"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        4
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.068,
+          0.044,
+          0.025
+        ],
+        "albedo_linear_base": [
+          0.13,
+          0.085,
+          0.048
+        ],
+        "albedo_linear_peak": [
+          0.22,
+          0.15,
+          0.088
+        ],
+        "roughness_range": [
+          0.74,
+          0.9
+        ],
+        "metallic": 0.0,
+        "ior": 1.52,
+        "sss": 0.0,
+        "anisotropy": 0.55,
+        "real_world_tile_cm": 50.0,
+        "triplanar_scales": [
+          0.12,
+          0.6,
+          2.4
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 teak = mix(vec3(0.068,0.044,0.025), vec3(0.22,0.15,0.088), fiber); gloss = 0.15;",
+        "oriverse_weave": "#texture BanyanTeak { albedo: (0.13, 0.085, 0.048); roughness: 0.85; scale_cm: 50.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.13,
+            0.085,
+            0.048,
+            1.0
+          ],
+          "Roughness": 0.85,
+          "Metallic": 0.0,
+          "IOR": 1.52
+        }
+      },
+      "swatch_generator": {
+        "pattern": "wood_grain",
+        "noise_freq": 11.0,
+        "aniso_ratio": [
+          5.2,
+          0.9
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\wood.banyan_teak.carved.png",
+      "visual_embedding": [
+        0.270568,
+        0.385649,
+        0.415924,
+        0.032162,
+        0.001408,
+        0.003163,
+        0.227267,
+        0.268058,
+        0.314677,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.044882,
+        0.0,
+        0.0,
+        0.083618,
+        0.068094,
+        0.086941,
+        0.067484,
+        0.088797,
+        0.068821,
+        0.086253,
+        0.065952,
+        0.098808,
+        0.076794,
+        0.119652,
+        0.088533,
+        0.122104,
+        0.091677,
+        0.109241,
+        0.083609,
+        0.178701,
+        0.08881,
+        -0.060361,
+        0.296779,
+        -0.270904,
+        -0.003597,
+        -0.050458,
+        -0.180997,
+        0.041054,
+        0.022819,
+        0.011798,
+        0.060924,
+        0.055098,
+        0.004748,
+        0.013121,
+        0.041765
+      ],
+      "tokens": [
+        "048",
+        "085",
+        "13",
+        "50",
+        "85",
+        "albedo",
+        "banyan",
+        "banyan_teak",
+        "banyanteak",
+        "bark",
+        "carved",
+        "root",
+        "roughness",
+        "scale_cm",
+        "stand",
+        "teak",
+        "texture",
+        "timber",
+        "wood"
+      ]
+    },
+    "metal.zinc_corrugated.rusted": {
+      "material_uid": "metal.zinc_corrugated.rusted",
+      "category": "Architecture/Roof",
+      "tags": [
+        "zinc",
+        "corrugated",
+        "roof",
+        "rust",
+        "galvanized",
+        "metal",
+        "sheet"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        2
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.1,
+          0.11,
+          0.12
+        ],
+        "albedo_linear_base": [
+          0.18,
+          0.19,
+          0.21
+        ],
+        "albedo_linear_peak": [
+          0.26,
+          0.28,
+          0.3
+        ],
+        "roughness_range": [
+          0.4,
+          0.86
+        ],
+        "metallic": 0.45,
+        "ior": 2.4,
+        "sss": 0.0,
+        "anisotropy": 0.7,
+        "real_world_tile_cm": 80.0,
+        "triplanar_scales": [
+          0.12,
+          0.45,
+          1.95,
+          6.8
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 zinc = mix(vec3(0.10,0.11,0.12), vec3(0.26,0.28,0.30), B.h); alb = mix(zinc, vec3(0.14,0.045,0.018), rust*0.72); gloss = mix(0.60, 0.14, rust);",
+        "oriverse_weave": "#texture CorrugatedZinc { albedo: (0.18, 0.19, 0.21); roughness: 0.55; metallic: 0.45; scale_cm: 80.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.18,
+            0.19,
+            0.21,
+            1.0
+          ],
+          "Roughness": 0.55,
+          "Metallic": 0.45,
+          "IOR": 2.4
+        }
+      },
+      "swatch_generator": {
+        "pattern": "corrugated_rust",
+        "noise_freq": 10.0,
+        "aniso_ratio": [
+          0.7,
+          5.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\metal.zinc_corrugated.rusted.png",
+      "visual_embedding": [
+        0.245486,
+        0.263583,
+        0.261546,
+        0.038012,
+        0.004926,
+        0.008571,
+        0.200498,
+        0.241416,
+        0.300747,
+        0.0,
+        0.0,
+        0.0,
+        0.001987,
+        3e-05,
+        0.0,
+        0.48155,
+        0.033504,
+        0.027836,
+        0.036014,
+        0.035192,
+        0.051933,
+        0.047207,
+        0.034434,
+        0.032937,
+        0.244511,
+        0.133385,
+        0.100353,
+        0.078045,
+        0.073707,
+        0.066183,
+        0.091478,
+        0.068233,
+        0.200346,
+        0.13232,
+        -0.035786,
+        0.262797,
+        -0.22692,
+        -0.051938,
+        -0.077447,
+        -0.207124,
+        0.059462,
+        0.042088,
+        0.009299,
+        0.075895,
+        0.063171,
+        0.024577,
+        0.022811,
+        0.062732
+      ],
+      "tokens": [
+        "18",
+        "19",
+        "21",
+        "45",
+        "55",
+        "80",
+        "albedo",
+        "architecture",
+        "corrugated",
+        "corrugatedzinc",
+        "galvanized",
+        "metal",
+        "metallic",
+        "roof",
+        "roughness",
+        "rust",
+        "rusted",
+        "scale_cm",
+        "sheet",
+        "texture",
+        "zinc",
+        "zinc_corrugated"
+      ]
+    },
+    "metal.patina_brass.astrolabe": {
+      "material_uid": "metal.patina_brass.astrolabe",
+      "category": "Metal/Patina",
+      "tags": [
+        "brass",
+        "patina",
+        "astrolabe",
+        "gold",
+        "bronze",
+        "verdigris",
+        "instrument"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        2,
+        8
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.08,
+          0.24,
+          0.19
+        ],
+        "albedo_linear_base": [
+          0.44,
+          0.28,
+          0.08
+        ],
+        "albedo_linear_peak": [
+          0.84,
+          0.62,
+          0.18
+        ],
+        "roughness_range": [
+          0.16,
+          0.42
+        ],
+        "metallic": 0.85,
+        "ior": 2.5,
+        "sss": 0.0,
+        "anisotropy": 0.6,
+        "real_world_tile_cm": 25.0,
+        "triplanar_scales": [
+          0.25,
+          1.2,
+          4.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 brass = mix(vec3(0.44,0.28,0.08), vec3(0.84,0.62,0.18), edgePolish); alb = mix(brass, vec3(0.08,0.24,0.19), crevice); gloss = 0.76;",
+        "oriverse_weave": "#texture PatinaBrass { albedo: (0.64, 0.45, 0.14); roughness: 0.24; metallic: 0.85; scale_cm: 25.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.64,
+            0.45,
+            0.14,
+            1.0
+          ],
+          "Roughness": 0.24,
+          "Metallic": 0.85,
+          "IOR": 2.5
+        }
+      },
+      "swatch_generator": {
+        "pattern": "patina_metal",
+        "noise_freq": 6.5,
+        "aniso_ratio": [
+          2.2,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\metal.patina_brass.astrolabe.png",
+      "visual_embedding": [
+        0.328016,
+        0.261135,
+        0.333,
+        0.027996,
+        0.01054,
+        0.01601,
+        0.296403,
+        0.320932,
+        0.369992,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.070251,
+        0.00232,
+        0.0,
+        0.043033,
+        0.033627,
+        0.049373,
+        0.039777,
+        0.035882,
+        0.030103,
+        0.046885,
+        0.038584,
+        0.129648,
+        0.107008,
+        0.131504,
+        0.10481,
+        0.124073,
+        0.098748,
+        0.142783,
+        0.115116,
+        0.163832,
+        0.078987,
+        -0.085772,
+        0.314386,
+        -0.278882,
+        0.002998,
+        -0.026838,
+        -0.168225,
+        0.012241,
+        0.017433,
+        0.014181,
+        0.041595,
+        0.045399,
+        0.022424,
+        0.005588,
+        0.014916
+      ],
+      "tokens": [
+        "14",
+        "24",
+        "25",
+        "45",
+        "64",
+        "85",
+        "albedo",
+        "astrolabe",
+        "brass",
+        "bronze",
+        "gold",
+        "instrument",
+        "metal",
+        "metallic",
+        "patina",
+        "patina_brass",
+        "patinabrass",
+        "roughness",
+        "scale_cm",
+        "texture",
+        "verdigris"
+      ]
+    },
+    "metal.damascus_steel.forged": {
+      "material_uid": "metal.damascus_steel.forged",
+      "category": "Metal/Patina",
+      "tags": [
+        "damascus",
+        "steel",
+        "blade",
+        "forged",
+        "sword",
+        "naga",
+        "metal",
+        "polished"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        5
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.26,
+          0.29,
+          0.33
+        ],
+        "albedo_linear_base": [
+          0.42,
+          0.45,
+          0.49
+        ],
+        "albedo_linear_peak": [
+          0.68,
+          0.72,
+          0.78
+        ],
+        "roughness_range": [
+          0.12,
+          0.3
+        ],
+        "metallic": 0.92,
+        "ior": 2.7,
+        "sss": 0.0,
+        "anisotropy": 0.8,
+        "real_world_tile_cm": 15.0,
+        "triplanar_scales": [
+          0.4,
+          1.8,
+          6.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "float wave = sin(v_op.x*65.0 + fbm(v_op*18.0)*6.0)*0.5+0.5; alb = mix(vec3(0.26,0.29,0.33), vec3(0.68,0.72,0.78), wave); gloss = 0.82;",
+        "oriverse_weave": "#texture DamascusSteel { albedo: (0.42, 0.45, 0.49); roughness: 0.18; metallic: 0.92; scale_cm: 15.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.42,
+            0.45,
+            0.49,
+            1.0
+          ],
+          "Roughness": 0.18,
+          "Metallic": 0.92,
+          "IOR": 2.7
+        }
+      },
+      "swatch_generator": {
+        "pattern": "damascus_wave",
+        "noise_freq": 12.0,
+        "aniso_ratio": [
+          4.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\metal.damascus_steel.forged.png",
+      "visual_embedding": [
+        0.301839,
+        0.206141,
+        0.199793,
+        0.026301,
+        0.000795,
+        0.000827,
+        0.268582,
+        0.299323,
+        0.338154,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.412581,
+        0.101323,
+        0.075586,
+        0.085626,
+        0.06583,
+        0.069936,
+        0.052699,
+        0.087908,
+        0.065751,
+        0.109837,
+        0.085173,
+        0.124644,
+        0.096909,
+        0.100531,
+        0.075829,
+        0.113269,
+        0.08893,
+        0.208643,
+        0.143016,
+        -0.0338,
+        0.264679,
+        -0.225513,
+        -0.061558,
+        -0.082954,
+        -0.216519,
+        0.0362,
+        0.023537,
+        0.00676,
+        0.048655,
+        0.041793,
+        0.008867,
+        0.013501,
+        0.037504
+      ],
+      "tokens": [
+        "15",
+        "18",
+        "42",
+        "45",
+        "49",
+        "92",
+        "albedo",
+        "blade",
+        "damascus",
+        "damascus_steel",
+        "damascussteel",
+        "forged",
+        "metal",
+        "metallic",
+        "naga",
+        "patina",
+        "polished",
+        "roughness",
+        "scale_cm",
+        "steel",
+        "sword",
+        "texture"
+      ]
+    },
+    "stone.sandstone.carved_sanctuary": {
+      "material_uid": "stone.sandstone.carved_sanctuary",
+      "category": "Soil/Rock",
+      "tags": [
+        "sandstone",
+        "carved",
+        "sanctuary",
+        "pedestal",
+        "dais",
+        "stone",
+        "boulder",
+        "moss"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        1
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.18,
+          0.14,
+          0.1
+        ],
+        "albedo_linear_base": [
+          0.34,
+          0.27,
+          0.19
+        ],
+        "albedo_linear_peak": [
+          0.46,
+          0.38,
+          0.28
+        ],
+        "roughness_range": [
+          0.78,
+          0.92
+        ],
+        "metallic": 0.0,
+        "ior": 1.54,
+        "sss": 0.0,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 90.0,
+        "triplanar_scales": [
+          0.08,
+          0.35,
+          1.4,
+          5.2
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 stone = mix(vec3(0.18,0.14,0.10), vec3(0.46,0.38,0.28), B.h); alb = mix(stone, vec3(0.08,0.15,0.04), slopeMoss*0.45); gloss = 0.14;",
+        "oriverse_weave": "#texture SanctuarySandstone { albedo: (0.34, 0.27, 0.19); roughness: 0.86; scale_cm: 90.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.34,
+            0.27,
+            0.19,
+            1.0
+          ],
+          "Roughness": 0.86,
+          "Metallic": 0.0,
+          "IOR": 1.54
+        }
+      },
+      "swatch_generator": {
+        "pattern": "carved_stone",
+        "noise_freq": 6.0,
+        "aniso_ratio": [
+          1.2,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\stone.sandstone.carved_sanctuary.png",
+      "visual_embedding": [
+        0.329399,
+        0.291679,
+        0.315028,
+        0.02212,
+        0.00107,
+        0.001496,
+        0.297621,
+        0.333425,
+        0.355803,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.029155,
+        0.0,
+        0.0,
+        0.038131,
+        0.030596,
+        0.046144,
+        0.035148,
+        0.034655,
+        0.028474,
+        0.047173,
+        0.036223,
+        0.135166,
+        0.106798,
+        0.139087,
+        0.108416,
+        0.122715,
+        0.095787,
+        0.138308,
+        0.112974,
+        0.193624,
+        0.11278,
+        -0.052861,
+        0.290947,
+        -0.257871,
+        -0.02776,
+        -0.062946,
+        -0.198564,
+        0.021408,
+        0.013072,
+        0.005962,
+        0.031533,
+        0.027577,
+        0.003931,
+        0.006954,
+        0.022065
+      ],
+      "tokens": [
+        "19",
+        "27",
+        "34",
+        "86",
+        "90",
+        "albedo",
+        "boulder",
+        "carved",
+        "carved_sanctuary",
+        "dais",
+        "moss",
+        "pedestal",
+        "rock",
+        "roughness",
+        "sanctuary",
+        "sanctuarysandstone",
+        "sandstone",
+        "scale_cm",
+        "soil",
+        "stone",
+        "texture"
+      ]
+    },
+    "stone.sandstone.morroc_wall": {
+      "material_uid": "stone.sandstone.morroc_wall",
+      "category": "Architecture/Roof",
+      "tags": [
+        "morroc",
+        "sandstone",
+        "fortress",
+        "wall",
+        "masonry",
+        "palace",
+        "pyramid",
+        "stone"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        1,
+        4,
+        6
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.3,
+          0.22,
+          0.14
+        ],
+        "albedo_linear_base": [
+          0.46,
+          0.34,
+          0.21
+        ],
+        "albedo_linear_peak": [
+          0.6,
+          0.45,
+          0.29
+        ],
+        "roughness_range": [
+          0.8,
+          0.92
+        ],
+        "metallic": 0.0,
+        "ior": 1.54,
+        "sss": 0.0,
+        "anisotropy": 0.1,
+        "real_world_tile_cm": 150.0,
+        "triplanar_scales": [
+          0.08,
+          0.35,
+          1.4,
+          5.2
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 brick = mix(vec3(0.30,0.22,0.14), vec3(0.60,0.45,0.29), B.h); gloss = 0.12;",
+        "oriverse_weave": "#texture MorrocSandstone { albedo: (0.46, 0.34, 0.21); roughness: 0.88; scale_cm: 150.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.46,
+            0.34,
+            0.21,
+            1.0
+          ],
+          "Roughness": 0.88,
+          "Metallic": 0.0,
+          "IOR": 1.54
+        }
+      },
+      "swatch_generator": {
+        "pattern": "masonry_blocks",
+        "noise_freq": 5.0,
+        "aniso_ratio": [
+          1.8,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\stone.sandstone.morroc_wall.png",
+      "visual_embedding": [
+        0.339376,
+        0.266427,
+        0.297229,
+        0.015851,
+        0.000833,
+        0.001565,
+        0.317436,
+        0.339677,
+        0.357873,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.039178,
+        0.0,
+        0.0,
+        0.040913,
+        0.0314,
+        0.051081,
+        0.038387,
+        0.031955,
+        0.025998,
+        0.045175,
+        0.036391,
+        0.139911,
+        0.102846,
+        0.147542,
+        0.111527,
+        0.117865,
+        0.091554,
+        0.133523,
+        0.109261,
+        0.189081,
+        0.104494,
+        -0.057793,
+        0.29706,
+        -0.265652,
+        -0.018791,
+        -0.057441,
+        -0.193248,
+        0.014714,
+        0.009209,
+        0.004024,
+        0.022335,
+        0.019613,
+        0.002495,
+        0.004701,
+        0.015146
+      ],
+      "tokens": [
+        "150",
+        "21",
+        "34",
+        "46",
+        "88",
+        "albedo",
+        "architecture",
+        "fortress",
+        "masonry",
+        "morroc",
+        "morroc_wall",
+        "morrocsandstone",
+        "palace",
+        "pyramid",
+        "roof",
+        "roughness",
+        "sandstone",
+        "scale_cm",
+        "stone",
+        "texture",
+        "wall"
+      ]
+    },
+    "stone.concrete_pier.weathered": {
+      "material_uid": "stone.concrete_pier.weathered",
+      "category": "Soil/Rock",
+      "tags": [
+        "concrete",
+        "pier",
+        "pole",
+        "utility",
+        "cement",
+        "pillar",
+        "stone"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        12
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.12,
+          0.11,
+          0.1
+        ],
+        "albedo_linear_base": [
+          0.22,
+          0.2,
+          0.18
+        ],
+        "albedo_linear_peak": [
+          0.34,
+          0.32,
+          0.29
+        ],
+        "roughness_range": [
+          0.84,
+          0.94
+        ],
+        "metallic": 0.0,
+        "ior": 1.5,
+        "sss": 0.0,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 80.0,
+        "triplanar_scales": [
+          0.12,
+          0.45,
+          1.9
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "SlopeDustMoss"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "vec3 conc = mix(vec3(0.12,0.11,0.10), vec3(0.34,0.32,0.29), hgt); gloss = 0.10;",
+        "oriverse_weave": "#texture WeatheredConcrete { albedo: (0.22, 0.20, 0.18); roughness: 0.90; scale_cm: 80.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.22,
+            0.2,
+            0.18,
+            1.0
+          ],
+          "Roughness": 0.9,
+          "Metallic": 0.0,
+          "IOR": 1.5
+        }
+      },
+      "swatch_generator": {
+        "pattern": "carved_stone",
+        "noise_freq": 7.5,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\stone.concrete_pier.weathered.png",
+      "visual_embedding": [
+        0.250418,
+        0.249093,
+        0.254515,
+        0.017772,
+        0.000455,
+        0.000764,
+        0.225929,
+        0.251033,
+        0.272274,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.49241,
+        0.038674,
+        0.030984,
+        0.046464,
+        0.036409,
+        0.033695,
+        0.026699,
+        0.044816,
+        0.033738,
+        0.139616,
+        0.11446,
+        0.139361,
+        0.116724,
+        0.118167,
+        0.09798,
+        0.13355,
+        0.101149,
+        0.203356,
+        0.129484,
+        -0.042599,
+        0.279135,
+        -0.243041,
+        -0.045504,
+        -0.07453,
+        -0.209762,
+        0.021225,
+        0.013292,
+        0.00454,
+        0.029536,
+        0.025323,
+        0.005163,
+        0.008017,
+        0.022016
+      ],
+      "tokens": [
+        "18",
+        "20",
+        "22",
+        "80",
+        "90",
+        "albedo",
+        "cement",
+        "concrete",
+        "concrete_pier",
+        "pier",
+        "pillar",
+        "pole",
+        "rock",
+        "roughness",
+        "scale_cm",
+        "soil",
+        "stone",
+        "texture",
+        "utility",
+        "weathered",
+        "weatheredconcrete"
+      ]
+    },
+    "fabric.mudmee_ikat.indigo_gold": {
+      "material_uid": "fabric.mudmee_ikat.indigo_gold",
+      "category": "Textile/Thai_Weave",
+      "tags": [
+        "mudmee",
+        "ikat",
+        "pha_sin",
+        "tin_chok",
+        "sarong",
+        "thai",
+        "silk",
+        "garment",
+        "indigo",
+        "gold"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        3
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.045,
+          0.065,
+          0.14
+        ],
+        "albedo_linear_base": [
+          0.16,
+          0.18,
+          0.32
+        ],
+        "albedo_linear_peak": [
+          0.76,
+          0.55,
+          0.16
+        ],
+        "roughness_range": [
+          0.42,
+          0.72
+        ],
+        "metallic": 0.08,
+        "ior": 1.48,
+        "sss": 0.42,
+        "anisotropy": 0.75,
+        "real_world_tile_cm": 22.0,
+        "triplanar_scales": [
+          0.4,
+          2.0,
+          8.0
+        ],
+        "heitz_vp": true,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "float wv = anisoWeave(lp.xz*95.0, lp.y*82.0); alb = mix(vec3(0.045,0.065,0.14), vec3(0.76,0.55,0.16), tinChokBorder); sss = 0.42;",
+        "oriverse_weave": "#texture MudmeeIkat { albedo: (0.16, 0.18, 0.32); roughness: 0.56; aniso: 0.75; sheen: 0.42; scale_cm: 22.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.16,
+            0.18,
+            0.32,
+            1.0
+          ],
+          "Roughness": 0.56,
+          "Metallic": 0.08,
+          "Sheen Weight": 0.42
+        }
+      },
+      "swatch_generator": {
+        "pattern": "ikat_weave",
+        "noise_freq": 16.0,
+        "aniso_ratio": [
+          1.3,
+          1.1
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\fabric.mudmee_ikat.indigo_gold.png",
+      "visual_embedding": [
+        0.307179,
+        0.339092,
+        0.294785,
+        0.064294,
+        0.004828,
+        0.034347,
+        0.243644,
+        0.284679,
+        0.415477,
+        0.0,
+        0.040562,
+        0.0,
+        0.0,
+        0.005595,
+        0.0,
+        0.065064,
+        0.025705,
+        0.024182,
+        0.076986,
+        0.051021,
+        0.024618,
+        0.023613,
+        0.077946,
+        0.051907,
+        0.17108,
+        0.092401,
+        0.11051,
+        0.068063,
+        0.169667,
+        0.091869,
+        0.109832,
+        0.06749,
+        0.214956,
+        0.15191,
+        -0.017337,
+        0.2457,
+        -0.210111,
+        -0.071367,
+        -0.09668,
+        -0.222452,
+        0.034933,
+        0.016841,
+        0.016175,
+        0.074201,
+        0.067586,
+        0.007269,
+        0.012615,
+        0.03474
+      ],
+      "tokens": [
+        "16",
+        "18",
+        "22",
+        "32",
+        "42",
+        "56",
+        "75",
+        "albedo",
+        "aniso",
+        "fabric",
+        "garment",
+        "gold",
+        "ikat",
+        "indigo",
+        "indigo_gold",
+        "mudmee",
+        "mudmee_ikat",
+        "mudmeeikat",
+        "pha_sin",
+        "roughness",
+        "sarong",
+        "scale_cm",
+        "sheen",
+        "silk",
+        "textile",
+        "texture",
+        "thai",
+        "thai_weave",
+        "tin_chok"
+      ]
+    },
+    "fabric.sabai_silk.emerald": {
+      "material_uid": "fabric.sabai_silk.emerald",
+      "category": "Textile/Thai_Weave",
+      "tags": [
+        "sabai",
+        "silk",
+        "emerald",
+        "shawl",
+        "thai",
+        "garment",
+        "anisotropic",
+        "sheen"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        3
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.035,
+          0.26,
+          0.16
+        ],
+        "albedo_linear_base": [
+          0.055,
+          0.34,
+          0.21
+        ],
+        "albedo_linear_peak": [
+          0.58,
+          0.46,
+          0.14
+        ],
+        "roughness_range": [
+          0.34,
+          0.58
+        ],
+        "metallic": 0.06,
+        "ior": 1.5,
+        "sss": 0.48,
+        "anisotropy": 0.82,
+        "real_world_tile_cm": 18.0,
+        "triplanar_scales": [
+          0.5,
+          2.5,
+          10.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "alb = mix(vec3(0.035,0.26,0.16), vec3(0.58,0.46,0.14), goldTrim); gloss = 0.55; sss = 0.48;",
+        "oriverse_weave": "#texture EmeraldSabaiSilk { albedo: (0.055, 0.34, 0.21); roughness: 0.45; aniso: 0.82; sheen: 0.48; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.055,
+            0.34,
+            0.21,
+            1.0
+          ],
+          "Roughness": 0.45,
+          "Metallic": 0.06,
+          "Sheen Weight": 0.48
+        }
+      },
+      "swatch_generator": {
+        "pattern": "silk_weave",
+        "noise_freq": 18.0,
+        "aniso_ratio": [
+          2.4,
+          1.2
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\fabric.sabai_silk.emerald.png",
+      "visual_embedding": [
+        0.342171,
+        0.215806,
+        0.314566,
+        0.015313,
+        0.008414,
+        0.011256,
+        0.324583,
+        0.338108,
+        0.362902,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.000342,
+        0.078141,
+        0.0,
+        0.052301,
+        0.042622,
+        0.192269,
+        0.108546,
+        0.043007,
+        0.035354,
+        0.193837,
+        0.109184,
+        0.057974,
+        0.044372,
+        0.057898,
+        0.044882,
+        0.06347,
+        0.047774,
+        0.058452,
+        0.043434,
+        0.192534,
+        0.180947,
+        -0.084738,
+        0.273525,
+        -0.182747,
+        -0.118549,
+        -0.043308,
+        -0.215474,
+        0.006686,
+        0.01459,
+        0.007341,
+        0.033202,
+        0.041244,
+        0.024192,
+        0.0026,
+        0.003628
+      ],
+      "tokens": [
+        "055",
+        "21",
+        "34",
+        "45",
+        "48",
+        "82",
+        "albedo",
+        "aniso",
+        "anisotropic",
+        "emerald",
+        "emeraldsabaisilk",
+        "fabric",
+        "garment",
+        "roughness",
+        "sabai",
+        "sabai_silk",
+        "shawl",
+        "sheen",
+        "silk",
+        "textile",
+        "texture",
+        "thai",
+        "thai_weave"
+      ]
+    },
+    "fabric.cotton_blouse.cream": {
+      "material_uid": "fabric.cotton_blouse.cream",
+      "category": "Textile/Thai_Weave",
+      "tags": [
+        "cotton",
+        "blouse",
+        "shirt",
+        "cream",
+        "ivory",
+        "cloth",
+        "garment",
+        "hanging"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        3,
+        9
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.145,
+          0.125,
+          0.105
+        ],
+        "albedo_linear_base": [
+          0.195,
+          0.17,
+          0.145
+        ],
+        "albedo_linear_peak": [
+          0.24,
+          0.21,
+          0.18
+        ],
+        "roughness_range": [
+          0.85,
+          0.96
+        ],
+        "metallic": 0.0,
+        "ior": 1.44,
+        "sss": 0.18,
+        "anisotropy": 0.25,
+        "real_world_tile_cm": 15.0,
+        "triplanar_scales": [
+          0.4,
+          2.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "CreviceGrime",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "float weave = sin(lp.x*180.0)*sin(lp.y*180.0)*0.014; alb = mix(vec3(0.145,0.125,0.105), vec3(0.24,0.21,0.18), B.h*0.7+0.3) + weave; gloss = 0.05;",
+        "oriverse_weave": "#texture CottonBlouse { albedo: (0.195, 0.17, 0.145); roughness: 0.94; sheen: 0.25; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.195,
+            0.17,
+            0.145,
+            1.0
+          ],
+          "Roughness": 0.94,
+          "Metallic": 0.0,
+          "Sheen Weight": 0.25
+        }
+      },
+      "swatch_generator": {
+        "pattern": "plain_weave",
+        "noise_freq": 22.0,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\fabric.cotton_blouse.cream.png",
+      "visual_embedding": [
+        0.242869,
+        0.254209,
+        0.262604,
+        0.007638,
+        0.000977,
+        0.000865,
+        0.233698,
+        0.243517,
+        0.251372,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.500781,
+        0.045742,
+        0.038594,
+        0.194523,
+        0.108239,
+        0.047821,
+        0.038754,
+        0.198681,
+        0.110951,
+        0.049987,
+        0.039896,
+        0.061705,
+        0.043986,
+        0.051237,
+        0.039788,
+        0.059423,
+        0.043853,
+        0.201853,
+        0.125302,
+        -0.045215,
+        0.283688,
+        -0.248622,
+        -0.040477,
+        -0.072057,
+        -0.207782,
+        0.009321,
+        0.005594,
+        0.001999,
+        0.012258,
+        0.010541,
+        0.002466,
+        0.003683,
+        0.009649
+      ],
+      "tokens": [
+        "145",
+        "17",
+        "195",
+        "25",
+        "94",
+        "albedo",
+        "blouse",
+        "cloth",
+        "cotton",
+        "cotton_blouse",
+        "cottonblouse",
+        "cream",
+        "fabric",
+        "garment",
+        "hanging",
+        "ivory",
+        "roughness",
+        "sheen",
+        "shirt",
+        "textile",
+        "texture",
+        "thai_weave"
+      ]
+    },
+    "woven.rattan_kratip.natural": {
+      "material_uid": "woven.rattan_kratip.natural",
+      "category": "Textile/Thai_Weave",
+      "tags": [
+        "rattan",
+        "basket",
+        "kratip",
+        "bamboo",
+        "woven",
+        "wicker",
+        "fiber"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        6,
+        7
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.22,
+          0.13,
+          0.05
+        ],
+        "albedo_linear_base": [
+          0.33,
+          0.2,
+          0.08
+        ],
+        "albedo_linear_peak": [
+          0.44,
+          0.28,
+          0.11
+        ],
+        "roughness_range": [
+          0.65,
+          0.88
+        ],
+        "metallic": 0.0,
+        "ior": 1.5,
+        "sss": 0.08,
+        "anisotropy": 0.65,
+        "real_world_tile_cm": 16.0,
+        "triplanar_scales": [
+          0.6,
+          3.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": [
+          "ConvexEdgeWear",
+          "CreviceGrime",
+          "TouchPolish"
+        ]
+      },
+      "recipes": {
+        "webgl2_glsl": "float braid = sin(v_uv.x*42.0)*sin(v_uv.y*42.0)*0.5+0.5; alb = mix(vec3(0.22,0.13,0.05), vec3(0.44,0.28,0.11), braid); gloss = 0.15;",
+        "oriverse_weave": "#texture RattanWeave { albedo: (0.33, 0.20, 0.08); roughness: 0.82; scale_cm: 16.0; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.33,
+            0.2,
+            0.08,
+            1.0
+          ],
+          "Roughness": 0.82,
+          "Metallic": 0.0,
+          "IOR": 1.5
+        }
+      },
+      "swatch_generator": {
+        "pattern": "basket_braid",
+        "noise_freq": 14.0,
+        "aniso_ratio": [
+          2.0,
+          2.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\woven.rattan_kratip.natural.png",
+      "visual_embedding": [
+        0.313027,
+        0.307486,
+        0.357974,
+        0.013561,
+        0.001145,
+        0.002075,
+        0.295016,
+        0.313312,
+        0.331608,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.066946,
+        0.0,
+        0.0,
+        0.033846,
+        0.027504,
+        0.166261,
+        0.095091,
+        0.034282,
+        0.028058,
+        0.171815,
+        0.097478,
+        0.080451,
+        0.061992,
+        0.095941,
+        0.069977,
+        0.08096,
+        0.06195,
+        0.095787,
+        0.068182,
+        0.168915,
+        0.073415,
+        -0.07459,
+        0.312644,
+        -0.287192,
+        0.012711,
+        -0.036344,
+        -0.170401,
+        0.011944,
+        0.006492,
+        0.004595,
+        0.019615,
+        0.017399,
+        0.000997,
+        0.002648,
+        0.012251
+      ],
+      "tokens": [
+        "08",
+        "16",
+        "20",
+        "33",
+        "82",
+        "albedo",
+        "bamboo",
+        "basket",
+        "fiber",
+        "kratip",
+        "natural",
+        "rattan",
+        "rattan_kratip",
+        "rattanweave",
+        "roughness",
+        "scale_cm",
+        "textile",
+        "texture",
+        "thai_weave",
+        "wicker",
+        "woven"
+      ]
+    },
+    "water.oasis_turquoise.clear": {
+      "material_uid": "water.oasis_turquoise.clear",
+      "category": "Foliage",
+      "tags": [
+        "water",
+        "oasis",
+        "stream",
+        "pool",
+        "turquoise",
+        "emerald",
+        "reflective"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        3,
+        9
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.015,
+          0.16,
+          0.2
+        ],
+        "albedo_linear_base": [
+          0.03,
+          0.28,
+          0.31
+        ],
+        "albedo_linear_peak": [
+          0.055,
+          0.42,
+          0.46
+        ],
+        "roughness_range": [
+          0.03,
+          0.08
+        ],
+        "metallic": 0.04,
+        "ior": 1.333,
+        "sss": 0.35,
+        "anisotropy": 0.15,
+        "real_world_tile_cm": 120.0,
+        "triplanar_scales": [
+          0.35,
+          1.5
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": []
+      },
+      "recipes": {
+        "webgl2_glsl": "alb = mix(vec3(0.015,0.16,0.20), vec3(0.055,0.42,0.46), ripple); gloss = 0.94;",
+        "oriverse_weave": "#texture OasisWater { albedo: (0.030, 0.28, 0.31); roughness: 0.05; ior: 1.333; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.03,
+            0.28,
+            0.31,
+            1.0
+          ],
+          "Roughness": 0.05,
+          "Metallic": 0.02,
+          "IOR": 1.333
+        }
+      },
+      "swatch_generator": {
+        "pattern": "water_ripple",
+        "noise_freq": 8.0,
+        "aniso_ratio": [
+          1.5,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\water.oasis_turquoise.clear.png",
+      "visual_embedding": [
+        0.341711,
+        0.256508,
+        0.287091,
+        0.021325,
+        0.003535,
+        0.000987,
+        0.312113,
+        0.341838,
+        0.369086,
+        0.067599,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.038009,
+        0.03035,
+        0.050988,
+        0.038635,
+        0.035493,
+        0.028807,
+        0.052005,
+        0.039478,
+        0.132259,
+        0.102137,
+        0.138225,
+        0.111045,
+        0.116103,
+        0.096319,
+        0.142365,
+        0.114051,
+        0.212287,
+        0.214458,
+        -0.045817,
+        0.225965,
+        -0.137234,
+        -0.155796,
+        -0.078336,
+        -0.236435,
+        0.017965,
+        0.016773,
+        0.005349,
+        0.022482,
+        0.015599,
+        0.011064,
+        0.005325,
+        0.019717
+      ],
+      "tokens": [
+        "030",
+        "05",
+        "28",
+        "31",
+        "333",
+        "albedo",
+        "clear",
+        "emerald",
+        "foliage",
+        "ior",
+        "oasis",
+        "oasis_turquoise",
+        "oasiswater",
+        "pool",
+        "reflective",
+        "roughness",
+        "stream",
+        "texture",
+        "turquoise",
+        "water"
+      ]
+    },
+    "foliage.tropical_banana.frond": {
+      "material_uid": "foliage.tropical_banana.frond",
+      "category": "Foliage",
+      "tags": [
+        "banana",
+        "frond",
+        "leaf",
+        "foliage",
+        "grass",
+        "fern",
+        "palm",
+        "rainforest",
+        "plant"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        20
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.02,
+          0.072,
+          0.011
+        ],
+        "albedo_linear_base": [
+          0.042,
+          0.115,
+          0.016
+        ],
+        "albedo_linear_peak": [
+          0.085,
+          0.17,
+          0.032
+        ],
+        "roughness_range": [
+          0.55,
+          0.78
+        ],
+        "metallic": 0.0,
+        "ior": 1.42,
+        "sss": 0.65,
+        "anisotropy": 0.35,
+        "real_world_tile_cm": 45.0,
+        "triplanar_scales": [
+          1.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": []
+      },
+      "recipes": {
+        "webgl2_glsl": "alb = mix(vec3(0.020,0.072,0.011), vec3(0.065,0.140,0.018), vein); translucency = 0.65;",
+        "oriverse_weave": "#texture TropicalFoliage { albedo: (0.042, 0.115, 0.016); roughness: 0.68; sss: 0.65; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.042,
+            0.115,
+            0.016,
+            1.0
+          ],
+          "Roughness": 0.68,
+          "Metallic": 0.0,
+          "Subsurface Weight": 0.45
+        }
+      },
+      "swatch_generator": {
+        "pattern": "leaf_vein",
+        "noise_freq": 10.0,
+        "aniso_ratio": [
+          3.5,
+          0.8
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\foliage.tropical_banana.frond.png",
+      "visual_embedding": [
+        0.276817,
+        0.299442,
+        0.459759,
+        0.015706,
+        0.001613,
+        0.002548,
+        0.255807,
+        0.276155,
+        0.296503,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.113894,
+        0.0,
+        0.074103,
+        0.052514,
+        0.057535,
+        0.043852,
+        0.040659,
+        0.03221,
+        0.059033,
+        0.044702,
+        0.115682,
+        0.085272,
+        0.139082,
+        0.108924,
+        0.121752,
+        0.096957,
+        0.1387,
+        0.105949,
+        0.133634,
+        0.115728,
+        -0.159091,
+        0.330786,
+        -0.230109,
+        -0.059021,
+        0.033972,
+        -0.156699,
+        0.021546,
+        0.010679,
+        0.00556,
+        0.033213,
+        0.030913,
+        0.001247,
+        0.004581,
+        0.021652
+      ],
+      "tokens": [
+        "016",
+        "042",
+        "115",
+        "65",
+        "68",
+        "albedo",
+        "banana",
+        "fern",
+        "foliage",
+        "frond",
+        "grass",
+        "leaf",
+        "palm",
+        "plant",
+        "rainforest",
+        "roughness",
+        "sss",
+        "texture",
+        "tropical_banana",
+        "tropicalfoliage"
+      ]
+    },
+    "skin.human_tanned.sss": {
+      "material_uid": "skin.human_tanned.sss",
+      "category": "Skin/Hair",
+      "tags": [
+        "skin",
+        "human",
+        "face",
+        "tanned",
+        "grandmother",
+        "sss",
+        "body"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        3
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.23,
+          0.115,
+          0.065
+        ],
+        "albedo_linear_base": [
+          0.285,
+          0.145,
+          0.085
+        ],
+        "albedo_linear_peak": [
+          0.34,
+          0.18,
+          0.105
+        ],
+        "roughness_range": [
+          0.48,
+          0.68
+        ],
+        "metallic": 0.0,
+        "ior": 1.4,
+        "sss": 0.42,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 12.0,
+        "triplanar_scales": [
+          0.5,
+          2.5
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": []
+      },
+      "recipes": {
+        "webgl2_glsl": "alb = mix(vec3(0.23,0.115,0.065), vec3(0.34,0.18,0.105), 0.45 + 0.32*B.h); sss = 0.42; gloss = 0.13;",
+        "oriverse_weave": "#texture TannedSkin { albedo: (0.285, 0.145, 0.085); roughness: 0.58; sss: 0.42; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.285,
+            0.145,
+            0.085,
+            1.0
+          ],
+          "Roughness": 0.58,
+          "Metallic": 0.0,
+          "Subsurface Weight": 0.42
+        }
+      },
+      "swatch_generator": {
+        "pattern": "skin_pores",
+        "noise_freq": 14.0,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\skin.human_tanned.sss.png",
+      "visual_embedding": [
+        0.301745,
+        0.346322,
+        0.365091,
+        0.009199,
+        0.000938,
+        0.001164,
+        0.289117,
+        0.301473,
+        0.313828,
+        0.0,
+        0.0,
+        0.0,
+        0.056413,
+        0.000903,
+        0.0,
+        0.0,
+        0.052121,
+        0.041903,
+        0.065448,
+        0.049978,
+        0.055493,
+        0.04362,
+        0.069083,
+        0.051889,
+        0.123777,
+        0.094036,
+        0.123654,
+        0.097316,
+        0.130557,
+        0.096135,
+        0.136046,
+        0.103848,
+        0.180646,
+        0.077463,
+        -0.054928,
+        0.302388,
+        -0.286749,
+        0.012608,
+        -0.054668,
+        -0.179706,
+        0.008534,
+        0.005157,
+        0.002043,
+        0.013584,
+        0.012337,
+        0.001139,
+        0.003123,
+        0.008664
+      ],
+      "tokens": [
+        "085",
+        "145",
+        "285",
+        "42",
+        "58",
+        "albedo",
+        "body",
+        "face",
+        "grandmother",
+        "hair",
+        "human",
+        "human_tanned",
+        "roughness",
+        "skin",
+        "sss",
+        "tanned",
+        "tannedskin",
+        "texture"
+      ]
+    },
+    "skin.metaperson_avatar.base": {
+      "material_uid": "skin.metaperson_avatar.base",
+      "category": "Skin/Hair",
+      "tags": [
+        "metaperson",
+        "avatar",
+        "skin",
+        "character",
+        "body",
+        "head",
+        "studio"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        3
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.28,
+          0.17,
+          0.12
+        ],
+        "albedo_linear_base": [
+          0.42,
+          0.26,
+          0.19
+        ],
+        "albedo_linear_peak": [
+          0.54,
+          0.36,
+          0.27
+        ],
+        "roughness_range": [
+          0.42,
+          0.62
+        ],
+        "metallic": 0.0,
+        "ior": 1.4,
+        "sss": 0.45,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 15.0,
+        "triplanar_scales": [
+          0.5,
+          2.5
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": []
+      },
+      "recipes": {
+        "webgl2_glsl": "alb = mix(vec3(0.28,0.17,0.12), vec3(0.54,0.36,0.27), 0.5 + 0.2*B.h); sss = 0.45; gloss = 0.22;",
+        "oriverse_weave": "#texture MetaPersonSkin { albedo: (0.42, 0.26, 0.19); roughness: 0.52; sss: 0.45; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.42,
+            0.26,
+            0.19,
+            1.0
+          ],
+          "Roughness": 0.52,
+          "Metallic": 0.0,
+          "Subsurface Weight": 0.45
+        }
+      },
+      "source_texture_path": "../KHOSAN_SPLIT_PARTS/07_RIG_73BONES_AND_TEXTURES/AvatarBodyFemale_Color_1K.png",
+      "swatch_generator": {
+        "pattern": "skin_pores",
+        "noise_freq": 12.0,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\skin.metaperson_avatar.base.png",
+      "visual_embedding": [
+        0.330597,
+        0.290041,
+        0.307818,
+        0.018395,
+        0.004713,
+        0.006099,
+        0.31033,
+        0.330481,
+        0.352647,
+        0.0,
+        0.0,
+        0.0,
+        0.041811,
+        0.01772,
+        0.0,
+        0.0,
+        0.050027,
+        0.056352,
+        0.037085,
+        0.039847,
+        0.032222,
+        0.037508,
+        0.037574,
+        0.041239,
+        0.140832,
+        0.143468,
+        0.115487,
+        0.112374,
+        0.106203,
+        0.110738,
+        0.111802,
+        0.107623,
+        0.181278,
+        0.078705,
+        -0.053969,
+        0.301113,
+        -0.285292,
+        0.011214,
+        -0.055611,
+        -0.180443,
+        0.014996,
+        0.012649,
+        0.006888,
+        0.019992,
+        0.01614,
+        0.008353,
+        0.007511,
+        0.015998
+      ],
+      "tokens": [
+        "19",
+        "26",
+        "42",
+        "45",
+        "52",
+        "albedo",
+        "avatar",
+        "base",
+        "body",
+        "character",
+        "hair",
+        "head",
+        "metaperson",
+        "metaperson_avatar",
+        "metapersonskin",
+        "roughness",
+        "skin",
+        "sss",
+        "studio",
+        "texture"
+      ]
+    },
+    "hair.aniso_strand.dark_brown": {
+      "material_uid": "hair.aniso_strand.dark_brown",
+      "category": "Skin/Hair",
+      "tags": [
+        "hair",
+        "strand",
+        "anisotropic",
+        "brown",
+        "salt_pepper",
+        "avatar",
+        "character"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        3
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.045,
+          0.032,
+          0.025
+        ],
+        "albedo_linear_base": [
+          0.095,
+          0.068,
+          0.052
+        ],
+        "albedo_linear_peak": [
+          0.22,
+          0.16,
+          0.12
+        ],
+        "roughness_range": [
+          0.28,
+          0.48
+        ],
+        "metallic": 0.0,
+        "ior": 1.55,
+        "sss": 0.12,
+        "anisotropy": 0.88,
+        "real_world_tile_cm": 10.0,
+        "triplanar_scales": [
+          1.0,
+          4.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": []
+      },
+      "recipes": {
+        "webgl2_glsl": "float st = texture(tD, vec2(lp.x*9.0, lp.y*2.5+lp.z*9.0)).b; alb = mix(vec3(0.045,0.032,0.025), vec3(0.22,0.16,0.12), st); gloss = 0.35;",
+        "oriverse_weave": "#texture AnisoHair { albedo: (0.095, 0.068, 0.052); roughness: 0.38; aniso: 0.88; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.095,
+            0.068,
+            0.052,
+            1.0
+          ],
+          "Roughness": 0.38,
+          "Metallic": 0.0,
+          "Anisotropic": 0.88
+        }
+      },
+      "source_texture_path": "../KHOSAN_SPLIT_PARTS/07_RIG_73BONES_AND_TEXTURES/HaircutGenerated_Color_1K.png",
+      "swatch_generator": {
+        "pattern": "hair_strands",
+        "noise_freq": 24.0,
+        "aniso_ratio": [
+          0.5,
+          8.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\hair.aniso_strand.dark_brown.png",
+      "visual_embedding": [
+        0.043278,
+        0.320723,
+        0.320664,
+        0.0284,
+        0.003775,
+        0.004679,
+        0.002495,
+        0.044905,
+        0.079832,
+        0.0,
+        0.0,
+        1e-06,
+        1.3e-05,
+        1.3e-05,
+        4e-06,
+        0.635384,
+        0.029285,
+        0.085161,
+        0.019493,
+        0.046502,
+        0.095559,
+        0.114686,
+        0.020721,
+        0.051773,
+        0.054279,
+        0.146519,
+        0.058757,
+        0.081477,
+        0.14545,
+        0.139175,
+        0.06803,
+        0.111805,
+        0.161296,
+        0.101655,
+        -0.029962,
+        0.217253,
+        -0.190959,
+        -0.035027,
+        -0.061538,
+        -0.165809,
+        0.118192,
+        0.070501,
+        0.045615,
+        0.1752,
+        0.166638,
+        0.025509,
+        0.043467,
+        0.125856
+      ],
+      "tokens": [
+        "052",
+        "068",
+        "095",
+        "38",
+        "88",
+        "albedo",
+        "aniso",
+        "aniso_strand",
+        "anisohair",
+        "anisotropic",
+        "avatar",
+        "brown",
+        "character",
+        "dark_brown",
+        "hair",
+        "roughness",
+        "salt_pepper",
+        "skin",
+        "strand",
+        "texture"
+      ]
+    },
+    "paper.garuda_notice.cream": {
+      "material_uid": "paper.garuda_notice.cream",
+      "category": "Architecture/Roof",
+      "tags": [
+        "paper",
+        "notice",
+        "garuda",
+        "poster",
+        "document",
+        "cream"
+      ],
+      "lighting_calibration": "D65_neutral_exposure_1.0",
+      "legacy_mat_ids": [
+        8
+      ],
+      "pbr": {
+        "albedo_linear_dark": [
+          0.68,
+          0.64,
+          0.58
+        ],
+        "albedo_linear_base": [
+          0.82,
+          0.79,
+          0.74
+        ],
+        "albedo_linear_peak": [
+          0.9,
+          0.87,
+          0.82
+        ],
+        "roughness_range": [
+          0.88,
+          0.96
+        ],
+        "metallic": 0.0,
+        "ior": 1.46,
+        "sss": 0.15,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 30.0,
+        "triplanar_scales": [
+          1.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": []
+      },
+      "recipes": {
+        "webgl2_glsl": "alb = evalGarudaNotice(v_uv); gloss = 0.08;",
+        "oriverse_weave": "#texture NoticePaper { albedo: (0.82, 0.79, 0.74); roughness: 0.92; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.82,
+            0.79,
+            0.74,
+            1.0
+          ],
+          "Roughness": 0.92,
+          "Metallic": 0.0
+        }
+      },
+      "swatch_generator": {
+        "pattern": "paper_fiber",
+        "noise_freq": 12.0,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\paper.garuda_notice.cream.png",
+      "visual_embedding": [
+        0.3267,
+        0.179703,
+        0.184786,
+        0.005322,
+        0.0002,
+        0.000746,
+        0.318645,
+        0.327067,
+        0.332682,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.357949,
+        0.047087,
+        0.038943,
+        0.063839,
+        0.05269,
+        0.045311,
+        0.037912,
+        0.061006,
+        0.04849,
+        0.127228,
+        0.10195,
+        0.131203,
+        0.104791,
+        0.125987,
+        0.095623,
+        0.133309,
+        0.102432,
+        0.206213,
+        0.134494,
+        -0.041344,
+        0.277904,
+        -0.24009,
+        -0.050685,
+        -0.076815,
+        -0.213235,
+        0.005349,
+        0.00369,
+        0.000818,
+        0.00618,
+        0.005355,
+        0.001654,
+        0.002112,
+        0.005515
+      ],
+      "tokens": [
+        "74",
+        "79",
+        "82",
+        "92",
+        "albedo",
+        "architecture",
+        "cream",
+        "document",
+        "garuda",
+        "garuda_notice",
+        "notice",
+        "noticepaper",
+        "paper",
+        "poster",
+        "roof",
+        "roughness",
+        "texture"
+      ]
+    },
+    "endfield_hybrid_face_skin": {
+      "material_uid": "endfield_hybrid_face_skin",
+      "category": "Skin/Hair",
+      "tags": [
+        "endfield",
+        "stylized",
+        "face",
+        "sdf",
+        "3ch_sdf",
+        "chroma_ramp",
+        "hybrid_pbr",
+        "avatar",
+        "character"
+      ],
+      "lighting_calibration": "D65_head_space_3ch_sdf_v2",
+      "legacy_mat_ids": [
+        1,
+        3
+      ],
+      "material_ir_ref": "phase3_procedural/material_ir_endfield/material_ir.json",
+      "pbr": {
+        "albedo_linear_dark": [
+          0.36,
+          0.22,
+          0.17
+        ],
+        "albedo_linear_base": [
+          0.52,
+          0.35,
+          0.28
+        ],
+        "albedo_linear_peak": [
+          0.68,
+          0.51,
+          0.43
+        ],
+        "roughness_range": [
+          0.48,
+          0.62
+        ],
+        "metallic": 0.0,
+        "ior": 1.4,
+        "sss": 0.45,
+        "anisotropy": 0.0,
+        "real_world_tile_cm": 16.0,
+        "triplanar_scales": [
+          0.5,
+          2.0
+        ],
+        "heitz_vp": false,
+        "wear_tensor_channels": []
+      },
+      "recipes": {
+        "webgl2_glsl": "SGHeadBasisOut hb = sgHeadCoordinateBasis(u_headFwd, u_headRight, u_headUp, L); float fl = sgFaceSDF3ChBlend(tSdf, uv, hb, u_center, 0.08, 0.0);",
+        "oriverse_weave": "#texture EndfieldHybridFace { profile: stylized_endfield_hybrid; sdf_channels: 3; chroma_ramp_kc: 3.5; roughness: 0.54; sss: 0.45; }",
+        "blender_pbr": {
+          "Base Color": [
+            0.52,
+            0.35,
+            0.28,
+            1.0
+          ],
+          "Roughness": 0.54,
+          "Metallic": 0.0,
+          "Subsurface Weight": 0.45,
+          "NodeGroup": "NG_Endfield_Hybrid_Face"
+        }
+      },
+      "source_texture_path": "../KHOSAN_SPLIT_PARTS/07_RIG_73BONES_AND_TEXTURES/AvatarHeadFemale_Color_1K.png",
+      "swatch_generator": {
+        "pattern": "skin_pores",
+        "noise_freq": 10.0,
+        "aniso_ratio": [
+          1.0,
+          1.0
+        ]
+      },
+      "swatch_path": "rag_library\\swatches\\endfield_hybrid_face_skin.png",
+      "visual_embedding": [
+        0.325055,
+        0.297377,
+        0.316053,
+        0.043652,
+        0.004269,
+        0.005595,
+        0.286107,
+        0.336596,
+        0.357633,
+        0.0,
+        0.0,
+        0.0,
+        0.030392,
+        0.024358,
+        0.0,
+        0.001179,
+        0.025429,
+        0.042181,
+        0.032527,
+        0.056808,
+        0.038915,
+        0.08965,
+        0.031611,
+        0.054933,
+        0.080716,
+        0.111511,
+        0.088425,
+        0.126214,
+        0.100534,
+        0.176906,
+        0.089108,
+        0.126031,
+        0.182647,
+        0.083046,
+        -0.053921,
+        0.299601,
+        -0.28148,
+        0.006129,
+        -0.056386,
+        -0.182581,
+        0.02045,
+        0.013199,
+        0.005464,
+        0.028664,
+        0.024416,
+        0.005491,
+        0.007392,
+        0.02118
+      ],
+      "tokens": [
+        "3ch_sdf",
+        "45",
+        "54",
+        "avatar",
+        "character",
+        "chroma_ramp",
+        "chroma_ramp_kc",
+        "endfield",
+        "endfield_hybrid_face_skin",
+        "endfieldhybridface",
+        "face",
+        "hair",
+        "hybrid_pbr",
+        "profile",
+        "roughness",
+        "sdf",
+        "sdf_channels",
+        "skin",
+        "sss",
+        "stylized",
+        "stylized_endfield_hybrid",
+        "texture"
+      ]
+    }
+  },
+  "grammars": {
+    "arch.thai_stilt_porch": {
+      "grammar_uid": "arch.thai_stilt_porch",
+      "category": "Architecture",
+      "dimensions_cm": {
+        "post_size": [
+          14.0,
+          14.0,
+          320.0
+        ],
+        "deck_height": 64.0,
+        "plank_overlap_ratio": 1.08,
+        "min_bevel_cm": 0.25
+      },
+      "generators": [
+        "bevelBox",
+        "tube"
+      ],
+      "weave_dsl_template": "#meshpart PorchBay(width_cm: 320, deck_h_cm: 64, plank_step_cm: 18) {\n  // Chamfered stilt posts + overlapped clapboards (h = plank_step * 1.08) + dark sheathing backing\n  bevel_box(size: (14, 14, 320), bevel: 0.35, pivot: bottom_center);\n}",
+      "contact_rules": [
+        "posts_rest_at_z_0_with_pier_pad",
+        "clapboard_height_exceeds_pitch_plus_rear_sheathing"
+      ],
+      "pitfalls": [
+        "under_porch_green_bleed_or_wall_slits"
+      ],
+      "tokens": [
+        "08",
+        "14",
+        "18",
+        "320",
+        "35",
+        "64",
+        "arch",
+        "architecture",
+        "backing",
+        "bevel",
+        "bevel_box",
+        "bevelbox",
+        "bottom_center",
+        "chamfered",
+        "clapboard_height_exceeds_pitch_plus_rear_sheathing",
+        "clapboards",
+        "dark",
+        "deck_h_cm",
+        "meshpart",
+        "overlapped",
+        "pivot",
+        "plank_step",
+        "plank_step_cm",
+        "porchbay",
+        "posts",
+        "posts_rest_at_z_0_with_pier_pad",
+        "sheathing",
+        "size",
+        "stilt",
+        "thai_stilt_porch",
+        "tube",
+        "under_porch_green_bleed_or_wall_slits",
+        "width_cm"
+      ]
+    },
+    "arch.corrugated_roof_dual_wave": {
+      "grammar_uid": "arch.corrugated_roof_dual_wave",
+      "category": "Architecture",
+      "dimensions_cm": {
+        "wave_pitch_cm": 11.5,
+        "wave_amp_cm": 3.4,
+        "sheet_thickness_cm": 1.2,
+        "slope_deg": 5.5
+      },
+      "generators": [
+        "sweep"
+      ],
+      "weave_dsl_template": "#meshpart CorrugatedRoof(span_x_cm: 430, span_y_cm: 760, waves: 36, amp_cm: 3.4) {\n  sweep_corrugated(waves: waves, amp: amp_cm, thick: 1.2);\n}",
+      "contact_rules": [
+        "overhang_past_hero_post_25cm",
+        "rest_on_purlin_beams"
+      ],
+      "pitfalls": [
+        "thin_single_sided_roof_missing_bottom_shadow"
+      ],
+      "tokens": [
+        "36",
+        "430",
+        "760",
+        "amp",
+        "amp_cm",
+        "arch",
+        "architecture",
+        "corrugated_roof_dual_wave",
+        "corrugatedroof",
+        "meshpart",
+        "overhang_past_hero_post_25cm",
+        "rest_on_purlin_beams",
+        "span_x_cm",
+        "span_y_cm",
+        "sweep",
+        "sweep_corrugated",
+        "thick",
+        "thin_single_sided_roof_missing_bottom_shadow",
+        "waves"
+      ]
+    },
+    "arch.morroc_ribbed_onion_dome": {
+      "grammar_uid": "arch.morroc_ribbed_onion_dome",
+      "category": "Architecture",
+      "dimensions_cm": {
+        "base_radius_cm": 240.0,
+        "dome_height_cm": 420.0,
+        "rib_count": 16,
+        "finial_height_cm": 95.0
+      },
+      "generators": [
+        "meshLathe"
+      ],
+      "weave_dsl_template": "#meshpart OnionDome(radius_cm: 240, height_cm: 420, ribs: 16) {\n  lathe_profile(profile: onion_bezier, ribs: ribs, finial: gold_spire);\n}",
+      "contact_rules": [
+        "seat_collar_ring_at_parapet_top"
+      ],
+      "pitfalls": [
+        "unribbed_smooth_sphere_looks_plastic"
+      ],
+      "tokens": [
+        "16",
+        "240",
+        "420",
+        "arch",
+        "architecture",
+        "finial",
+        "gold_spire",
+        "height_cm",
+        "lathe_profile",
+        "meshlathe",
+        "meshpart",
+        "morroc_ribbed_onion_dome",
+        "onion_bezier",
+        "oniondome",
+        "profile",
+        "radius_cm",
+        "ribs",
+        "seat_collar_ring_at_parapet_top",
+        "unribbed_smooth_sphere_looks_plastic"
+      ]
+    },
+    "arch.sandstone_pedestal_dais": {
+      "grammar_uid": "arch.sandstone_pedestal_dais",
+      "category": "Architecture",
+      "dimensions_cm": {
+        "step_height_cm": 23.0,
+        "tier_count": 2,
+        "min_bevel_cm": 0.5,
+        "pillar_offset_cm": 145.0
+      },
+      "generators": [
+        "bevelBox",
+        "surfaceNets"
+      ],
+      "weave_dsl_template": "#meshpart SanctuaryDais(base_w_cm: 440, step_h_cm: 23, bevel_cm: 0.50) {\n  tiered_bevel_plinth(tiers: 2, bevel: bevel_cm, pivot: bottom_center);\n}",
+      "contact_rules": [
+        "hero_mannequin_and_props_seated_at_dais_top_z"
+      ],
+      "pitfalls": [
+        "sharp_unbeveled_box_edges",
+        "floating_hero_props"
+      ],
+      "tokens": [
+        "23",
+        "440",
+        "50",
+        "arch",
+        "architecture",
+        "base_w_cm",
+        "bevel",
+        "bevel_cm",
+        "bevelbox",
+        "bottom_center",
+        "floating_hero_props",
+        "hero_mannequin_and_props_seated_at_dais_top_z",
+        "meshpart",
+        "pivot",
+        "sanctuarydais",
+        "sandstone_pedestal_dais",
+        "sharp_unbeveled_box_edges",
+        "step_h_cm",
+        "surfacenets",
+        "tiered_bevel_plinth",
+        "tiers"
+      ]
+    },
+    "prop.woven_basket_lathe": {
+      "grammar_uid": "prop.woven_basket_lathe",
+      "category": "Prop",
+      "dimensions_cm": {
+        "radius_cm": 18.0,
+        "height_cm": 28.0,
+        "handle_radius_cm": 1.1,
+        "min_bevel_cm": 0.25
+      },
+      "generators": [
+        "meshLathe",
+        "tube"
+      ],
+      "weave_dsl_template": "#meshpart RattanBasket(rad_cm: 18, h_cm: 28) {\n  lathe(profile: vessel_bell, segs: 20) + tube(spline: arch_handle, r: 1.1);\n}",
+      "contact_rules": [
+        "seat_flat_base_on_porch_deck_z"
+      ],
+      "pitfalls": [
+        "missing_handle_spline_or_flat_unbraided_side"
+      ],
+      "tokens": [
+        "18",
+        "20",
+        "28",
+        "arch_handle",
+        "h_cm",
+        "lathe",
+        "meshlathe",
+        "meshpart",
+        "missing_handle_spline_or_flat_unbraided_side",
+        "profile",
+        "prop",
+        "rad_cm",
+        "rattanbasket",
+        "seat_flat_base_on_porch_deck_z",
+        "segs",
+        "spline",
+        "tube",
+        "vessel_bell",
+        "woven_basket_lathe"
+      ]
+    },
+    "prop.forged_blade_loft": {
+      "grammar_uid": "prop.forged_blade_loft",
+      "category": "Prop",
+      "dimensions_cm": {
+        "blade_len_cm": 88.0,
+        "width_cm": 4.2,
+        "spine_thick_cm": 0.8,
+        "min_bevel_cm": 0.15
+      },
+      "generators": [
+        "sweep",
+        "meshLathe"
+      ],
+      "weave_dsl_template": "#meshpart ForgedBlade(len_cm: 88, curve_cm: 9) {\n  loft_diamond_ring(spline: parabolic_spine, segments: 32);\n}",
+      "contact_rules": [
+        "mount_into_teak_rack_notches"
+      ],
+      "pitfalls": [
+        "blade_segment_staircase_aliasing"
+      ],
+      "tokens": [
+        "32",
+        "88",
+        "blade_segment_staircase_aliasing",
+        "curve_cm",
+        "forged_blade_loft",
+        "forgedblade",
+        "len_cm",
+        "loft_diamond_ring",
+        "meshlathe",
+        "meshpart",
+        "mount_into_teak_rack_notches",
+        "parabolic_spine",
+        "prop",
+        "segments",
+        "spline",
+        "sweep"
+      ]
+    },
+    "char.humanoid_surfacenets_5layer": {
+      "grammar_uid": "char.humanoid_surfacenets_5layer",
+      "category": "Character",
+      "dimensions_cm": {
+        "height_cm": 162.0,
+        "shoulder_w_cm": 38.0,
+        "hip_w_cm": 34.0,
+        "min_sdf_gap_mm": 0.0
+      },
+      "generators": [
+        "surfaceNets"
+      ],
+      "weave_dsl_template": "#mesh Humanoid5Layer(height_cm: 162, fold_harmonics: 14) {\n  surfacenets_sdf(anatomy: head_torso_limbs, local_coord_shader_zones: true);\n}",
+      "contact_rules": [
+        "feet_sole_contact_gap_0mm",
+        "com_margin_ge_1_5cm"
+      ],
+      "pitfalls": [
+        "sdf_sawtooth_clothing_boundary",
+        "anisotropic_garment_warp_weft_response"
+      ],
+      "tokens": [
+        "14",
+        "162",
+        "anatomy",
+        "anisotropic_garment_warp_weft_response",
+        "char",
+        "character",
+        "com_margin_ge_1_5cm",
+        "feet_sole_contact_gap_0mm",
+        "fold_harmonics",
+        "head_torso_limbs",
+        "height_cm",
+        "humanoid5layer",
+        "humanoid_surfacenets_5layer",
+        "local_coord_shader_zones",
+        "mesh",
+        "sdf_sawtooth_clothing_boundary",
+        "surfacenets",
+        "surfacenets_sdf",
+        "true"
+      ]
+    },
+    "char.metaperson_modular_44bone": {
+      "grammar_uid": "char.metaperson_modular_44bone",
+      "category": "Character",
+      "dimensions_cm": {
+        "height_cm": 170.0,
+        "bone_count": 44,
+        "max_weaved_bones": 48,
+        "sim_box_cm": [
+          48.0,
+          36.0,
+          170.0
+        ]
+      },
+      "generators": [
+        "surfaceNets",
+        "meshLathe",
+        "tube"
+      ],
+      "weave_dsl_template": "#mesh ModularCharacter44(height_cm: 170) {\n  skeleton_44_bones(max_bones: 48, display_only: true);\n  physics_collider_sim_box(size_cm: (48, 36, 170));\n}",
+      "contact_rules": [
+        "foot_min_z_0_0mm",
+        "data_transfer_weights_from_body_and_head",
+        "separate_display_clip_from_sim_box"
+      ],
+      "pitfalls": [
+        "cornea_opaque_blocking_eyeball",
+        "garment_clipping_under_squat_pose"
+      ],
+      "tokens": [
+        "170",
+        "36",
+        "48",
+        "char",
+        "character",
+        "cornea_opaque_blocking_eyeball",
+        "data_transfer_weights_from_body_and_head",
+        "display_only",
+        "foot_min_z_0_0mm",
+        "garment_clipping_under_squat_pose",
+        "height_cm",
+        "max_bones",
+        "mesh",
+        "meshlathe",
+        "metaperson_modular_44bone",
+        "modularcharacter44",
+        "physics_collider_sim_box",
+        "separate_display_clip_from_sim_box",
+        "size_cm",
+        "skeleton_44_bones",
+        "surfacenets",
+        "true",
+        "tube"
+      ]
+    }
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "schema": "image2scene.production-harness/1",
+  "status": "specification",
+  "project_path": "projects/<project_id>/production",
+  "instructions": "PRODUCTION_AGENT_DIRECTIONS_TH.md",
+  "canonical_context": {
+    "format": "Oriverse Weave",
+    "unit": "cm",
+    "up": "+Z",
+    "forward": "+X",
+    "left": "+Y",
+    "pivot": "bottom_center",
+    "preview_transform": "(0.01 * x_cm, 0.01 * z_cm, -0.01 * y_cm)"
+  },
+  "authority_classes": [
+    "observed",
+    "measured",
+    "designed"
+  ],
+  "entry_artifacts": [
+    "project_brief"
+  ],
+  "job": {
+    "identity_fields": [
+      "project_id",
+      "stage_id",
+      "scope_ids",
+      "input_hashes",
+      "recipe_versions",
+      "tool_versions",
+      "seed"
+    ],
+    "key_algorithm": "SHA-256 of UTF-8 JSON of identity fields, with sorted object keys and compact separators",
+    "required_receipt_fields": [
+      "job_key",
+      "stage_id",
+      "scope_ids",
+      "base_revision",
+      "owner",
+      "status",
+      "inputs",
+      "outputs",
+      "validation",
+      "open_issues"
+    ],
+    "artifact_ref_fields": [
+      "artifact_id",
+      "scope_ids",
+      "revision",
+      "path",
+      "sha256"
+    ],
+    "states": [
+      "QUEUED",
+      "RUNNING",
+      "READY_FOR_REVIEW",
+      "VERIFIED",
+      "FAILED",
+      "BLOCKED",
+      "STALE"
+    ]
+  },
+  "review": {
+    "gate_ids": [
+      "Source",
+      "Shape",
+      "Surface",
+      "Motion",
+      "Interaction",
+      "Performance",
+      "Revision"
+    ],
+    "gate_statuses": [
+      "VERIFIED",
+      "FAILED",
+      "PENDING_EVIDENCE",
+      "N/A - Static Scene"
+    ],
+    "required_result_fields": [
+      "gate_id",
+      "status",
+      "scope_ids",
+      "revision",
+      "reviewer",
+      "checked_at",
+      "evidence",
+      "checks",
+      "open_issues"
+    ],
+    "issue_fields": [
+      "expected",
+      "observed",
+      "target_ids",
+      "frame_or_pose",
+      "revision",
+      "evidence",
+      "owner",
+      "retest"
+    ],
+    "frame_evidence_fields": [
+      "path",
+      "sha256",
+      "build_sha256",
+      "scope_ids",
+      "camera_id",
+      "frame_or_pose",
+      "runtime",
+      "resolution",
+      "quality_profile"
+    ]
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "owner": "producer",
+      "scope": "project",
+      "requires": [
+        "project_brief"
+      ],
+      "produces": [
+        "production_manifest"
+      ]
+    },
+    {
+      "id": "story",
+      "owner": "director",
+      "scope": "project",
+      "requires": [
+        "production_manifest"
+      ],
+      "produces": [
+        "story_bible"
+      ]
+    },
+    {
+      "id": "reference",
+      "owner": "reference_artist",
+      "scope": "set",
+      "requires": [
+        "production_manifest",
+        "story_bible"
+      ],
+      "produces": [
+        "reference_pack"
+      ],
+      "optional_inputs": [
+        {
+          "artifact_id": "blueprint",
+          "revision": "previous"
+        }
+      ]
+    },
+    {
+      "id": "blueprint",
+      "owner": "production_designer",
+      "scope": "set",
+      "requires": [
+        "story_bible",
+        "reference_pack"
+      ],
+      "produces": [
+        "blueprint"
+      ]
+    },
+    {
+      "id": "previs",
+      "owner": "camera_previs",
+      "scope": "shot",
+      "requires": [
+        "story_bible",
+        "reference_pack",
+        "blueprint"
+      ],
+      "produces": [
+        "shot_plan",
+        "previs_evidence"
+      ]
+    },
+    {
+      "id": "object_plan",
+      "owner": "object_planner",
+      "scope": "set",
+      "requires": [
+        "reference_pack",
+        "blueprint",
+        "shot_plan"
+      ],
+      "produces": [
+        "object_plan"
+      ]
+    },
+    {
+      "id": "model",
+      "owner": "procedural_modeler",
+      "scope": "asset",
+      "requires": [
+        "reference_pack",
+        "object_plan"
+      ],
+      "produces": [
+        "weave_definitions"
+      ]
+    },
+    {
+      "id": "assemble",
+      "owner": "set_assembler",
+      "scope": "set",
+      "requires": [
+        "blueprint",
+        "object_plan",
+        "weave_definitions"
+      ],
+      "produces": [
+        "scene_master"
+      ]
+    },
+    {
+      "id": "lighting",
+      "owner": "lighting_td",
+      "scope": "shot",
+      "requires": [
+        "reference_pack",
+        "scene_master",
+        "shot_plan"
+      ],
+      "produces": [
+        "look_state"
+      ]
+    },
+    {
+      "id": "motion",
+      "owner": "motion_td",
+      "scope": "shot",
+      "requires": [
+        "story_bible",
+        "scene_master",
+        "shot_plan"
+      ],
+      "produces": [
+        "motion_state"
+      ]
+    },
+    {
+      "id": "fx",
+      "owner": "fx_td",
+      "scope": "shot",
+      "requires": [
+        "scene_master",
+        "shot_plan",
+        "look_state",
+        "motion_state"
+      ],
+      "produces": [
+        "fx_state"
+      ]
+    },
+    {
+      "id": "capture",
+      "owner": "capture_operator",
+      "scope": "shot",
+      "requires": [
+        "shot_plan",
+        "scene_master",
+        "look_state",
+        "motion_state",
+        "fx_state"
+      ],
+      "produces": [
+        "capture_bundle"
+      ]
+    },
+    {
+      "id": "art_review",
+      "owner": "art_critic",
+      "scope": "shot",
+      "requires": [
+        "capture_bundle",
+        "reference_pack",
+        "object_plan",
+        "previs_evidence"
+      ],
+      "produces": [
+        "art_review"
+      ]
+    },
+    {
+      "id": "edit",
+      "owner": "film_editor",
+      "scope": "cut",
+      "requires": [
+        "story_bible",
+        "shot_plan",
+        "capture_bundle",
+        "art_review"
+      ],
+      "produces": [
+        "cut_review"
+      ]
+    },
+    {
+      "id": "master",
+      "owner": "capture_operator",
+      "scope": "cut",
+      "requires": [
+        "production_manifest",
+        "shot_plan",
+        "scene_master",
+        "look_state",
+        "motion_state",
+        "fx_state",
+        "capture_bundle",
+        "art_review",
+        "cut_review"
+      ],
+      "produces": [
+        "master_bundle"
+      ],
+      "entry_checks": [
+        "picture_lock_recorded",
+        "art_review_verified_for_cut_shot_revisions",
+        "build_and_timeline_match_preview_evidence"
+      ]
+    },
+    {
+      "id": "release",
+      "owner": "technical_qa",
+      "scope": "cut",
+      "requires": [
+        "production_manifest",
+        "capture_bundle",
+        "art_review",
+        "cut_review",
+        "master_bundle"
+      ],
+      "produces": [
+        "release_receipt"
+      ],
+      "acceptance_checks": [
+        "required_gates_verified_or_static_na",
+        "master_and_audio_match_locked_cut"
+      ]
+    }
+  ]
+}

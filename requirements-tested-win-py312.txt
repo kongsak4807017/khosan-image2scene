@@ -1,0 +1,9 @@
+# Direct dependencies and Playwright runtime used in the Windows Python 3.12.10 verification.
+# Install with: python -m pip install -r requirements.txt -c requirements-tested-win-py312.txt
+numpy==2.5.4
+scipy==1.18.1
+opencv-python==5.0.0.93
+Pillow==13.0.0
+av==19.0.2
+playwright==1.65.2
+greenlet==3.5.6

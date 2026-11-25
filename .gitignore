@@ -1,0 +1,28 @@
+# Local environments and tools
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+
+# Per-machine media, caches and outputs
+/workspace/
+/movie2scene/workspace/
+**/references/raw/
+**/renders/
+**/qa/runs/
+**/build/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.onnx
+*.pth
+*.safetensors
+*.zip

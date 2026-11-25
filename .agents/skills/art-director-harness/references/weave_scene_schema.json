@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Oriverse Weave-Compatible Pure-3D Scene Schema",
+  "description": "Unified declarative scene manifest bridging Oriverse .weave / Mesh DSL (cm, Z-up, bottom_center pivot) and the Abyssal-Garden Pure WebGL2 procedural renderer (m, Y-up).",
+  "type": "object",
+  "required": ["scene_meta", "textures", "meshparts", "entities", "reference_cameras"],
+  "properties": {
+    "scene_meta": {
+      "type": "object",
+      "required": ["name", "coordinate_system", "unit_scale_to_m", "revision_hash", "scene_kind"],
+      "properties": {
+        "name": { "type": "string" },
+        "brief_path": { "type": "string" },
+        "coordinate_system": { "type": "string", "enum": ["weave_cm_zup", "webgl2_m_yup"] },
+        "unit_scale_to_m": { "type": "number" },
+        "coord_bridge_note": { "type": "string" },
+        "scene_kind": {
+          "type": "string",
+          "enum": ["static_diorama", "rigged_character_shot", "interactive_world", "hero_asset_garment_biome_showcase"]
+        },
+        "revision_hash": { "type": "string" }
+      }
+    },
+    "textures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "mat_id", "albedo_linear", "roughness", "metallic"],
+        "properties": {
+          "name": { "type": "string" },
+          "mat_id": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "albedo_linear": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "metallic": { "type": "number", "minimum": 0, "maximum": 1 },
+          "triplanar_scales": { "type": "array", "items": { "type": "number" } },
+          "heitz_vp": { "type": "boolean" },
+          "wear_tensor": { "type": "boolean" }
+        }
+      }
+    },
+    "meshparts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "generator", "pivot"],
+        "properties": {
+          "id": { "type": "string" },
+          "weave_block": { "type": "string", "enum": ["#mesh", "#meshpart"] },
+          "generator": { "type": "string", "enum": ["surfaceNets", "bevelBox", "sweep", "tube", "meshLathe", "meshChunk", "leaf_ribbon_instanced"] },
+          "pivot": { "type": "string", "enum": ["bottom_center", "center", "hinge_local"] },
+          "min_bevel_cm": { "type": "number", "minimum": 0.12 },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["default", "range"],
+              "properties": {
+                "default": { "type": "number" },
+                "range": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "mesh_ref", "mat_id", "position", "semantic_tag"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["object", "physics", "display"] },
+          "mesh_ref": { "type": "string" },
+          "mat_id": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "rotation_quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "collision": { "type": "string", "enum": ["mesh", "box", "none"] },
+          "sim_box_m": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "semantic_tag": { "type": "string" },
+          "patch_target": { "type": "string" }
+        }
+      }
+    },
+    "rigs_and_clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_mesh", "bone_count", "clip_name", "display_only"],
+        "properties": {
+          "target_mesh": { "type": "string" },
+          "bone_count": { "type": "integer", "maximum": 48 },
+          "clip_name": { "type": "string" },
+          "display_only": { "type": "boolean", "const": true },
+          "contact_sites": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "reference_cameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pose_id", "ref_image", "eye", "target", "fov"],
+        "properties": {
+          "pose_id": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string" },
+          "ref_image": { "type": "string" },
+          "eye": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "fov": { "type": "number" },
+          "landmarks_2d_3d": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "uv", "world_pos"],
+              "properties": {
+                "label": { "type": "string" },
+                "uv": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                "world_pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hero_asset_specs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "subparts_count", "min_bevel_cm"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "subparts_count": { "type": "integer", "minimum": 1 },
+          "min_bevel_cm": { "type": "number", "minimum": 0.12 },
+          "wear_tensor_channels": { "type": "array", "items": { "type": "string" } },
+          "parametric_knobs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "garment_specs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sdf_fold_harmonics", "anisotropic_warp_weft_freq"],
+        "properties": {
+          "id": { "type": "string" },
+          "sdf_fold_harmonics": { "type": "integer", "minimum": 1 },
+          "anisotropic_warp_weft_freq": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "local_shader_zones": { "type": "array", "items": { "type": "string" } },
+          "subsurface_sheen": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "biome_layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["layer_id", "tier", "generator", "instance_count"],
+        "properties": {
+          "layer_id": { "type": "string" },
+          "tier": { "type": "string" },
+          "generator": { "type": "string" },
+          "instance_count": { "type": "integer", "minimum": 1 },
+          "casts_shadow_map": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

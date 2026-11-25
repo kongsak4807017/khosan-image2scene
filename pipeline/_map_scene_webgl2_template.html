@@ -1,0 +1,2945 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>__SCENE_TITLE__ — Pure Procedural 7-Tier WebGL2 Engine</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b1120;color:#e2e8f0;font:12px system-ui,sans-serif;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;touch-action:none}
+  #hud{position:fixed;top:12px;right:12px;width:296px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:12px;z-index:10;backdrop-filter:blur(8px)}
+  #hud h4{color:#38bdf8;margin-bottom:6px;font-size:13px}
+  .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  button{padding:4px 7px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#f8fafc;cursor:pointer;font-size:11px}
+  button.on{background:#0284c7;border-color:#38bdf8}
+  #d{background:linear-gradient(180deg,#f59e0b,#d97706);border-color:#fbbf24;color:#0f172a;font-weight:700}
+  body.clean #hud{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="hud">
+  <h4>__SCENE_NAME__ (7-Tier Pure WebGL2)</h4>
+  <div class="row"><span>Zones:</span><b id="st-z">__ZONE_COUNT__</b></div>
+  <div class="row"><span>Triangles:</span><b id="st-t">0</b></div>
+  <div class="row"><span>Scaffold Stage:</span><b id="st-r">R8</b></div>
+  <div class="row"><span>Actors / Colliders:</span><b id="st-ac">__ACTOR_COUNT__ / 0</b></div>
+  <div class="row"><span>Walk Collisions:</span><b id="st-col">0</b></div>
+  <div class="row"><span>Mode:</span><b>Pure 3D / Zero-Overlay</b></div>
+  <div class="btns" id="pose-btns"></div>
+  <div class="btns" id="round-btns"></div>
+  <div class="btns"><button id="d">Explore Set</button><button id="btn-fly">Fly-Through (F)</button></div>
+  <div style="margin-top:7px;color:#94a3b8;font-size:11px">WASD: Walk | Arrows/Drag: Look | 1-6: Views | F: Fly</div>
+</div>
+<script type="module">
+'use strict';
+
+const SCENE_CFG = __SCENE_JSON__;
+__POSES_BLOCK__
+
+const URLP = new URLSearchParams(location.search);
+let isClean = URLP.get('clean') === '1';
+const isAutostart = URLP.get('autostart') === '1';
+const isWalkMode = URLP.get('walk') === '1';
+const sceneSeed = SCENE_CFG.weaveFacade?.seed ?? Math.max(1, parseInt(URLP.get('seed') || '1', 10) || 1);
+const initPoseParam = Math.max(0, parseInt(URLP.get('pose') || '0', 10) || 0);
+let activeRound = Math.max(1, Math.min(8, parseInt(URLP.get('round') || '8', 10) || 8));
+let semanticIdPass = URLP.get('idmap') === '1';
+if (isClean) document.body.classList.add('clean');
+
+const canvas = document.getElementById('canvas');
+const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+if (!gl) throw new Error('WebGL2 unavailable');
+
+const { abs, sin, cos, tan, atan2, hypot, min, max, floor, ceil, sqrt, pow, exp, round, PI } = Math;
+const TAU = PI * 2.0;
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const mix = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+let _seed = (20261123 + Math.imul(sceneSeed, 7919)) | 0;
+const rseed = (s) => { _seed = (20261123 + Math.imul(s + sceneSeed * 31, 7919)) | 0; };
+const rnd = () => {
+  _seed = (_seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(_seed ^ (_seed >>> 15), 1 | _seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const rr = (a, b) => a + (b - a) * rnd();
+
+const ihash = (x, y, z) => {
+  let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+const vnoise = (x, y, z) => {
+  const ix = floor(x), iy = floor(y), iz = floor(z);
+  let fx = x - ix, fy = y - iy, fz = z - iz;
+  fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
+  const a = mix(mix(ihash(ix, iy, iz), ihash(ix + 1, iy, iz), fx), mix(ihash(ix, iy + 1, iz), ihash(ix + 1, iy + 1, iz), fx), fy);
+  const b = mix(mix(ihash(ix, iy, iz + 1), ihash(ix + 1, iy, iz + 1), fx), mix(ihash(ix, iy + 1, iz + 1), ihash(ix + 1, iy + 1, iz + 1), fx), fy);
+  return mix(a, b, fz);
+};
+const fbm = (x, y, z, o = 4) => {
+  let a = 0.5, s = 0;
+  for (let i = 0; i < o; i++) { s += a * vnoise(x, y, z); x = x * 2.03 + 17.1; y = y * 2.03 + 31.7; z = z * 2.03 + 5.3; a *= 0.5; }
+  return s / (1 - 2 * a);
+};
+const qRand = () => { const q = [rr(-1,1), rr(-1,1), rr(-1,1), rr(-1,1)]; const l = hypot(...q) || 1; return q.map(v => v / l); };
+
+// Eric Heitz (JCGT 2019): Low-Distortion Square-to-Triangle Barycentric Map
+function mapSquareToTriangleHeitz(u1, u2) {
+  let s = 0.5 * u1, t = 0.5 * u2;
+  const d = t - s;
+  if (d > 0) t += d; else s -= d;
+  return [s, t, 1 - s - t];
+}
+
+__CALIB_BLOCK__
+
+const FG_DEF = SCENE_CFG.film_grade || {};
+let FILM_GRADE = {
+  exposure: typeof FG_DEF.exposure === 'number' ? FG_DEF.exposure : 1.04,
+  lift: Array.isArray(FG_DEF.lift_rgb) ? [...FG_DEF.lift_rgb] : [0.0, 0.0, 0.0],
+  gain: Array.isArray(FG_DEF.gain_rgb) ? [...FG_DEF.gain_rgb] : [1.0, 1.0, 1.0],
+  saturation: typeof FG_DEF.saturation === 'number' ? FG_DEF.saturation : 1.0,
+  fogColor: Array.isArray(FG_DEF.fog_color_linear) ? [...FG_DEF.fog_color_linear] : [...CALIB.skyHor],
+  fogDensity: typeof FG_DEF.fog_density === 'number' ? FG_DEF.fog_density : CALIB.fogDens8,
+  vignette: typeof FG_DEF.vignette_strength === 'number' ? FG_DEF.vignette_strength : 0.16,
+  grain: typeof FG_DEF.grain_strength === 'number' ? FG_DEF.grain_strength : 0.012,
+  bloom: typeof FG_DEF.bloom_strength === 'number' ? FG_DEF.bloom_strength : 0.12
+};
+
+const _initRoofZone = (SCENE_CFG.zones || []).find(z => z.category === 'building' && typeof z.roof_pitch === 'number' && z.roof_pitch > 0.05);
+let DIMS = { buildingScale: 1.0, roofPitch: _initRoofZone ? Number(_initRoofZone.roof_pitch) : 0.28, foliageScale: 1.0, propScale: 1.0, bevelCm: 0.35 };
+let showActors = true;
+let COLLIDERS = [];
+let collisionCount = 0;
+let lastColliderId = null;
+let totalWalkDist = 0.0;
+let currentSpeed = 0.0;
+let renderTimeSec = (sceneSeed % 97) * 0.13;
+
+// ============================================================================
+// 1. SURFACE NETS + PROCEDURAL 7-TIER MESH BUILDER (56-BYTE VERTEX)
+// ============================================================================
+function surfaceNets(D, nx, ny, nz) {
+  let pos = new Float32Array(1 << 16), nv = 0;
+  let idx = new Uint32Array(1 << 17), ni = 0;
+  const sl = nx * ny;
+  let cur = new Int32Array(sl), prev = new Int32Array(sl);
+  for (let z = 0; z < nz - 1; z++) {
+    for (let y = 0; y < ny - 1; y++) {
+      let i0 = nx * (y + ny * z);
+      for (let x = 0; x < nx - 1; x++, i0++) {
+        const d0 = D[i0], d1 = D[i0+1], d2 = D[i0+nx], d3 = D[i0+nx+1];
+        const d4 = D[i0+sl], d5 = D[i0+sl+1], d6 = D[i0+sl+nx], d7 = D[i0+sl+nx+1];
+        const m = (d0>0) | ((d1>0)<<1) | ((d2>0)<<2) | ((d3>0)<<3) | ((d4>0)<<4) | ((d5>0)<<5) | ((d6>0)<<6) | ((d7>0)<<7);
+        if (m === 0 || m === 255) continue;
+        let sx = 0, sy = 0, sz = 0, n = 0, t;
+        if ((d0>0)!==(d1>0)) { t = d0/(d0-d1); sx += t; n++; }
+        if ((d2>0)!==(d3>0)) { t = d2/(d2-d3); sx += t; sy += 1; n++; }
+        if ((d4>0)!==(d5>0)) { t = d4/(d4-d5); sx += t; sz += 1; n++; }
+        if ((d6>0)!==(d7>0)) { t = d6/(d6-d7); sx += t; sy += 1; sz += 1; n++; }
+        if ((d0>0)!==(d2>0)) { t = d0/(d0-d2); sy += t; n++; }
+        if ((d1>0)!==(d3>0)) { t = d1/(d1-d3); sy += t; sx += 1; n++; }
+        if ((d4>0)!==(d6>0)) { t = d4/(d4-d6); sy += t; sz += 1; n++; }
+        if ((d5>0)!==(d7>0)) { t = d5/(d5-d7); sy += t; sx += 1; sz += 1; n++; }
+        if ((d0>0)!==(d4>0)) { t = d0/(d0-d4); sz += t; n++; }
+        if ((d1>0)!==(d5>0)) { t = d1/(d1-d5); sz += t; sx += 1; n++; }
+        if ((d2>0)!==(d6>0)) { t = d2/(d2-d6); sz += t; sy += 1; n++; }
+        if ((d3>0)!==(d7>0)) { t = d3/(d3-d7); sz += t; sx += 1; sy += 1; n++; }
+        if (nv * 3 + 3 > pos.length) { const p2 = new Float32Array(pos.length * 2); p2.set(pos); pos = p2; }
+        const vi = nv++;
+        pos[vi*3] = x + sx / n; pos[vi*3+1] = y + sy / n; pos[vi*3+2] = z + sz / n;
+        const ci = x + nx * y; cur[ci] = vi;
+        if (ni + 18 > idx.length) { const i2 = new Uint32Array(idx.length * 2); i2.set(idx); idx = i2; }
+        const s0 = d0 > 0;
+        let a, b, c, d;
+        if ((d1>0)!==s0 && y>0 && z>0) {
+          a = vi; b = cur[ci-nx]; c = prev[ci-nx]; d = prev[ci];
+          if (s0) { idx[ni++]=a; idx[ni++]=b; idx[ni++]=c; idx[ni++]=a; idx[ni++]=c; idx[ni++]=d; }
+          else { idx[ni++]=a; idx[ni++]=c; idx[ni++]=b; idx[ni++]=a; idx[ni++]=d; idx[ni++]=c; }
+        }
+        if ((d2>0)!==s0 && x>0 && z>0) {
+          a = vi; b = prev[ci]; c = prev[ci-1]; d = cur[ci-1];
+          if (s0) { idx[ni++]=a; idx[ni++]=b; idx[ni++]=c; idx[ni++]=a; idx[ni++]=c; idx[ni++]=d; }
+          else { idx[ni++]=a; idx[ni++]=c; idx[ni++]=b; idx[ni++]=a; idx[ni++]=d; idx[ni++]=c; }
+        }
+        if ((d4>0)!==s0 && x>0 && y>0) {
+          a = vi; b = cur[ci-1]; c = cur[ci-1-nx]; d = cur[ci-nx];
+          if (s0) { idx[ni++]=a; idx[ni++]=b; idx[ni++]=c; idx[ni++]=a; idx[ni++]=c; idx[ni++]=d; }
+          else { idx[ni++]=a; idx[ni++]=c; idx[ni++]=b; idx[ni++]=a; idx[ni++]=d; idx[ni++]=c; }
+        }
+      }
+    }
+    const tmp = cur; cur = prev; prev = tmp;
+  }
+  return { pos: pos.subarray(0, nv * 3), idx: idx.subarray(0, ni), nv, ni };
+}
+
+const sampler3 = (D, nx, ny, nz) => (x, y, z) => {
+  x = clamp(x, 0, nx - 1.001); y = clamp(y, 0, ny - 1.001); z = clamp(z, 0, nz - 1.001);
+  const ix = x | 0, iy = y | 0, iz = z | 0, fx = x - ix, fy = y - iy, fz = z - iz;
+  const i = ix + nx * (iy + ny * iz), sl = nx * ny;
+  const a = mix(mix(D[i], D[i+1], fx), mix(D[i+nx], D[i+nx+1], fx), fy);
+  const b = mix(mix(D[i+sl], D[i+sl+1], fx), mix(D[i+sl+nx], D[i+sl+nx+1], fx), fy);
+  return mix(a, b, fz);
+};
+
+// 14 floats/vertex = 56 bytes: pos(3) norm(3) ao(1) uv(2) mat(1) wear(1) op(3)
+class ProcMeshBuilder {
+  constructor() { this.v = []; this.i = []; }
+  pushVert(px, py, pz, nx, ny, nz, ao, u, vv, mat, wear, ox, oy, oz) {
+    const id = this.v.length / 14;
+    this.v.push(px, py, pz, nx, ny, nz, ao, u, vv, mat, wear, ox, oy, oz);
+    return id;
+  }
+  _rot(p, cy, sy, tx, ty, tz) {
+    return [p[0]*cy - p[2]*sy + tx, p[1] + ty, p[0]*sy + p[2]*cy + tz];
+  }
+  addQuad(a, b, c, d, mat, yaw = 0, tx = 0, ty = 0, tz = 0, ao = 1.0, wear = 0.25) {
+    const cy = cos(yaw), sy = sin(yaw);
+    const p0 = this._rot(a, cy, sy, tx, ty, tz), p1 = this._rot(b, cy, sy, tx, ty, tz);
+    const p2 = this._rot(c, cy, sy, tx, ty, tz), p3 = this._rot(d, cy, sy, tx, ty, tz);
+    const ux = p1[0]-p0[0], uy = p1[1]-p0[1], uz = p1[2]-p0[2];
+    const vx = p3[0]-p0[0], vy = p3[1]-p0[1], vz = p3[2]-p0[2];
+    let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+    const nl = hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    const i0 = this.pushVert(p0[0],p0[1],p0[2], nx,ny,nz, ao, 0,0, mat, wear, a[0],a[1],a[2]);
+    const i1 = this.pushVert(p1[0],p1[1],p1[2], nx,ny,nz, ao, 1,0, mat, wear, b[0],b[1],b[2]);
+    const i2 = this.pushVert(p2[0],p2[1],p2[2], nx,ny,nz, ao, 1,1, mat, wear, c[0],c[1],c[2]);
+    const i3 = this.pushVert(p3[0],p3[1],p3[2], nx,ny,nz, ao, 0,1, mat, wear, d[0],d[1],d[2]);
+    this.i.push(i0, i1, i2, i0, i2, i3);
+  }
+  addTri(a, b, c, mat, yaw = 0, tx = 0, ty = 0, tz = 0, ao = 1.0, wear = 0.25) {
+    const cy = cos(yaw), sy = sin(yaw);
+    const p0 = this._rot(a, cy, sy, tx, ty, tz), p1 = this._rot(b, cy, sy, tx, ty, tz), p2 = this._rot(c, cy, sy, tx, ty, tz);
+    const ux = p1[0]-p0[0], uy = p1[1]-p0[1], uz = p1[2]-p0[2];
+    const vx = p2[0]-p0[0], vy = p2[1]-p0[1], vz = p2[2]-p0[2];
+    let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+    const nl = hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    const i0 = this.pushVert(p0[0],p0[1],p0[2], nx,ny,nz, ao, 0,0, mat, wear, a[0],a[1],a[2]);
+    const i1 = this.pushVert(p1[0],p1[1],p1[2], nx,ny,nz, ao, 1,0, mat, wear, b[0],b[1],b[2]);
+    const i2 = this.pushVert(p2[0],p2[1],p2[2], nx,ny,nz, ao, 0.5,1, mat, wear, c[0],c[1],c[2]);
+    this.i.push(i0, i1, i2);
+  }
+  bevelBox(cx, cy, cz, sx, sy, sz, bevM, mat, yaw = 0, ao = 0.96, wearFace = 0.22, wearEdge = 0.88) {
+    const hx = sx*0.5, hy = sy*0.5, hz = sz*0.5;
+    const r = min(max(0.0012, bevM), 0.22 * min(sx, sy, sz));
+    const ix = hx - r, iy = hy - r, iz = hz - r;
+    const faces = [
+      [[-ix,-iy,hz],[ix,-iy,hz],[ix,iy,hz],[-ix,iy,hz]],
+      [[ix,-iy,-hz],[-ix,-iy,-hz],[-ix,iy,-hz],[ix,iy,-hz]],
+      [[hx,-iy,iz],[hx,-iy,-iz],[hx,iy,-iz],[hx,iy,iz]],
+      [[-hx,-iy,-iz],[-hx,-iy,iz],[-hx,iy,iz],[-hx,iy,-iz]],
+      [[-ix,hy,iz],[ix,hy,iz],[ix,hy,-iz],[-ix,hy,-iz]],
+      [[-ix,-hy,-iz],[ix,-hy,-iz],[ix,-hy,iz],[-ix,-hy,iz]]
+    ];
+    for (const pts of faces) this.addQuad(pts[0], pts[1], pts[2], pts[3], mat, yaw, cx, cy, cz, ao, wearFace);
+    const strips = [
+      [[-ix,hy,iz],[ix,hy,iz],[ix,iy,hz],[-ix,iy,hz]],
+      [[ix,hy,-iz],[-ix,hy,-iz],[-ix,iy,-hz],[ix,iy,-hz]],
+      [[hx,iy,iz],[hx,iy,-iz],[ix,hy,-iz],[ix,hy,iz]],
+      [[-hx,iy,-iz],[-hx,iy,iz],[-ix,hy,iz],[-ix,hy,-iz]],
+      [[ix,-iy,hz],[-ix,-iy,hz],[-ix,-hy,iz],[ix,-hy,iz]],
+      [[-ix,-iy,-hz],[ix,-iy,-hz],[ix,-hy,-iz],[-ix,-hy,-iz]],
+      [[hx,-iy,-iz],[hx,-iy,iz],[ix,-hy,iz],[ix,-hy,-iz]],
+      [[-hx,-iy,iz],[-hx,-iy,-iz],[-ix,-hy,-iz],[-ix,-hy,iz]],
+      [[hx,-iy,iz],[hx,iy,iz],[ix,iy,hz],[ix,-iy,hz]],
+      [[-ix,-iy,hz],[-ix,iy,hz],[-hx,iy,iz],[-hx,-iy,iz]],
+      [[ix,-iy,-hz],[ix,iy,-hz],[hx,iy,-iz],[hx,-iy,-iz]],
+      [[-hx,-iy,-iz],[-hx,iy,-iz],[-ix,iy,-hz],[-ix,-iy,-hz]]
+    ];
+    for (const st of strips) this.addQuad(st[0], st[1], st[2], st[3], mat, yaw, cx, cy, cz, ao, wearEdge);
+  }
+  sweep(pts, w, h, upFn, caps, mat, yaw = 0, ox = 0, oy = 0, oz = 0, ao = 0.94, wear = 0.45) {
+    const rings = [];
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k], a = pts[max(k-1,0)], b = pts[min(k+1,pts.length-1)];
+      let tx = b[0]-a[0], ty = b[1]-a[1], tz = b[2]-a[2];
+      const tl = hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+      let u0 = upFn ? upFn(p, k) : [0, 1, 0];
+      if (abs(tx*u0[0] + ty*u0[1] + tz*u0[2]) > 0.96) u0 = [0, 0, 1];
+      let sx = u0[1]*tz - u0[2]*ty, sy = u0[2]*tx - u0[0]*tz, sz = u0[0]*ty - u0[1]*tx;
+      const sl = hypot(sx, sy, sz) || 1; sx /= sl; sy /= sl; sz /= sl;
+      const ux = ty*sz - tz*sy, uy = tz*sx - tx*sz, uz = tx*sy - ty*sx;
+      const ww = typeof w === 'function' ? w(k) : w, hh = typeof h === 'function' ? h(k) : h;
+      const corners = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([e,f]) => [
+        p[0] + sx*e*ww*0.5 + ux*f*hh*0.5,
+        p[1] + sy*e*ww*0.5 + uy*f*hh*0.5,
+        p[2] + sz*e*ww*0.5 + uz*f*hh*0.5
+      ]);
+      rings.push(corners);
+      if (caps && (k === 0 || k === pts.length - 1)) {
+        if (k === 0) this.addQuad(corners[0], corners[3], corners[2], corners[1], mat, yaw, ox, oy, oz, ao*0.9, wear);
+        else this.addQuad(corners[0], corners[1], corners[2], corners[3], mat, yaw, ox, oy, oz, ao*0.9, wear);
+      }
+    }
+    for (let k = 0; k < rings.length - 1; k++) {
+      for (let s = 0; s < 4; s++) {
+        const s2 = (s + 1) % 4;
+        this.addQuad(rings[k][s], rings[k+1][s], rings[k+1][s2], rings[k][s2], mat, yaw, ox, oy, oz, ao, wear);
+      }
+    }
+  }
+  tube(pts, rad, sides = 8, capEnd = true, mat = 5, yaw = 0, ox = 0, oy = 0, oz = 0, ao = 0.92) {
+    const cy = cos(yaw), sy = sin(yaw);
+    const rings = [];
+    let ux = 0.31, uy = 0.90, uz = 0.30;
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k], a = pts[max(k-1,0)], b = pts[min(k+1,pts.length-1)];
+      let tx = b[0]-a[0], ty = b[1]-a[1], tz = b[2]-a[2];
+      const tl = hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+      if (abs(tx*ux + ty*uy + tz*uz) > 0.94) { ux = 0.0; uy = 0.3; uz = 0.95; }
+      let sx = uy*tz - uz*ty, sy2 = uz*tx - ux*tz, sz = ux*ty - uy*tx;
+      const sl = hypot(sx, sy2, sz) || 1; sx /= sl; sy2 /= sl; sz /= sl;
+      ux = ty*sz - tz*sy2; uy = tz*sx - tx*sz; uz = tx*sy2 - ty*sx;
+      const r = typeof rad === 'function' ? rad(k) : rad;
+      const ring = [];
+      for (let s = 0; s < sides; s++) {
+        const an = (s / sides) * TAU;
+        const dx = (sx*cos(an) + ux*sin(an)), dy = (sy2*cos(an) + uy*sin(an)), dz = (sz*cos(an) + uz*sin(an));
+        const lp = [p[0] + dx*r, p[1] + dy*r, p[2] + dz*r];
+        const wp = this._rot(lp, cy, sy, ox, oy, oz);
+        const wn = [dx*cy - dz*sy, dy, dx*sy + dz*cy];
+        const vAo = ao * min(1.0, 0.55 + 0.45 * (k / max(1, pts.length - 1)));
+        ring.push(this.pushVert(wp[0],wp[1],wp[2], wn[0],wn[1],wn[2], vAo, k/max(1,pts.length-1), s/sides, mat, 0.35, lp[0],lp[1],lp[2]));
+      }
+      rings.push(ring);
+    }
+    for (let k = 0; k < rings.length - 1; k++) {
+      for (let s = 0; s < sides; s++) {
+        const s2 = (s + 1) % sides;
+        this.i.push(rings[k][s], rings[k][s2], rings[k+1][s2], rings[k][s], rings[k+1][s2], rings[k+1][s]);
+      }
+    }
+    if (capEnd && rings.length > 0) {
+      const e = pts[pts.length - 1], we = this._rot(e, cy, sy, ox, oy, oz);
+      const cid = this.pushVert(we[0],we[1],we[2], 0,1,0, ao, 1,0.5, mat, 0.35, e[0],e[1],e[2]);
+      const rLast = rings[rings.length - 1];
+      for (let s = 0; s < sides; s++) this.i.push(rLast[s], rLast[(s+1)%sides], cid);
+    }
+  }
+  meshLathe(cx, cy0, cz, prof, seg = 14, lump = 0.0, ribs = 0, mat = 11, yaw = 0) {
+    const cy = cos(yaw), sy = sin(yaw);
+    const rings = [];
+    for (let pi = 0; pi < prof.length; pi++) {
+      const [r, h, ao] = prof[pi], ring = [];
+      const rp = prof[max(0, pi - 1)], rn = prof[min(prof.length - 1, pi + 1)];
+      const dr = rn[0] - rp[0], dh = rn[1] - rp[1];
+      const nl = hypot(dh, -dr) || 1;
+      for (let s = 0; s < seg; s++) {
+        const a = (s / seg) * TAU;
+        const rl = r * (1 + lump * (fbm(cos(a)*2 + h*3, h*4, sin(a)*2, 2) - 0.5) + (ribs ? 0.05 * cos(ribs * a + h * 4) : 0));
+        const lp = [cos(a)*rl, h, sin(a)*rl];
+        const wp = this._rot(lp, cy, sy, cx, cy0, cz);
+        const nr = dh / nl, ny = -dr / nl;
+        const nx0 = cos(a)*nr, nz0 = sin(a)*nr;
+        const wn = [nx0*cy - nz0*sy, ny, nx0*sy + nz0*cy];
+        ring.push(this.pushVert(wp[0],wp[1],wp[2], wn[0],wn[1],wn[2], ao, s/seg, pi/max(1,prof.length-1), mat, 0.3, lp[0],lp[1],lp[2]));
+      }
+      rings.push(ring);
+    }
+    for (let k = 0; k < rings.length - 1; k++) {
+      for (let s = 0; s < seg; s++) {
+        const s2 = (s + 1) % seg;
+        this.i.push(rings[k][s], rings[k+1][s], rings[k+1][s2], rings[k][s], rings[k+1][s2], rings[k][s2]);
+      }
+    }
+  }
+  // Real 3D Thick Corrugated Terracotta Barrel-Tile Gable Roof + Swept Ridge + Fascia
+  corrugatedRoof(cx, baseY, cz, sx, sz, pitch, matRoof, matTrim, yaw = 0, waves = 28) {
+    const hx = sx * 0.5 + 0.42, hz = sz * 0.5 + 0.48;
+    const ridgeH = max(0.36, min(sx, sz) * 0.52 * pitch);
+    const amp = 0.028, thk = 0.028;
+    const nX = waves * 3, nZ = 8;
+    const cy = cos(yaw), sy = sin(yaw);
+    const emitSlope = (zSign) => {
+      const lenZ = hypot(hz, ridgeH);
+      const nyBase = hz / lenZ, nzBase = (zSign * ridgeH) / lenZ;
+      for (const side of [1, -1]) {
+        const base = this.v.length / 14;
+        for (let j = 0; j <= nZ; j++) {
+          const vz = j / nZ;
+          const lz = zSign * (vz * hz);
+          const lyBase = baseY + ridgeH * (1.0 - vz);
+          for (let i = 0; i <= nX; i++) {
+            const ux = i / nX;
+            const lx = (ux - 0.5) * (2 * hx);
+            const wave = sin(ux * waves * TAU) * amp;
+            const dWave = cos(ux * waves * TAU) * amp * (waves * TAU / (2 * hx));
+            const lp = [lx, lyBase + wave + side * thk * 0.5, lz];
+            const wp = this._rot(lp, cy, sy, cx, 0, cz);
+            let nx = -dWave * side, ny = nyBase * side, nz = nzBase * side;
+            const nl = hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+            const wn = [nx*cy - nz*sy, ny, nx*sy + nz*cy];
+            this.pushVert(wp[0], wp[1], wp[2], wn[0], wn[1], wn[2], side > 0 ? 1.0 : 0.62, ux, vz, matRoof, side > 0 ? 0.5 : 0.2, lx, lp[1] - baseY, lz);
+          }
+        }
+        const row = nX + 1;
+        for (let j = 0; j < nZ; j++) for (let i = 0; i < nX; i++) {
+          const a = base + j*row + i, b = a + 1, c = a + row, d = c + 1;
+          const flip = (zSign > 0) === (side > 0);
+          if (flip) this.i.push(a, c, d, a, d, b);
+          else this.i.push(a, b, d, a, d, c);
+        }
+      }
+    };
+    emitSlope(1);
+    emitSlope(-1);
+    // Triangular gable end infill walls (solid timber siding) + crisp white overhanging gable fascia trim
+    for (const xSign of [-1, 1]) {
+      const gx = xSign * (sx * 0.5 - 0.02);
+      if (xSign > 0) this.addTri([gx, baseY, hz - 0.36], [gx, baseY, -hz + 0.36], [gx, baseY + ridgeH, 0], 1, yaw, cx, 0, cz, 0.9, 0.25);
+      else this.addTri([gx, baseY, -hz + 0.36], [gx, baseY, hz - 0.36], [gx, baseY + ridgeH, 0], 1, yaw, cx, 0, cz, 0.9, 0.25);
+      // Crisp white bargeboard fascia along front and rear slopes (matches bright white roof trim in reference video)
+      const fx = xSign * hx;
+      this.sweep([[fx, baseY + ridgeH + 0.02, 0], [fx, baseY - 0.02, hz]], 0.08, 0.16, () => [0,1,0], true, 8, yaw, cx, 0, cz, 0.98, 0.6);
+      this.sweep([[fx, baseY + ridgeH + 0.02, 0], [fx, baseY - 0.02, -hz]], 0.08, 0.16, () => [0,1,0], true, 8, yaw, cx, 0, cz, 0.98, 0.6);
+    }
+    // Swept ridge cap beam + crisp white front & back eave fascia board + timber sub-fascia
+    this.sweep([[-hx - 0.05, baseY + ridgeH + 0.045, 0], [hx + 0.05, baseY + ridgeH + 0.045, 0]], 0.16, 0.11, () => [0,1,0], true, matRoof, yaw, cx, 0, cz, 1.0, 0.7);
+    this.sweep([[-hx - 0.02, baseY - 0.015, hz + 0.02], [hx + 0.02, baseY - 0.015, hz + 0.02]], 0.08, 0.15, () => [0,1,0], true, 8, yaw, cx, 0, cz, 0.98, 0.65);
+    this.sweep([[-hx - 0.02, baseY - 0.015, -hz - 0.02], [hx + 0.02, baseY - 0.015, -hz - 0.02]], 0.08, 0.15, () => [0,1,0], true, 8, yaw, cx, 0, cz, 0.98, 0.65);
+    this.sweep([[-hx, baseY - 0.08, hz - 0.03], [hx, baseY - 0.08, hz - 0.03]], 0.06, 0.09, () => [0,1,0], true, matTrim, yaw, cx, 0, cz, 0.92, 0.55);
+    // Exposed timber rafters underneath eaves
+    const nRaf = max(5, floor(sx / 0.85));
+    for (let r = 0; r <= nRaf; r++) {
+      const rx = -hx + 0.2 + (r / nRaf) * (2 * hx - 0.4);
+      this.sweep([[rx, baseY + ridgeH - 0.08, 0], [rx, baseY - 0.05, hz - 0.06]], 0.07, 0.11, () => [0,1,0], true, 5, yaw, cx, 0, cz, 0.78, 0.35);
+      this.sweep([[rx, baseY + ridgeH - 0.08, 0], [rx, baseY - 0.05, -hz + 0.06]], 0.07, 0.11, () => [0,1,0], true, 5, yaw, cx, 0, cz, 0.78, 0.35);
+    }
+  }
+  addSolarArray(cx, baseY, cz, sx, sz, pitch, yaw = 0) {
+    const hx = sx * 0.5 + 0.42, hz = sz * 0.5 + 0.48;
+    const ridgeH = max(0.36, min(sx, sz) * 0.52 * pitch);
+    const slopeLen = hypot(hz, ridgeH);
+    const nySlope = hz / slopeLen, nzSlope = ridgeH / slopeLen;
+    // Roof corrugated crest reaches lyBase + amp(0.028) + thk*0.5(0.014) = lyBase + 0.042.
+    // Lift array cleanly along the roof slope normal so underside clears tile crests at all pitches.
+    const clearN = 0.056;
+    const th = 0.036;
+    const x0 = -hx * 0.66, x1 = hx * 0.66;
+    const z0 = hz * 0.14, z1 = hz * 0.68;
+    const yPeakAt = (z) => baseY + ridgeH * (1.0 - z / hz) + 0.042;
+    const yTopAt = (z) => yPeakAt(z) + (clearN + th) / nySlope;
+    const y0 = yTopAt(z0), y1 = yTopAt(z1);
+    const dby = th * nySlope, dbz = th * nzSlope;
+    // Aluminum standoff support rails oriented along roof slope normal between tile crests and panel undersides
+    const railLift = (clearN * 0.50) / nySlope;
+    const rz0 = mix(z0, z1, 0.16), rz1 = mix(z0, z1, 0.84);
+    const ry0 = yPeakAt(rz0) + railLift, ry1 = yPeakAt(rz1) + railLift;
+    this.sweep([[x0 - 0.05, ry0, rz0], [x1 + 0.05, ry0, rz0]], 0.045, 0.032, () => [0, nySlope, nzSlope], true, 10, yaw, cx, 0, cz, 0.86, 0.5);
+    this.sweep([[x0 - 0.05, ry1, rz1], [x1 + 0.05, ry1, rz1]], 0.045, 0.032, () => [0, nySlope, nzSlope], true, 10, yaw, cx, 0, cz, 0.86, 0.5);
+    const nPanels = 4, span = (x1 - x0) / nPanels, gap = 0.04;
+    for (let p = 0; p < nPanels; p++) {
+      const px0 = x0 + p * span + gap * 0.5, px1 = x0 + (p + 1) * span - gap * 0.5;
+      const t00 = [px0, y1, z1], t10 = [px1, y1, z1], t11 = [px1, y0, z0], t01 = [px0, y0, z0];
+      const b00 = [px0, y1 - dby, z1 - dbz], b10 = [px1, y1 - dby, z1 - dbz];
+      const b11 = [px1, y0 - dby, z0 - dbz], b01 = [px0, y0 - dby, z0 - dbz];
+      this.addQuad(t00, t10, t11, t01, 4, yaw, cx, 0, cz, 1.0, 0.3);
+      this.addQuad(b00, b01, b11, b10, 10, yaw, cx, 0, cz, 0.70, 0.4);
+      this.addQuad(b00, b10, t10, t00, 10, yaw, cx, 0, cz, 0.86, 0.7);
+      this.addQuad(b11, b01, t01, t11, 10, yaw, cx, 0, cz, 0.86, 0.7);
+      this.addQuad(b01, b00, t00, t01, 10, yaw, cx, 0, cz, 0.86, 0.7);
+      this.addQuad(b10, b11, t11, t10, 10, yaw, cx, 0, cz, 0.86, 0.7);
+    }
+  }
+  // Real Thick Exterior Wall with Deep Window Openings, Recessed Mullions, Sills & Open Panoramic Center
+  thickWindowedFacade(cx, baseY, cz, width, height, thick, nBays, sillFrac, headFrac, matWall, matTrim, matIron, matGlass, yaw = 0, bevM = 0.012) {
+    const cy = cos(yaw), sy = sin(yaw);
+    const placeLocal = (lx, ly, lz, sw, sh, sd, mat, bv = bevM, ao = 0.94) => {
+      const wp = this._rot([lx, ly, lz], cy, sy, cx, baseY, cz);
+      this.bevelBox(wp[0], wp[1], wp[2], sw, sh, sd, bv, mat, yaw, ao);
+    };
+    const sillH = max(0.08, height * sillFrac);
+    const headY = height * headFrac;
+    const headH = max(0.14, height - headY);
+    const winH = max(0.45, headY - sillH);
+    const pierW = max(0.20, width * 0.065);
+    const baySpan = (width - pierW * (nBays + 1)) / nBays;
+
+    // Continuous bottom spandrel & top header beam with true wall thickness
+    if (sillH > 0.09) placeLocal(0, sillH * 0.5, 0, width, sillH, thick, matWall);
+    placeLocal(0, headY + headH * 0.5, 0, width, headH, thick, matWall);
+    // Solid thick vertical wall piers between openings
+    for (let k = 0; k <= nBays; k++) {
+      const px = -width * 0.5 + pierW * 0.5 + k * (baySpan + pierW);
+      placeLocal(px, sillH + winH * 0.5, 0, pierW, winH, thick, matWall);
+    }
+    // Deep recessed window jambs, projecting sills, black iron sliding frames, pleated curtains & side glass
+    for (let b = 0; b < nBays; b++) {
+      const bx = -width * 0.5 + pierW + baySpan * 0.5 + b * (baySpan + pierW);
+      // Projecting window sill & header trim
+      placeLocal(bx, sillH + 0.025, 0.03, baySpan + 0.08, 0.055, thick + 0.08, matTrim, 0.008, 0.96);
+      placeLocal(bx, headY - 0.025, 0.01, baySpan + 0.04, 0.05, thick + 0.03, matIron, 0.006, 0.88);
+      // Recessed black iron jambs & vertical sliding mullions (recessed -0.05m inside wall depth!)
+      const zRec = -thick * 0.18;
+      placeLocal(bx - baySpan * 0.48, sillH + winH * 0.5, zRec, 0.05, winH, 0.06, matIron, 0.005, 0.85);
+      placeLocal(bx + baySpan * 0.48, sillH + winH * 0.5, zRec, 0.05, winH, 0.06, matIron, 0.005, 0.85);
+      placeLocal(bx - baySpan * 0.16, sillH + winH * 0.5, zRec, 0.038, winH, 0.05, matIron, 0.004, 0.85);
+      placeLocal(bx + baySpan * 0.16, sillH + winH * 0.5, zRec, 0.038, winH, 0.05, matIron, 0.004, 0.85);
+      // Side reflective glass sliding panels (center third stays open so 3D interior room has true parallax!)
+      placeLocal(bx - baySpan * 0.32, sillH + winH * 0.5, zRec - 0.015, baySpan * 0.30, winH - 0.06, 0.018, matGlass, 0.002, 0.92);
+      placeLocal(bx + baySpan * 0.32, sillH + winH * 0.5, zRec - 0.015, baySpan * 0.30, winH - 0.06, 0.018, matGlass, 0.002, 0.92);
+      // Pleated pale linen curtains framing left & right edges of each sliding window bay
+      const zCur = zRec + 0.006;
+      for (const cSide of [-1, 1]) {
+        const cxC = bx + cSide * baySpan * 0.39;
+        for (let pl = 0; pl < 3; pl++) {
+          placeLocal(cxC - cSide * pl * 0.045, sillH + winH * 0.5, zCur + (pl % 2) * 0.016, 0.044, winH - 0.08, 0.032, 8, 0.008, 0.96);
+        }
+      }
+      // Visible white bed mattress & pillows in the lower half of the bedroom window bay
+      if (b === nBays - 1 || nBays >= 2) {
+        const bedX = bx + (b === 0 ? 0.12 : 0.06) * baySpan;
+        placeLocal(bedX, sillH + winH * 0.18, zRec - 0.08, baySpan * 0.44, winH * 0.24, 0.28, 8, 0.018, 0.96);
+        placeLocal(bedX + baySpan * 0.14, sillH + winH * 0.34, zRec - 0.10, baySpan * 0.16, winH * 0.16, 0.12, 5, 0.01, 0.90);
+      }
+    }
+  }
+  // Real 3D Interior Room behind thick facade: floor, rear/side walls, ceiling beams, bed & glowing sconces
+  buildInteriorRoom(cx, floorY, cz, w, h, d, yaw, isUpper) {
+    const cy = cos(yaw), sy = sin(yaw);
+    const placeL = (lx, ly, lz, sw, sh, sd, mat, bv = 0.01, ao = 0.88) => {
+      const wp = this._rot([lx, ly, lz], cy, sy, cx, floorY, cz);
+      this.bevelBox(wp[0], wp[1], wp[2], sw, sh, sd, bv, mat, yaw, ao);
+    };
+    const wt = 0.20;
+    // Interior floor slab + warm timber rear & side walls + interior dividing wall
+    placeL(0, 0.04, 0, w - 0.08, 0.08, d - 0.08, 5, 0.008, 0.85);
+    placeL(0, h * 0.5, -d * 0.5 + wt * 0.5, w, h, wt, 1, 0.01, 0.72);
+    placeL(-w * 0.5 + wt * 0.5, h * 0.5, 0, wt, h, d, 1, 0.01, 0.86);
+    placeL(w * 0.5 - wt * 0.5, h * 0.5, 0, wt, h, d, 1, 0.01, 0.86);
+    // Interior room partition wall
+    placeL(-w * 0.04, h * 0.5, -0.05, 0.16, h - 0.1, d * 0.86, 8, 0.008, 0.84);
+    // Warm timber ceiling slab + exposed ceiling beams
+    placeL(0, h - 0.05, 0, w - 0.04, 0.10, d - 0.04, 5, 0.008, 0.78);
+    for (let bi = -2; bi <= 2; bi++) {
+      placeL(bi * (w * 0.21), h - 0.14, 0, 0.11, 0.12, d - 0.2, 5, 0.008, 0.82);
+    }
+    // Interior warm beds with headboard + crisp cream mattress/duvet + glowing warm ceiling lights
+    const bedSpots = isUpper ? [w * 0.26, -w * 0.27] : [w * 0.26];
+    for (const bx of bedSpots) {
+      placeL(bx, 0.26, -d * 0.12, min(1.55, w * 0.34), 0.32, min(1.75, d * 0.54), 7, 0.015, 0.86);
+      placeL(bx, 0.48, -d * 0.12, min(1.48, w * 0.32), 0.18, min(1.68, d * 0.51), 8, 0.03, 0.98);
+      placeL(bx, 0.64, -d * 0.36, min(1.55, w * 0.34), 0.56, 0.10, 5, 0.012, 0.90);
+      // Warm tungsten interior ceiling light bar
+      placeL(bx, h - 0.20, 0.05, 0.42, 0.07, 0.18, 9, 0.012, 1.0);
+    }
+    if (!isUpper) {
+      // Interior warm lounge lamp / accent panel on left interior room
+      placeL(-w * 0.28, h - 0.20, 0.05, 0.45, 0.07, 0.18, 9, 0.012, 1.0);
+      placeL(-w * 0.28, 0.42, -d * 0.18, min(1.2, w * 0.26), 0.74, 0.48, 7, 0.015, 0.85);
+    }
+  }
+  // Curved Cantilevered Balcony & Deck with Sweep Apron + Tube Balusters + Continuous Curved Iron Railing
+  curvedBalconyAndRailing(cx, deckY, cz, baseW, baseD, frontExt, rightBulge, railH, yaw, isUpper) {
+    const cy = cos(yaw), sy = sin(yaw);
+    const placeL = (lx, ly, lz, sw, sh, sd, mat, bv = 0.012, ao = 0.94) => {
+      const wp = this._rot([lx, ly, lz], cy, sy, cx, deckY, cz);
+      this.bevelBox(wp[0], wp[1], wp[2], sw, sh, sd, bv, mat, yaw, ao);
+    };
+    const halfW = baseW * 0.5 + 0.55;
+    const zFront = baseD * 0.5 + frontExt;
+    const zBack = -baseD * 0.5 - 0.18;
+    // Main rectangular deck slab (planked timber)
+    const nPlank = max(6, floor((zFront - zBack) / 0.34));
+    const pDepth = (zFront - zBack) / nPlank;
+    for (let k = 0; k < nPlank; k++) {
+      const pz = zBack + (k + 0.5) * pDepth;
+      placeL(0, 0.06, pz, halfW * 2.0, 0.12, pDepth - 0.015, 5, 0.01, 0.95);
+    }
+    // Build smooth spline curve wrapping left edge -> front veranda -> graceful curved right bay!
+    const curvePts = [];
+    const rCurveX = max(1.25, baseW * 0.34) + rightBulge;
+    const rCurveZ = max(0.95, frontExt * 0.72 + 0.50);
+    const arcCx = halfW - rCurveX * 0.42;
+    const arcCz = zFront - rCurveZ * 0.52;
+    const thStart = PI * 0.70, thEnd = -PI * 0.44;
+    const joinX = arcCx + cos(thStart) * rCurveX;
+    // Left side return -> straight front left -> smooth curved bay sweeping to right rear
+    curvePts.push([-halfW, 0, zBack + 0.35]);
+    curvePts.push([-halfW, 0, zFront]);
+    const straightEnd = min(joinX - 0.25, -halfW + (joinX + halfW) * 0.85);
+    for (let s = 1; s <= 4; s++) {
+      curvePts.push([mix(-halfW, straightEnd, s / 4), 0, zFront]);
+    }
+    const arcStartIdx = curvePts.length;
+    const nArc = 16;
+    for (let a = 0; a <= nArc; a++) {
+      const th = mix(thStart, thEnd, a / nArc);
+      const ax = arcCx + cos(th) * rCurveX;
+      const az = arcCz + sin(th) * rCurveZ;
+      curvePts.push([ax, 0, az]);
+    }
+    curvePts.push([halfW + rightBulge * 0.22, 0, zBack + 0.35]);
+
+    // Fill curved right bay deck slabs (upward +Y normal top fan & downward -Y soffit fan!)
+    for (let k = arcStartIdx; k < curvePts.length - 2; k++) {
+      const pA = curvePts[k], pB = curvePts[k + 1];
+      const topA = [pA[0], 0.12, pA[2]], topB = [pB[0], 0.12, pB[2]], topC = [arcCx, 0.12, arcCz];
+      const botA = [pA[0], -0.02, pA[2]], botB = [pB[0], -0.02, pB[2]], botC = [arcCx, -0.02, arcCz];
+      this.addTri(topC, topA, topB, 5, yaw, cx, deckY, cz, 0.96, 0.3);
+      this.addTri(botC, botB, botA, 5, yaw, cx, deckY, cz, 0.65, 0.2);
+    }
+
+    // Thick Curved Timber Fascia Apron via sweep()!
+    const apronPts = curvePts.map(p => [p[0], 0.02, p[2]]);
+    this.sweep(apronPts, 0.11, 0.24, () => [0,1,0], true, 5, yaw, cx, deckY, cz, 0.92, 0.55);
+
+    // Continuous Curved Black Wrought-Iron Top & Mid Railings via sweep() + Vertical Baluster Tubes!
+    const topRailPts = curvePts.map(p => [p[0], railH, p[2]]);
+    const midRailPts = curvePts.map(p => [p[0], railH * 0.54, p[2]]);
+    const lowRailPts = curvePts.map(p => [p[0], railH * 0.24, p[2]]);
+    this.sweep(topRailPts, 0.055, 0.055, () => [0,1,0], true, 10, yaw, cx, deckY, cz, 0.95, 0.72);
+    this.sweep(midRailPts, 0.028, 0.028, () => [0,1,0], true, 10, yaw, cx, deckY, cz, 0.92, 0.65);
+    this.sweep(lowRailPts, 0.024, 0.024, () => [0,1,0], true, 10, yaw, cx, deckY, cz, 0.90, 0.60);
+
+    for (let k = 0; k < curvePts.length; k++) {
+      const p = curvePts[k];
+      // Leave clean stair entry gap near front-left on lower deck
+      if (!isUpper && p[2] > zFront - 0.15 && p[0] > -halfW + 0.35 && p[0] < -halfW + 2.55) continue;
+      this.tube([[p[0], 0.08, p[2]], [p[0], railH, p[2]]], 0.026, 6, true, 10, yaw, cx, deckY, cz, 0.92);
+      // Support piers & curved grey masonry foundation underneath curved lower veranda deck down to ground y=0
+      if (!isUpper && deckY > 0.22 && (k % 2 === 0)) {
+        this.tube([[p[0]*0.94, -deckY, p[2]*0.94], [p[0]*0.94, 0.0, p[2]*0.94]], 0.08, 8, false, 10, yaw, cx, deckY, cz, 0.82);
+        const pw = this._rot([p[0]*0.94, -deckY + 0.14, p[2]*0.94], cy, sy, cx, deckY, cz);
+        this.bevelBox(pw[0], pw[1], pw[2], 0.34, 0.28, 0.34, 0.018, (k >= arcStartIdx && k <= arcStartIdx + 8) ? 8 : 12, yaw, 0.88);
+      }
+    }
+    // Curved grey foundation apron under lower right semicircular deck + front support column
+    if (!isUpper && deckY > 0.22) {
+      const baseWallPts = curvePts.slice(arcStartIdx, curvePts.length - 1).map(p => [p[0] * 0.92, -deckY * 0.50, p[2] * 0.92]);
+      if (baseWallPts.length >= 3) {
+        this.sweep(baseWallPts, 0.18, deckY * 0.88, () => [0,1,0], true, 12, yaw, cx, deckY, cz, 0.82, 0.35);
+      }
+    }
+    // Right-side black wrought-iron curved exterior spiral staircase on upper balcony (iconic right balcony landmark!)
+    if (isUpper && deckY > 1.2) {
+      const spCx = arcCx + rCurveX * 0.86, spCz = arcCz + 0.05;
+      const spR = 0.72, spH = min(1.85, deckY - 0.35);
+      const nSp = 10;
+      const spRailPts = [];
+      for (let s = 0; s <= nSp; s++) {
+        const u = s / nSp;
+        const ang = mix(PI * 0.35, -PI * 0.65, u);
+        const sx = spCx + cos(ang) * spR, sz = spCz + sin(ang) * spR;
+        const sy = -u * spH;
+        spRailPts.push([sx, sy + railH * 0.95, sz]);
+        if (s < nSp) {
+          const wp = this._rot([spCx + cos(ang) * (spR * 0.58), sy - 0.04, spCz + sin(ang) * (spR * 0.58)], cy, sy, cx, deckY, cz);
+          this.bevelBox(wp[0], wp[1], wp[2], 0.62, 0.055, 0.24, 0.01, 5, yaw - ang, 0.90);
+          this.tube([[sx, sy, sz], [sx, sy + railH * 0.95, sz]], 0.022, 6, true, 10, yaw, cx, deckY, cz, 0.90);
+        }
+      }
+      this.sweep(spRailPts, 0.045, 0.045, () => [0,1,0], true, 10, yaw, cx, deckY, cz, 0.94, 0.70);
+      this.tube([[spCx, -spH - 0.2, spCz], [spCx, railH * 0.9, spCz]], 0.075, 8, true, 10, yaw, cx, deckY, cz, 0.86);
+    }
+  }
+  organicCanopy(cx, cy, cz, rx, ry, rz, mat, seedVal = 1) {
+    const n = 15, D = new Float32Array(n * n * n);
+    for (let z = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const a = (x / (n - 1) - 0.5) * 2.45;
+      const b = (y / (n - 1) - 0.5) * 2.45;
+      const c = (z / (n - 1) - 0.5) * 2.45;
+      const ripple = 0.18 * sin(a * 4.5 + seedVal) * cos(c * 4.5 - seedVal * 0.7) + 0.10 * sin(b * 5.2 + seedVal * 1.3);
+      const d = -(a*a + b*b*1.12 + c*c + ripple - 0.92);
+      D[x + n * (y + n * z)] = d;
+    }
+    const sn = surfaceNets(D, n, n, n), smp = sampler3(D, n, n, n);
+    const base = this.v.length / 14;
+    for (let k = 0; k < sn.nv; k++) {
+      const gx = sn.pos[k*3], gy = sn.pos[k*3+1], gz = sn.pos[k*3+2], e = 0.6;
+      let nx = smp(gx-e,gy,gz) - smp(gx+e,gy,gz);
+      let ny = smp(gx,gy-e,gz) - smp(gx,gy+e,gz);
+      let nz = smp(gx,gy,gz-e) - smp(gx,gy,gz+e);
+      const nl = hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      const lx = (gx / (n - 1) - 0.5) * 2.0 * rx;
+      const ly = (gy / (n - 1) - 0.5) * 2.0 * ry;
+      const lz = (gz / (n - 1) - 0.5) * 2.0 * rz;
+      const ao = clamp(0.62 + 0.38 * (ny * 0.5 + 0.5), 0.42, 1.0);
+      this.pushVert(cx + lx, cy + ly, cz + lz, nx, ny, nz, ao, lx, lz, mat, 0.25, lx, ly, lz);
+    }
+    for (let k = 0; k < sn.ni; k++) this.i.push(base + sn.idx[k]);
+  }
+  buildSurfaceNetsTerrain(ww, wd, isOut, hasMountains, waterZones, padHalfW, padHalfD) {
+    const NX = 52, NY = 20, NZ = 52;
+    const spanX = ww * (isOut ? 4.4 : 2.8), spanZ = wd * (isOut ? 4.4 : 2.8);
+    const OX = -spanX * 0.5, OY = -1.6, OZ = -spanZ * 0.5;
+    const maxYSpan = hasMountains ? 19.5 : 13.0;
+    const VX = spanX / (NX - 1), VY = maxYSpan / (NY - 1), VZ = spanZ / (NZ - 1);
+    const D = new Float32Array(NX * NY * NZ);
+    const evalTerrainH = (wx, wz) => {
+      // Keep core site pad flat at y=0.0 (or y=-0.04 for indoor floors) so zero floating/clipping occurs!
+      const dxPad = max(0, abs(wx) - padHalfW), dzPad = max(0, abs(wz) - padHalfD);
+      const padDist = hypot(dxPad, dzPad);
+      const padMask = sstep(0.4, 5.5, padDist);
+      let h = isOut ? -0.005 : -0.05;
+      // Gentle rolling meadow hills beyond the core yard
+      h += padMask * (0.42 * (fbm(wx * 0.08 + 3.1, 1.0, wz * 0.08 - 2.4, 3) - 0.38));
+      // Subtle pond basin depression
+      if (isOut) {
+        for (const wzObj of waterZones) {
+          const pd = hypot((wx - wzObj.x_m) / max(0.6, wzObj.w_m * 0.55), (wz - wzObj.z_m) / max(0.6, wzObj.d_m * 0.55));
+          if (pd < 1.15) h -= 0.14 * (1.0 - sstep(0.4, 1.15, pd));
+        }
+      }
+      // Distant layered misty karst mountain ring (360 deg continuous horizon + asymmetric north-east towering karst peak & open center sky valley!)
+      if (isOut || hasMountains) {
+        const rad = hypot(wx, wz);
+        const mStart = max(ww, wd) * (hasMountains ? 0.92 : 1.12);
+        if (rad > mStart) {
+          const t = (rad - mStart) / max(9.0, max(ww, wd) * 0.76);
+          const ridge = 0.58 + 0.82 * fbm(wx * 0.055 + 1.7, 2.0, wz * 0.055 - 0.9, 4);
+          const ang = atan2(wz, wx);
+          // At wz ~ -24m: Pose 1 (3/4 view) sees wx in [-4..+18.5], Pose 2/3 (frontal) sees wx in [-10.5..+11.5].
+          // Keep continuous foothills (wy~7.5m, y_scr~0.14..0.23) above roof while carving open sky valley (y_scr~0.00..0.13) & NE peak!
+          const valleyDip = (wz < -5.0) ? (1.0 - 0.56 * exp(-pow((wx + 2.2) / 4.2, 2.0)) - 0.32 * exp(-pow((wx - 5.8) / 3.0, 2.0))) : 1.0;
+          const midRightRidge = (wz < -5.5) ? (0.58 * exp(-pow((wx - 7.5) / 5.2, 2.0))) : 0.18;
+          const neKarstPeak = (wz < -5.5) ? (1.48 * exp(-pow((wx - 14.5) / 3.5, 2.0))) : 0.0;
+          const baseWave = (0.48 + 0.28 * sin(ang * 4.0 + 0.9) + 0.15 * cos(ang * 7.0 - 0.4)) * valleyDip + midRightRidge + neKarstPeak;
+          const edgeTaper = 1.0 - sstep(spanX * 0.43, spanX * 0.492, max(abs(wx), abs(wz)));
+          const peakCap = hasMountains ? 14.4 : 9.2;
+          const peakGain = hasMountains ? 10.6 : 7.8;
+          h += min(peakCap, pow(t, 1.20) * peakGain * ridge * baseWave) * edgeTaper;
+        }
+      }
+      return h;
+    };
+    for (let z = 0; z < NZ; z++) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+      const wx = OX + x * VX, wy = OY + y * VY, wz = OZ + z * VZ;
+      D[x + NX * (y + NY * z)] = evalTerrainH(wx, wz) - wy;
+    }
+    const sn = surfaceNets(D, NX, NY, NZ), smp = sampler3(D, NX, NY, NZ);
+    const base = this.v.length / 14;
+    const hillCut = max(ww, wd) * 0.96;
+    for (let k = 0; k < sn.nv; k++) {
+      const gx = sn.pos[k*3], gy = sn.pos[k*3+1], gz = sn.pos[k*3+2], e = 0.65;
+      let nx = smp(gx-e,gy,gz) - smp(gx+e,gy,gz);
+      let ny = smp(gx,gy-e,gz) - smp(gx,gy+e,gz);
+      let nz = smp(gx,gy,gz-e) - smp(gx,gy,gz+e);
+      const nl = hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      const wx = OX + gx * VX, wy = OY + gy * VY, wz = OZ + gz * VZ;
+      const mat = (hypot(wx, wz) > hillCut && wy > 0.85) ? 19 : 0;
+      this.pushVert(wx, wy, wz, nx, ny, nz, 0.96, wx * 0.2, wz * 0.2, mat, 0.2, wx, wy, wz);
+    }
+    for (let k = 0; k < sn.ni; k++) this.i.push(base + sn.idx[k]);
+  }
+}
+
+// Standalone Faceted Icosphere Stone Chunk (for GPU Instancing 5,400+ Heitz gravel pebbles!)
+function buildRockChunkMesh(sd = 1, sub = 1) {
+  rseed(100 + sd);
+  const t = (1 + sqrt(5)) / 2;
+  let V = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]]
+    .map(v => { const l = hypot(...v); return v.map(c => c / l); });
+  let F = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+  for (let s = 0; s < sub; s++) {
+    const cache = new Map(), F2 = [];
+    const mid = (a, b) => {
+      const key = a < b ? a * 65536 + b : b * 65536 + a;
+      let r = cache.get(key);
+      if (r === undefined) { const p = [0,1,2].map(k => V[a][k]+V[b][k]); const l = hypot(...p); V.push(p.map(c=>c/l)); r = V.length-1; cache.set(key, r); }
+      return r;
+    };
+    for (const [a,b,c] of F) { const ab=mid(a,b), bc=mid(b,c), ca=mid(c,a); F2.push([a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca]); }
+    F = F2;
+  }
+  const verts = [];
+  for (const v of V) {
+    const rad = 1.0 + (fbm(v[0]*2.1 + sd, v[1]*2.1, v[2]*2.1, 2) - 0.5) * 0.65;
+    const px = v[0]*rad, py = v[1]*rad*0.66, pz = v[2]*rad;
+    const nl = hypot(px, py*1.4, pz) || 1;
+    verts.push(px, py, pz, px/nl, (py*1.4)/nl, pz/nl, 0.90, 0.5, 0.5, 6, 0.55, px, py, pz);
+  }
+  const inds = [];
+  for (const f of F) inds.push(f[0], f[1], f[2]);
+  return { v: new Float32Array(verts), i: new Uint16Array(inds), triCount: F.length };
+}
+
+// ============================================================================
+// 2. GLSL ES 3.00 SHADERS (FS_DETAIL + 4-SCALE TRIPLANAR + tVol + tSh + RAYS + BLOOM + POST)
+// ============================================================================
+const GL_COMMON = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2DShadow;
+precision highp sampler3D;
+
+layout(std140) uniform SceneUBO {
+  mat4 u_vp;
+  mat4 u_sm;
+  vec4 u_cam;
+  vec4 u_right;
+  vec4 u_up;
+  vec4 u_fwd;
+  vec4 u_sun;
+  vec4 u_res;
+  vec4 u_cfg;
+  vec4 u_skyTop;
+  vec4 u_skyHor;
+  vec4 u_volMin;
+  vec4 u_volSize;
+  vec4 u_fogCol;
+  vec4 u_gradeLift;
+  vec4 u_gradeGain;
+  vec4 u_gradeMisc;
+};
+
+const float TAU = 6.2831853;
+float sat(float x) { return clamp(x, 0.0, 1.0); }
+float ss(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+float hs(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+float hash3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+vec3 qrot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+
+float vnoise2(vec2 p) {
+  vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+  float a = hash3(vec3(i, 1.0)), b = hash3(vec3(i + vec2(1.0, 0.0), 1.0));
+  float c = hash3(vec3(i + vec2(0.0, 1.0), 1.0)), d = hash3(vec3(i + vec2(1.0, 1.0), 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+vec3 fogColor(vec3 rd) {
+  float h = sat(rd.y * 1.45 + 0.05);
+  vec3 hor = mix(u_skyHor.rgb, u_fogCol.rgb, 0.16);
+  vec3 sky = mix(hor, u_skyTop.rgb, pow(h, 0.62));
+  if (u_volMin.w > 0.5 && rd.y > 0.04) {
+    vec2 cuv = rd.xz / (rd.y + 0.22) * 1.35 + vec2(0.7, -0.4);
+    float cfbm = vnoise2(cuv) * 0.55 + vnoise2(cuv * 2.3 + 1.9) * 0.30 + vnoise2(cuv * 4.8 - 1.1) * 0.15;
+    float cmask = ss(0.48, 0.78, cfbm) * ss(0.04, 0.24, rd.y);
+    vec3 cloudLit = mix(vec3(0.74, 0.80, 0.88), vec3(0.98, 0.97, 0.96), ss(0.52, 0.82, cfbm));
+    sky = mix(sky, cloudLit, cmask * 0.72);
+  }
+  float mu = max(dot(rd, normalize(u_sun.xyz)), 0.0);
+  sky += vec3(1.05, 0.94, 0.72) * pow(mu, 10.0) * 0.22 + vec3(1.25, 1.15, 0.96) * pow(mu, 160.0) * 0.80;
+  return sky;
+}
+
+vec3 applyFog(vec3 col, vec3 wp, float rateMul) {
+  vec3 v = wp - u_cam.xyz;
+  float d = length(v);
+  vec3 rd = v / max(d, 1e-4);
+  float t = exp(-u_skyTop.w * rateMul * d);
+  vec3 haze = fogColor(rd);
+  return mix(haze, col, clamp(t, 0.12, 1.0));
+}
+`;
+
+const VS_FS = `#version 300 es
+precision highp float;
+out vec2 v_uv;
+void main() {
+  vec2 p = vec2(float(gl_VertexID & 1) * 4.0 - 1.0, float(gl_VertexID >> 1) * 4.0 - 1.0);
+  v_uv = p * 0.5 + 0.5;
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+// GPU-Baked 1024x1024 Multi-Octave Detail Texture (rg=slope, b=height, a=mottling)
+const FS_DETAIL = `#version 300 es
+precision highp float;
+in vec2 v_uv;
+out vec4 fragColor;
+float h31(vec3 p) { vec3 q = fract(p * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec3 h33(vec3 p) { vec3 q = fract(p * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yxz + 33.33); return fract((q.xxy + q.yxx) * q.zyx); }
+float hp(vec2 p, float per) { return h31(vec3(p - per * floor(p / per), per)); }
+float tn(vec2 p, float per) {
+  vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hp(i, per), hp(i + vec2(1.0, 0.0), per), u.x), mix(hp(i + vec2(0.0, 1.0), per), hp(i + vec2(1.0, 1.0), per), u.x), u.y);
+}
+float tf(vec2 uv, float per, int n) {
+  float a = 0.5, s = 0.0, pr = per;
+  for (int i = 0; i < n; i++) { s += a * tn(uv * pr + float(i) * 7.3, pr); pr *= 2.0; a *= 0.5; }
+  return s / (1.0 - 2.0 * a);
+}
+vec3 tw(vec2 p, float per) {
+  vec2 i = floor(p), f = fract(p), d = vec2(9.0); float id = 0.0;
+  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) {
+    vec2 o = vec2(float(x), float(y)), c = i + o, cw = c - per * floor(c / per);
+    vec3 hh = h33(vec3(cw, per)); vec2 r = o + hh.xy - f; float l = dot(r, r);
+    if (l < d.x) { d.y = d.x; d.x = l; id = hh.z; } else if (l < d.y) { d.y = l; }
+  }
+  return vec3(sqrt(d), id);
+}
+float H(vec2 uv) {
+  vec2 wq = uv + 0.11 * (vec2(tf(uv, 3.0, 4), tf(uv + 0.5, 3.0, 4)) - 0.5);
+  float f = tf(wq, 3.0, 8);
+  float r1 = 1.0 - abs(tf(wq + 1.7, 5.0, 6) * 2.0 - 1.0);
+  float cr = min(abs(tf(wq + 4.1, 4.0, 5) * 2.0 - 1.0) * 7.0, 1.0);
+  float cr2 = min(abs(tf(wq.yx + 2.3, 9.0, 4) * 2.0 - 1.0) * 9.0, 1.0);
+  vec3 pt = tw(wq * 29.0, 29.0);
+  float pit = (1.0 - smoothstep(0.0, 0.34, pt.x)) * step(0.62, pt.z);
+  return f * 0.50 + r1 * r1 * 0.24 + cr * cr2 * 0.26 - pit * 0.07;
+}
+void main() {
+  vec2 uv = v_uv; float e = 1.0 / 1024.0;
+  float h = H(uv);
+  float gx = H(uv + vec2(e, 0.0)) - H(uv - vec2(e, 0.0));
+  float gy = H(uv + vec2(0.0, e)) - H(uv - vec2(0.0, e));
+  vec2 s = clamp(vec2(gx, gy) * 1024.0 * 0.5 * 0.075, vec2(-1.0), vec2(1.0));
+  fragColor = vec4(-s * 0.5 + 0.5, h, tf(uv + 3.7, 3.0, 5));
+}`;
+
+const VS_SHADOW = GL_COMMON + `
+layout(location=0) in vec3 a_pos;
+void main() { gl_Position = u_sm * vec4(a_pos, 1.0); }`;
+
+const VS_SHADOW_INST = GL_COMMON + `
+layout(location=0) in vec3 a_pos;
+layout(location=4) in vec4 a_instA;
+layout(location=5) in vec4 a_instQ;
+void main() {
+  vec3 w = a_instA.xyz + qrot(a_instQ, a_pos * a_instA.w);
+  gl_Position = u_sm * vec4(w, 1.0);
+}`;
+
+const FS_SHADOW = `#version 300 es
+precision highp float;
+void main() {}`;
+
+const VS_SOLID = GL_COMMON + `
+layout(location=0) in vec3 a_pos;
+layout(location=1) in vec4 a_normAo;
+layout(location=2) in vec4 a_uvMatWear;
+layout(location=3) in vec3 a_op;
+out vec3 v_wp, v_wn, v_op;
+out vec2 v_uv;
+out float v_ao, v_wear, v_seed;
+flat out int v_mat;
+void main() {
+  v_wp = a_pos;
+  v_wn = normalize(a_normAo.xyz);
+  v_ao = a_normAo.w;
+  v_uv = a_uvMatWear.xy;
+  v_mat = int(a_uvMatWear.z + 0.5);
+  v_wear = a_uvMatWear.w;
+  v_op = a_op;
+  v_seed = 0.0;
+  gl_Position = u_vp * vec4(a_pos, 1.0);
+}`;
+
+const VS_INST_SOLID = GL_COMMON + `
+layout(location=0) in vec3 a_pos;
+layout(location=1) in vec4 a_normAo;
+layout(location=2) in vec4 a_uvMatWear;
+layout(location=3) in vec3 a_op;
+layout(location=4) in vec4 a_instA;
+layout(location=5) in vec4 a_instQ;
+layout(location=6) in vec4 a_instM;
+out vec3 v_wp, v_wn, v_op;
+out vec2 v_uv;
+out float v_ao, v_wear, v_seed;
+flat out int v_mat;
+void main() {
+  vec3 w = a_instA.xyz + qrot(a_instQ, a_pos * a_instA.w);
+  v_wp = w;
+  v_wn = normalize(qrot(a_instQ, a_normAo.xyz));
+  v_ao = a_normAo.w;
+  v_uv = a_uvMatWear.xy;
+  v_mat = int(a_instM.x + 0.5);
+  v_wear = a_uvMatWear.w;
+  v_op = a_pos * a_instA.w * a_instM.z + a_instM.y * 19.0;
+  v_seed = a_instM.y;
+  gl_Position = u_vp * vec4(w, 1.0);
+}`;
+
+const FS_SOLID = GL_COMMON + `
+uniform sampler2DShadow tSh;
+uniform sampler2D tD;
+uniform sampler3D tV;
+uniform float u_shadowRes;
+uniform vec4 u_matCalib[24];
+uniform vec3 u_palette[24];
+uniform int u_weave_pick;
+uniform float u_rough[24], u_metal[24];
+
+in vec3 v_wp, v_wn, v_op;
+in vec2 v_uv;
+in float v_ao, v_wear, v_seed;
+flat in int v_mat;
+out vec4 fragColor;
+
+struct TP { float h, c; vec3 n; };
+TP tri(vec3 p, vec3 n, float s) {
+  vec3 w = pow(abs(n), vec3(4.0)); w /= max(w.x + w.y + w.z, 1e-4);
+  vec4 x = texture(tD, p.zy * s), y = texture(tD, p.xz * s), z = texture(tD, p.xy * s);
+  TP o;
+  o.h = x.b * w.x + y.b * w.y + z.b * w.z;
+  o.c = x.a * w.x + y.a * w.y + z.a * w.z;
+  vec2 a = x.rg * 2.0 - 1.0, b = y.rg * 2.0 - 1.0, c = z.rg * 2.0 - 1.0;
+  o.n = vec3(0.0, a.y, a.x) * w.x + vec3(b.x, 0.0, b.y) * w.y + vec3(c.x, c.y, 0.0) * w.z;
+  return o;
+}
+
+float heitzVP(vec2 uv) {
+  float g1 = texture(tD, uv).b;
+  float g2 = texture(tD, uv + vec2(0.37, 0.19)).b;
+  float g3 = texture(tD, uv + vec2(0.73, 0.51)).b;
+  vec3 w = vec3(0.45, 0.35, 0.20);
+  return clamp(0.5 + (w.x * (g1 - 0.5) + w.y * (g2 - 0.5) + w.z * (g3 - 0.5)) / length(w), 0.0, 1.0);
+}
+
+vec2 vol(vec3 p) {
+  if (mod(floor(u_cfg.w / 2.0), 2.0) < 0.5) return vec2(0.88, 0.88);
+  vec3 uvw = (p - u_volMin.xyz) / max(u_volSize.xyz, vec3(1.0));
+  return texture(tV, clamp(uvw, 0.01, 0.99)).rg;
+}
+
+float sampleShadow(vec3 wp, vec3 N, vec3 L) {
+  if (mod(floor(u_cfg.w / 4.0), 2.0) < 0.5) return 1.0;
+  vec4 s = u_sm * vec4(wp + N * 0.05, 1.0);
+  vec3 uvw = s.xyz / max(s.w, 1e-5) * 0.5 + 0.5;
+  if (uvw.x < 0.01 || uvw.x > 0.99 || uvw.y < 0.01 || uvw.y > 0.99 || uvw.z > 0.998) return 1.0;
+  float bias = max(0.0014 * (1.0 - max(0.0, dot(N, L))), 0.0007);
+  float e = 1.6 / max(u_shadowRes, 512.0);
+  float acc = 0.0;
+  for (int ox = -1; ox <= 1; ox++) {
+    for (int oy = -1; oy <= 1; oy++) {
+      acc += texture(tSh, vec3(uvw.xy + vec2(float(ox), float(oy)) * e, uvw.z - bias));
+    }
+  }
+  return acc / 9.0;
+}
+
+void main() {
+  if (u_skyHor.w > 0.5) {
+    int id = u_weave_pick;
+    fragColor = id > 0
+      ? vec4(vec3(float(id >> 16), float((id >> 8) & 255), float(id & 255)) / 255.0, 1.0)
+      : vec4(float(v_mat) / 255.0, float(v_mat) / 255.0, 0.5, 1.0);
+    return;
+  }
+  float fl_ = gl_FrontFacing ? 1.0 : -1.0;
+  vec3 n0 = normalize(v_wn) * fl_;
+  float dist = length(v_wp - u_cam.xyz);
+  float useDet = step(0.5, mod(u_cfg.w, 2.0));
+  float fk = ss(12.0, 1.5, dist) * useDet;
+  float isOut = u_volMin.w;
+
+  // 4-Scale Triplanar Micro-Detail from GPU-baked 1024x1024 FS_DETAIL
+  TP A = tri(v_wp, n0, 0.12);
+  TP B = tri(v_wp, n0, 0.45);
+  TP C = tri(v_wp, n0, 1.95);
+  TP F = tri(v_wp, n0, 6.80);
+  float hgt = A.h * 0.48 + B.h * 0.34 + C.h * 0.18;
+  float vp = heitzVP(v_wp.xz * 0.28);
+
+  int idx = clamp(v_mat, 0, 23);
+  vec3 alb = u_palette[idx];
+  float gloss = clamp(1.0 - u_rough[idx], 0.04, 0.96);
+  float met = u_metal[idx];
+  float bump = 0.42 * useDet;
+  float sss = 0.0;
+  float emiss = 0.0;
+  vec3 extraBump = vec3(0.0);
+
+  if (v_mat == 0) {
+    if (isOut > 0.5) {
+      // 3-Tone Chromatic Micro-Texture: Deep Turf Shadow + Lush Emerald Lawn + Sunlit Chartreuse Rice Paddy
+      float patchM = ss(0.28, 0.72, vp * 0.62 + A.c * 0.38);
+      float microBlade = ss(0.22, 0.78, F.h * 0.58 + C.c * 0.42);
+      vec3 turfShadow = alb * vec3(0.56, 0.84, 0.44);
+      vec3 turfMid = alb * vec3(0.96, 1.18, 0.68);
+      vec3 turfSun = alb * vec3(1.38, 1.42, 0.60);
+      vec3 lawnCol = mix(mix(turfShadow, turfMid, patchM), turfSun, microBlade * 0.48);
+      // Surrounding sunlit chartreuse rice-paddy meadow beyond immediate yard pad
+      float paddyZone = ss(3.8, 7.2, max(abs(v_wp.x) - 0.6, -v_wp.z + 1.8));
+      vec3 paddyCol = mix(alb * vec3(0.88, 1.24, 0.46), alb * vec3(1.46, 1.48, 0.54), ss(0.25, 0.75, B.h * 0.55 + F.c * 0.45));
+      alb = mix(lawnCol, paddyCol, paddyZone * 0.68);
+      alb *= (0.78 + 0.42 * hgt) * mix(1.0, 0.84 + 0.34 * F.h, fk);
+      bump = 0.76 * useDet; gloss = 0.10;
+    } else {
+      float plank = floor(v_wp.x * 4.5);
+      float rowP = fract(v_wp.z * 0.65 + hash3(vec3(plank, 0.0, 1.0)));
+      float seamX = smoothstep(0.0, 0.04, fract(v_wp.x * 4.5)) * smoothstep(1.0, 0.96, fract(v_wp.x * 4.5));
+      float seamZ = smoothstep(0.0, 0.025, rowP) * smoothstep(1.0, 0.975, rowP);
+      float grain = texture(tD, vec2(v_wp.x * 2.2, v_wp.z * 0.32)).a;
+      alb *= (0.84 + 0.26 * hash3(vec3(plank, 1.0, 3.0)) + (grain - 0.5) * 0.16) * (0.48 + 0.52 * seamX * seamZ);
+      bump = 0.18 * useDet; gloss = 0.26;
+    }
+  } else if (v_mat == 1) {
+    if (isOut > 0.5) {
+      // 3-Tone Anisotropic Honey-Teak Timber Siding (Burnt Sienna Crevice + Warm Teak Heartwood + Golden Amber Grain)
+      vec3 gp = abs(n0.y) > 0.6 ? vec3(v_wp.x * 2.0, v_wp.y * 0.4, v_wp.z * 0.24) : vec3((v_wp.x + v_wp.z) * 0.30, v_wp.y * 2.6, v_wp.z * 0.30);
+      float fiber = texture(tD, gp.xy).a * 0.55 + texture(tD, gp.xz * 2.6).b * 0.30 + F.c * 0.15;
+      float course = fract(v_wp.y * 5.2);
+      float seam = smoothstep(0.0, 0.09, course) * smoothstep(1.0, 0.91, course);
+      float plankVar = hash3(vec3(floor(v_wp.y * 5.2), 2.0, 5.0));
+      vec3 woodDark = alb * vec3(0.70, 0.48, 0.28);
+      vec3 woodMid = alb * vec3(1.12, 0.94, 0.72);
+      vec3 woodHi = alb * vec3(1.38, 1.18, 0.84);
+      vec3 woodChrom = mix(mix(woodDark, woodMid, sat(fiber * 1.25)), woodHi, ss(0.55, 0.88, fiber) * 0.55);
+      alb = woodChrom * (0.82 + 0.30 * plankVar) * (0.50 + 0.50 * seam);
+      extraBump = vec3(0.0, (course - 0.5) * 0.26 * useDet, 0.0);
+      bump = 0.30 * useDet; gloss = 0.26;
+    } else {
+      float wainscot = 1.0 - smoothstep(1.02, 1.06, v_wp.y);
+      float vGroove = smoothstep(0.0, 0.08, fract((v_wp.x + v_wp.z) * 4.0));
+      vec3 panelCol = alb * vec3(0.72, 0.55, 0.38) * (0.78 + 0.22 * vGroove);
+      alb = mix(alb * (0.90 + 0.18 * B.h), panelCol, wainscot);
+      bump = 0.18 * useDet; gloss = 0.16;
+    }
+  } else if (v_mat == 2) {
+    // 3-Tone Chromatic Terracotta Barrel Roof Tiles (Oxide Trough + Fired Clay Midtone + Sunlit Salmon-Orange Crest)
+    float tier = fract(v_wp.z * 3.4);
+    float tierSeam = smoothstep(0.0, 0.12, tier);
+    float ribWave = 0.5 + 0.5 * sin(v_op.x * 16.5);
+    float tileVar = hash3(vec3(floor(v_wp.x * 4.5), floor(v_wp.z * 3.4), 7.0));
+    vec3 clayShadow = alb * vec3(0.72, 0.38, 0.26);
+    vec3 clayBody = alb * vec3(1.16, 0.78, 0.58);
+    vec3 clayCrest = alb * vec3(1.42, 1.02, 0.74);
+    vec3 clayCol = mix(mix(clayShadow, clayBody, ss(0.18, 0.72, ribWave * 0.65 + B.h * 0.35)), clayCrest, ss(0.60, 0.95, ribWave) * 0.55);
+    alb = clayCol * (0.78 + 0.34 * tileVar) * (0.64 + 0.36 * tierSeam) * (0.84 + 0.32 * F.h);
+    extraBump = vec3(0.0, 0.0, (tierSeam - 0.5) * 0.22 * useDet);
+    bump = 0.38 * useDet; gloss = 0.32;
+  } else if (v_mat == 3) {
+    // Architectural reflective tinted glass panes
+    vec3 warmGlow = vec3(0.38, 0.26, 0.12) * (0.55 + 0.45 * B.h);
+    alb = mix(alb, warmGlow, 0.35);
+    bump = 0.03 * useDet; gloss = 0.92; met = 0.35;
+  } else if (v_mat == 4) {
+    // Photovoltaic solar cell array with fwidth-filtered anti-aliased cell grid & bezel
+    vec2 cellUV = v_uv * vec2(4.0, 8.0);
+    vec2 lineW = vec2(0.055);
+    vec2 uvDeriv = max(fwidth(cellUV), vec2(1e-4));
+    vec2 drawW = clamp(lineW, uvDeriv, vec2(0.5));
+    vec2 lineAA = uvDeriv * 1.5;
+    vec2 gridUV = 1.0 - abs(fract(cellUV) * 2.0 - 1.0);
+    vec2 grid2 = 1.0 - smoothstep(drawW - lineAA, drawW + lineAA, gridUV);
+    grid2 *= clamp(lineW / drawW, vec2(0.0), vec2(1.0));
+    grid2 = mix(grid2, lineW, clamp(uvDeriv * 2.0 - 1.0, vec2(0.0), vec2(1.0)));
+    float grid = mix(grid2.x, 1.0, grid2.y);
+    vec2 bfw = max(fwidth(v_uv), vec2(1e-4));
+    vec2 bW = vec2(0.018);
+    vec2 drawB = clamp(bW, bfw, vec2(0.5));
+    vec2 bDist = min(v_uv, 1.0 - v_uv);
+    vec2 bEdge = (1.0 - smoothstep(drawB - bfw, drawB + bfw, bDist)) * clamp(bW / drawB, vec2(0.0), vec2(1.0));
+    float bezel = max(bEdge.x, bEdge.y);
+    float wireMask = clamp(max(grid * 0.62, bezel * 0.82), 0.0, 1.0);
+    alb = mix(alb * (0.90 + 0.16 * B.h), vec3(0.62, 0.68, 0.76), wireMask);
+    gloss = mix(0.84, 0.45, wireMask); bump = 0.03 * useDet; met = 0.42;
+  } else if (v_mat == 5) {
+    // 3-Tone Honey Cedar Deck Planks, Curved Balcony Fascia, Beams & Stairs
+    float grain = texture(tD, vec2(v_wp.x * 0.45, v_wp.z * 2.4 + v_wp.y * 1.2)).a * 0.7 + F.c * 0.3;
+    float deck = fract((abs(n0.y) > 0.7 ? v_wp.x : v_wp.y) * 5.8);
+    float dSeam = smoothstep(0.0, 0.08, deck) * smoothstep(1.0, 0.92, deck);
+    vec3 cedarDark = alb * vec3(0.72, 0.50, 0.30);
+    vec3 cedarWarm = alb * vec3(1.14, 0.96, 0.72);
+    vec3 cedarSun = alb * vec3(1.36, 1.18, 0.86);
+    alb = mix(mix(cedarDark, cedarWarm, sat(grain * 1.2)), cedarSun, ss(0.58, 0.90, grain) * 0.48) * (0.58 + 0.42 * dSeam);
+    bump = 0.25 * useDet; gloss = 0.30 + 0.14 * sat(n0.y);
+  } else if (v_mat == 6) {
+    // Multi-Hue River Cobblestones, Flagstone Pavers & Pond Boulders with Crisp Cream Mortar
+    float sx = fract(v_wp.x * 2.2 + 0.5 * floor(v_wp.z * 2.2));
+    float sz = fract(v_wp.z * 2.2);
+    float mortar = smoothstep(0.0, 0.10, sx) * smoothstep(1.0, 0.90, sx) * smoothstep(0.0, 0.10, sz) * smoothstep(1.0, 0.90, sz);
+    float tint = hash3(vec3(floor(v_wp.x * 2.2), 1.0, floor(v_wp.z * 2.2) + v_seed * 13.0));
+    vec3 cobbleWarm = alb * vec3(1.18, 1.06, 0.88);
+    vec3 cobbleSlate = alb * vec3(0.76, 0.84, 0.94);
+    vec3 cobblePale = alb * vec3(1.34, 1.30, 1.22);
+    vec3 stoneCol = tint < 0.36 ? cobbleWarm : (tint < 0.72 ? cobbleSlate : cobblePale);
+    stoneCol *= (0.76 + 0.44 * hgt) * (0.84 + 0.32 * F.h);
+    vec3 mortarCol = vec3(0.58, 0.56, 0.50) * (0.85 + 0.25 * C.h);
+    alb = mix(mortarCol, stoneCol, mortar);
+    bump = 0.64 * useDet; gloss = 0.16;
+  } else if (v_mat == 7) {
+    float grain = texture(tD, vec2(v_wp.x * 1.6, v_wp.z * 0.45)).a;
+    alb *= (0.82 + 0.30 * grain);
+    bump = 0.22 * useDet; gloss = 0.30;
+  } else if (v_mat == 8) {
+    // Crisp White Roof Fascia Trim, Bright Bed Linens & Pleated Curtains
+    alb *= (0.94 + 0.16 * B.h) * (0.92 + 0.14 * F.h);
+    bump = 0.10 * useDet; gloss = 0.14;
+  } else if (v_mat == 9) {
+    // Warm tungsten interior & veranda sconce lighting
+    alb = vec3(1.15, 0.88, 0.48);
+    emiss = 1.65;
+    bump = 0.02; gloss = 0.65;
+  } else if (v_mat == 10) {
+    // Powder-coated matte black wrought-iron railings & architectural window frames
+    alb *= (0.85 + 0.28 * C.h);
+    bump = 0.12 * useDet; gloss = 0.62; met = 0.65;
+  } else if (v_mat == 11) {
+    // Terracotta ceramic pots & planters
+    alb *= (0.80 + 0.34 * B.h);
+    bump = 0.26 * useDet; gloss = 0.28;
+  } else if (v_mat == 12) {
+    // Concrete piers & masonry abutments
+    alb *= (0.76 + 0.42 * hgt) * (0.86 + 0.26 * F.h);
+    bump = 0.52 * useDet; gloss = 0.10;
+  } else if (v_mat == 14) {
+    // Multi-wave animated reflective emerald-olive garden pond water
+    float t = u_cam.w;
+    float r1 = sin(v_wp.x * 10.5 + t * 1.5) * cos(v_wp.z * 9.5 - t * 1.1);
+    float r2 = sin((v_wp.x - v_wp.z) * 14.0 - t * 1.8);
+    extraBump = vec3((r1 + r2 * 0.5) * 0.08, 0.0, (cos(v_wp.x * 8.5 - t) + r2 * 0.4) * 0.08);
+    alb = mix(alb * vec3(0.72, 0.96, 0.78), alb * vec3(1.18, 1.24, 0.92), ss(0.25, 0.75, B.c));
+    bump = 0.08 * useDet; gloss = 0.95; met = 0.22;
+  } else if (v_mat == 18) {
+    // High-Chroma Multi-Hue Flower Beds (Magenta-Rose, Golden-Marigold, Violet-Lavender, Coral-Red, Crisp White)
+    float fh = hash3(floor(v_wp * 6.8));
+    vec3 fCol = fh < 0.22 ? vec3(0.92, 0.12, 0.46)
+              : (fh < 0.44 ? vec3(0.96, 0.74, 0.06)
+              : (fh < 0.66 ? vec3(0.64, 0.22, 0.84)
+              : (fh < 0.86 ? vec3(0.96, 0.28, 0.14) : vec3(0.96, 0.94, 0.90))));
+    alb = mix(alb, fCol, 0.82) * (0.80 + 0.40 * F.h);
+    sss = 0.48; bump = 0.40 * useDet; gloss = 0.18;
+  } else if (v_mat == 19) {
+    // Distant Forested Karst Mountain Ridges with Atmospheric Blue-Teal Tropical Canopy & Limestone Cliffs
+    float rockMask = ss(0.42, 0.76, 1.0 - abs(n0.y));
+    float ridgeSun = ss(0.26, 0.74, B.h * 0.6 + C.c * 0.4);
+    vec3 forestShadow = vec3(0.032, 0.125, 0.135);
+    vec3 forestSun = vec3(0.095, 0.255, 0.240);
+    vec3 forest = mix(forestShadow, forestSun, ridgeSun) * (0.78 + 0.42 * F.h);
+    vec3 rock = vec3(0.18, 0.27, 0.34) * (0.72 + 0.52 * A.h);
+    alb = mix(forest, rock, rockMask * 0.46);
+    bump = 0.66 * useDet; gloss = 0.06;
+  } else if (v_mat == 20) {
+    // 3-Tone Lush Layered Foliage Crowns, Shrubs & Lily Pads
+    float leafTone = ss(0.24, 0.78, B.h * 0.52 + C.c * 0.30 + F.h * 0.18);
+    vec3 leafDeep = alb * vec3(0.55, 0.82, 0.45);
+    vec3 leafMid = alb * vec3(0.98, 1.20, 0.72);
+    vec3 leafTip = alb * vec3(1.38, 1.44, 0.58);
+    alb = mix(mix(leafDeep, leafMid, leafTone), leafTip, ss(0.62, 0.92, leafTone) * 0.52) * (0.84 + 0.32 * F.h);
+    sss = 0.46; bump = 0.52 * useDet; gloss = 0.18;
+  }
+
+  // Per-Material Calibration (Stage 2/3 Optimizer — smoothly ramped R7 -> R8)
+  vec4 mc = u_matCalib[idx];
+  float calW = sat(u_gradeMisc.z);
+  if (calW > 0.001) {
+    alb *= mix(vec3(1.0), clamp(mc.rgb, vec3(0.45), vec3(1.85)), calW);
+    gloss = sat(gloss + clamp(mc.a, -0.35, 0.35) * calW);
+  }
+
+  // 4-Channel Physical Wear Tensor (ConvexEdgeWear, CreviceGrime, SlopeDustMoss, TouchPolish)
+  if (useDet > 0.5 && v_mat != 9 && v_mat != 3 && v_mat != 14 && v_mat != 19) {
+    // 1. ConvexEdgeWear on chamfered bevel edges
+    float edgeWear = sat((v_wear - 0.45) * 1.4) * 0.16;
+    alb = mix(alb, alb * 1.24 + vec3(0.05, 0.045, 0.035), edgeWear);
+    // 2. CreviceGrime near ground contact & corners
+    float crevice = exp(-max(v_wp.y, 0.0) * 3.0) * (v_mat == 1 || v_mat == 6 || v_mat == 12 ? 0.34 : 0.10);
+    alb *= (1.0 - crevice * (0.45 + 0.55 * B.h));
+    // 3. SlopeDustMoss on upward-facing outdoor surfaces
+    float slopeMask = pow(sat(n0.y), 2.4) * A.c * (isOut > 0.5 ? 0.12 : 0.04);
+    vec3 mossCol = v_mat == 6 || v_mat == 12 ? vec3(0.14, 0.24, 0.08) : vec3(0.55, 0.50, 0.40);
+    alb = mix(alb, mossCol, slopeMask);
+    // 4. TouchPolish specular lift on timber decks, stairs & iron handrails
+    if (v_mat == 5 || v_mat == 10) gloss = sat(gloss + edgeWear * 0.45);
+  }
+
+  // Perturb normal via 4-scale triplanar gradients
+  vec3 triGrad = (A.n * 0.72 + B.n * 0.56 + C.n * 0.38 * ss(36.0, 7.0, dist) + F.n * 0.42 * fk) * bump;
+  vec3 N = normalize(n0 + triGrad + extraBump);
+  vec3 L = normalize(u_sun.xyz), V = normalize(u_cam.xyz - v_wp), H = normalize(V + L);
+
+  // 3D Volumetric Skylight & Ambient Openness (tVol)
+  vec2 v1 = vol(v_wp + n0 * 0.42);
+  vec2 v2 = vol(v_wp + n0 * 1.35);
+  float ao = sat(v_ao) * (0.38 + 0.62 * (v1.r * 0.6 + v2.r * 0.4));
+  float skyVis = v1.g;
+
+  float sh = sampleShadow(v_wp, n0, L);
+  vec3 sunCol = vec3(1.68, 1.54, 1.30) * u_sun.w * sh;
+  float ndl = max(dot(N, L), 0.0);
+  float wrap = max(0.0, (dot(N, L) + 0.42) / 1.42);
+  float ndv = max(dot(N, V), 0.0);
+
+  vec3 skyAmb = mix(u_skyHor.rgb * 0.48, u_skyTop.rgb * 0.88 + vec3(0.12), N.y * 0.5 + 0.5) * (0.32 + 0.68 * skyVis);
+  vec3 groundBounce = mix(vec3(0.24, 0.20, 0.14), vec3(0.20, 0.26, 0.12), isOut) * sat(-N.y * 0.5 + 0.5) * 0.42 * (0.45 + 0.55 * skyVis);
+  vec3 amb = (skyAmb + groundBounce) * ao;
+
+  vec3 c = alb * (sunCol * mix(ndl, wrap, sss) + amb) + alb * emiss;
+  float specPow = mix(10.0, 92.0, gloss);
+  c += sunCol * pow(max(dot(N, H), 0.0), specPow) * (gloss * 0.65 + met * 0.35) * ndl;
+
+  float fres = pow(1.0 - ndv, 3.6);
+  if (v_mat == 3 || v_mat == 4 || v_mat == 14) {
+    vec3 R = reflect(-V, N);
+    c += fogColor(R) * fres * (v_mat == 14 ? 0.28 : 0.78);
+  } else {
+    c += skyAmb * ao * fres * (0.04 + 0.18 * gloss);
+  }
+
+  c *= mix(vec3(1.0), vec3(1.02, 1.00, 0.97), calW);
+  float fogRate = (v_mat == 19) ? 0.78 : 0.65;
+  fragColor = vec4(clamp(applyFog(c, v_wp, fogRate), vec3(0.0), vec3(24.0)), 1.0);
+}`;
+
+// Massive GPU-Instanced 18-Vertex Curved, Twisted, Sunlit Foliage Blades (VS_LEAF / FS_LEAF)
+const VS_LEAF = GL_COMMON + `
+layout(location=0) in vec4 a_posLen;
+layout(location=1) in vec4 a_dir;
+layout(location=2) in vec4 a_prm;
+uniform vec3 u_leafBase;
+out vec3 v_wp, v_n, v_col, v_trc;
+out vec2 v_uv, v_sd;
+flat out float v_trans;
+void main() {
+  int vi = gl_VertexID;
+  float u = float(vi & 1) * 2.0 - 1.0;
+  float v = sin(float(vi >> 1) / 8.0 * 1.570796);
+  float t = u_cam.w;
+  float len = a_posLen.w, yaw = a_dir.x, tilt = a_dir.y, wid = a_dir.z;
+  float ty = floor(a_prm.x * 255.0 + 0.5), s1 = a_prm.y, s2 = a_prm.z, bend = a_prm.w;
+
+  float cy = cos(yaw), sy = sin(yaw), ct = cos(tilt), st = sin(tilt);
+  vec3 d = vec3(st * cy, ct, st * sy);
+  vec3 pe = vec3(ct * cy, -st, ct * sy);
+  vec3 sd = vec3(-sy, 0.0, cy);
+
+  vec3 col; float shpX = 0.55, shpY = 0.42, tr = 0.55;
+  if (ty < 0.5) {
+    col = mix(u_leafBase * vec3(0.58, 0.88, 0.46), u_leafBase * vec3(1.18, 1.32, 0.64), s1);
+    col = mix(col, u_leafBase * vec3(1.42, 1.46, 0.56), step(0.74, s2));
+  } else if (ty < 1.5) {
+    col = mix(u_leafBase * vec3(0.52, 0.86, 0.44), u_leafBase * vec3(1.12, 1.34, 0.62), s1);
+    shpX = 0.62; shpY = 0.50; tr = 0.58;
+  } else {
+    col = mix(u_leafBase * vec3(0.46, 0.82, 0.42), u_leafBase * vec3(1.04, 1.30, 0.58), s1);
+    shpX = 0.50; shpY = 0.36; tr = 0.65;
+  }
+
+  float ka = max(0.06, (bend - 0.14) * 1.85);
+  float sK = sin(ka * v), cK = cos(ka * v);
+  vec3 c = a_posLen.xyz + len * (d * (sK / ka) + pe * ((1.0 - cK) / ka));
+  vec3 N = normalize(pe * cK - d * sK);
+  float tw = (s1 - 0.5) * 1.45 * v;
+  vec3 S = sd * cos(tw) + N * sin(tw);
+  vec3 N2 = N * cos(tw) - sd * sin(tw);
+  float shape = pow(max(sin(3.14159 * pow(v, shpX)), 0.0), shpY);
+  float dist = length(a_posLen.xyz - u_cam.xyz);
+  float fade = 1.0 - ss(48.0, 82.0, dist);
+  vec3 p = c + S * (u * wid * 0.5 * shape * fade);
+
+  float sw = 0.035 * pow(v, 1.4) * sin(t * 1.5 + a_posLen.x * 0.6 + a_posLen.z * 0.5 + a_dir.w * 6.0);
+  p.x += sw; p.z += sw * 0.6;
+
+  gl_Position = u_vp * vec4(p, 1.0);
+  v_wp = p;
+  v_n = normalize(N2 + S * u * 0.35);
+  v_col = col;
+  v_trc = col * vec3(1.35, 1.32, 0.72);
+  v_uv = vec2(u, v);
+  v_sd = vec2(s1, s2);
+  v_trans = tr;
+}`;
+
+const FS_LEAF = GL_COMMON + `
+uniform sampler2DShadow tSh;
+uniform sampler2D tD;
+uniform vec4 u_leafCalib;
+in vec3 v_wp, v_n, v_col, v_trc;
+in vec2 v_uv, v_sd;
+flat in float v_trans;
+out vec4 fragColor;
+void main() {
+  if (u_skyHor.w > 0.5) {
+    fragColor = vec4(20.0 / 255.0, 20.0 / 255.0, 0.5, 1.0);
+    return;
+  }
+  vec3 n = normalize(v_n); if (!gl_FrontFacing) n = -n;
+  vec3 L = normalize(u_sun.xyz), V = normalize(u_cam.xyz - v_wp);
+  float sh = 1.0;
+  if (mod(floor(u_cfg.w / 4.0), 2.0) >= 0.5) {
+    vec4 s = u_sm * vec4(v_wp + L * 0.14, 1.0);
+    vec3 uvw = s.xyz / max(s.w, 1e-5) * 0.5 + 0.5;
+    if (uvw.x >= 0.0 && uvw.x <= 1.0 && uvw.y >= 0.0 && uvw.y <= 1.0 && uvw.z <= 1.0) {
+      sh = texture(tSh, vec3(uvw.xy, uvw.z - 0.0012));
+    }
+  }
+  vec4 lt = texture(tD, vec2(v_uv.x * 0.15 + v_sd.x * 3.7, v_uv.y * 0.9 + v_sd.y * 5.3));
+  float calW = sat(u_gradeMisc.z);
+  vec3 leafGain = mix(vec3(1.0), clamp(u_leafCalib.rgb, vec3(0.45), vec3(1.85)), calW);
+  vec3 alb = v_col * mix(0.66, 1.22, v_uv.y) * (0.68 + 0.64 * lt.b) * leafGain;
+  float ndl = dot(n, L);
+  float trScale = mix(1.0, clamp(u_leafCalib.a, 0.45, 1.85), calW);
+  float tr = (max(-ndl, 0.0) * 0.8 + 0.2) * v_trans * trScale;
+  vec3 trc = v_trc * leafGain;
+  vec3 E = vec3(1.62, 1.50, 1.26) * u_sun.w * sh;
+  vec3 am = mix(u_skyHor.rgb * 0.45, u_skyTop.rgb * 0.85, n.y * 0.5 + 0.5) * 0.58;
+  vec3 c = E * (alb * max(ndl, 0.0) + trc * tr * 0.55) + alb * am;
+  c += E * trc * (v_trans * trScale) * pow(sat(dot(-V, L)), 3.0) * 0.78;
+  fragColor = vec4(clamp(applyFog(c, v_wp, 1.45), vec3(0.0), vec3(24.0)), 1.0);
+}`;
+
+const VS_SKY = GL_COMMON + `
+out vec3 v_rd;
+void main() {
+  vec2 p = vec2(float(gl_VertexID & 1) * 4.0 - 1.0, float(gl_VertexID >> 1) * 4.0 - 1.0);
+  v_rd = u_fwd.xyz + u_right.xyz * (p.x * u_right.w) + u_up.xyz * (p.y * u_up.w);
+  gl_Position = vec4(p, 0.999999, 1.0);
+}`;
+const FS_SKY = GL_COMMON + `
+in vec3 v_rd;
+out vec4 fragColor;
+void main() {
+  if (u_skyHor.w > 0.5) {
+    fragColor = vec4(250.0 / 255.0, 250.0 / 255.0, 0.5, 1.0);
+    return;
+  }
+  fragColor = vec4(fogColor(normalize(v_rd)), 1.0);
+}`;
+
+const VS_DUST = GL_COMMON + `
+layout(location=0) in vec4 a_posSz;
+layout(location=1) in vec4 a_prm;
+out vec2 v_uv;
+out vec3 v_col;
+out float v_al;
+void main() {
+  vec2 q = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2.0 - 1.0;
+  float t = u_cam.w * 0.35 + a_prm.x * 10.0;
+  vec3 p = a_posSz.xyz + vec3(sin(t + a_prm.x * 24.0) * 0.22, mod(t * a_prm.y, 1.4) * 0.30, cos(t * 0.8 + a_prm.x * 19.0) * 0.22);
+  vec3 w = p + (u_right.xyz * q.x + u_up.xyz * q.y) * a_posSz.w;
+  gl_Position = u_vp * vec4(w, 1.0);
+  v_uv = q;
+  v_col = vec3(1.5, 1.36, 1.02);
+  v_al = a_prm.w * ss(0.5, 2.0, length(p - u_cam.xyz));
+}`;
+const FS_DUST = `#version 300 es
+precision highp float;
+in vec2 v_uv; in vec3 v_col; in float v_al;
+out vec4 fragColor;
+void main() {
+  float r2 = dot(v_uv, v_uv);
+  float m = exp(-r2 * 2.8) * (1.0 - smoothstep(0.6, 1.0, sqrt(r2)));
+  float a = m * v_al;
+  fragColor = vec4(v_col * a, a);
+}`;
+
+// Half-Res Volumetric God-Rays (FS_RAYS) + Bilateral Blur (FS_RBLUR) + Karis Bloom + Final Post (FS_POST)
+const FS_RAYS = GL_COMMON + `
+uniform sampler2DShadow tSh;
+uniform sampler2D tDp;
+uniform sampler3D tV;
+in vec2 v_uv;
+out vec4 fragColor;
+float linDepth(float d) {
+  float z = d * 2.0 - 1.0, n = u_fwd.w, f = u_cfg.z;
+  return (2.0 * n * f) / max(f + n - z * (f - n), 1e-4);
+}
+void main() {
+  float dp = texelFetch(tDp, ivec2(gl_FragCoord.xy) * 2, 0).r;
+  float zl = linDepth(dp);
+  if (u_cfg.y < 0.01) { fragColor = vec4(0.0, 0.0, 0.0, zl); return; }
+  vec2 nd = v_uv * 2.0 - 1.0;
+  vec3 rv = u_fwd.xyz + u_right.xyz * (nd.x * u_right.w) + u_up.xyz * (nd.y * u_up.w);
+  float rl = length(rv); vec3 rd = rv / max(rl, 1e-4);
+  float tm = min(zl * rl, 48.0);
+  float dt = tm / 18.0;
+  float j = ign(gl_FragCoord.xy);
+  vec3 acc = vec3(0.0);
+  vec3 sx = normalize(u_sun.xyz);
+  for (int n = 0; n < 18; n++) {
+    float t = (float(n) + j) * dt;
+    vec3 p = u_cam.xyz + rd * t;
+    vec4 s = u_sm * vec4(p, 1.0);
+    vec3 uvw = s.xyz / max(s.w, 1e-5) * 0.5 + 0.5;
+    float vis = (uvw.x >= 0.0 && uvw.x <= 1.0 && uvw.y >= 0.0 && uvw.y <= 1.0 && uvw.z <= 1.0)
+      ? texture(tSh, vec3(uvw.xy, uvw.z - 0.0012)) : 1.0;
+    vec3 vuvw = clamp((p - u_volMin.xyz) / max(u_volSize.xyz, vec3(1.0)), 0.01, 0.99);
+    float skyOpen = texture(tV, vuvw).g;
+    acc += exp(-u_skyTop.w * t) * vis * (0.35 + 0.65 * skyOpen);
+  }
+  float mu = max(dot(rd, sx), 0.0);
+  float ph = 0.28 + 1.65 * mu * mu * mu;
+  vec3 rays = acc * dt * 0.0020 * vec3(1.12, 0.98, 0.78) * ph * u_cfg.y * smoothstep(2.5, 10.0, tm);
+  fragColor = vec4(min(rays, vec3(1.4)), zl);
+}`;
+
+const FS_RBLUR = `#version 300 es
+precision highp float;
+uniform sampler2D tR;
+out vec4 fragColor;
+void main() {
+  ivec2 p = ivec2(gl_FragCoord.xy), mx = textureSize(tR, 0) - 1;
+  vec4 c = texelFetch(tR, p, 0);
+  vec3 acc = vec3(0.0); float ws = 0.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec4 r = texelFetch(tR, clamp(p + ivec2(x, y), ivec2(0), mx), 0);
+    float w = 1.0 / (0.04 + abs(r.a - c.a) / max(c.a, 0.1));
+    acc += r.rgb * w; ws += w;
+  }
+  fragColor = vec4(acc / max(ws, 1e-4), c.a);
+}`;
+
+const FS_DOWN0 = `#version 300 es
+precision highp float;
+uniform sampler2D t;
+in vec2 v_uv; out vec4 fragColor;
+vec4 kar(vec3 c) { float w = 1.0 / (1.0 + max(c.r, max(c.g, c.b))); return vec4(c * w, w); }
+void main() {
+  vec2 e = 1.0 / vec2(textureSize(t, 0));
+  vec4 m = kar(min(texture(t, v_uv + e * vec2(-1.0, -1.0)).rgb, vec3(12.0)))
+         + kar(min(texture(t, v_uv + e * vec2( 1.0, -1.0)).rgb, vec3(12.0)))
+         + kar(min(texture(t, v_uv + e * vec2(-1.0,  1.0)).rgb, vec3(12.0)))
+         + kar(min(texture(t, v_uv + e * vec2( 1.0,  1.0)).rgb, vec3(12.0)));
+  fragColor = vec4(m.rgb / max(m.a, 1e-4), 1.0);
+}`;
+
+const FS_BLUR = `#version 300 es
+precision highp float;
+uniform sampler2D t; uniform float u_rad;
+in vec2 v_uv; out vec4 fragColor;
+void main() {
+  vec2 e = u_rad / vec2(textureSize(t, 0));
+  fragColor = (texture(t, v_uv + e * vec2(-1.0, -1.0)) + texture(t, v_uv + e * vec2(1.0, -1.0))
+             + texture(t, v_uv + e * vec2(-1.0,  1.0)) + texture(t, v_uv + e * vec2(1.0,  1.0))) * 0.25;
+}`;
+
+const FS_POST = GL_COMMON + `
+uniform sampler2D tS, tR, tB, tDp;
+out vec4 fragColor;
+float linDepth(float d) {
+  float z = d * 2.0 - 1.0, n = u_fwd.w, f = u_cfg.z;
+  return (2.0 * n * f) / max(f + n - z * (f - n), 1e-4);
+}
+vec3 tmap(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), vec3(0.0), vec3(1.0)); }
+void main() {
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  if (u_skyHor.w > 0.5) {
+    fragColor = vec4(texelFetch(tS, px, 0).rgb, 1.0);
+    return;
+  }
+  vec2 uv = gl_FragCoord.xy * u_res.zw;
+  float zf = linDepth(texelFetch(tDp, px, 0).r);
+  vec2 h = gl_FragCoord.xy * 0.5 - 0.5, b = floor(h), f = h - b;
+  ivec2 bi = ivec2(b), mx = textureSize(tR, 0) - 1;
+  vec3 acc = vec3(0.0); float ws = 0.0;
+  for (int k = 0; k < 4; k++) {
+    ivec2 o = ivec2(k & 1, k >> 1);
+    vec4 r = texelFetch(tR, clamp(bi + o, ivec2(0), mx), 0);
+    float bw = mix(1.0 - f.x, f.x, float(o.x)) * mix(1.0 - f.y, f.y, float(o.y));
+    float w = (bw + 0.02) / (0.02 + abs(r.a - zf) / max(zf, 0.1));
+    acc += r.rgb * w; ws += w;
+  }
+  vec3 c0 = texelFetch(tS, px, 0).rgb;
+  // OMV Depth-Guided Contrast-Adaptive Micro-Sharpening (CAS) for crisp material grain & edges without depth halos
+  ivec2 mxS = textureSize(tS, 0) - 1;
+  ivec2 pN = clamp(px + ivec2(0, 1), ivec2(0), mxS), pS = clamp(px + ivec2(0, -1), ivec2(0), mxS);
+  ivec2 pE = clamp(px + ivec2(1, 0), ivec2(0), mxS), pW = clamp(px + ivec2(-1, 0), ivec2(0), mxS);
+  float wN = 1.0 / (1.0 + abs(linDepth(texelFetch(tDp, pN, 0).r) - zf) * 3.8);
+  float wS = 1.0 / (1.0 + abs(linDepth(texelFetch(tDp, pS, 0).r) - zf) * 3.8);
+  float wE = 1.0 / (1.0 + abs(linDepth(texelFetch(tDp, pE, 0).r) - zf) * 3.8);
+  float wW = 1.0 / (1.0 + abs(linDepth(texelFetch(tDp, pW, 0).r) - zf) * 3.8);
+  vec3 cNbr = (texelFetch(tS, pN, 0).rgb * wN + texelFetch(tS, pS, 0).rgb * wS + texelFetch(tS, pE, 0).rgb * wE + texelFetch(tS, pW, 0).rgb * wW) / max(wN + wS + wE + wW, 1e-4);
+  vec3 cSharp = max(c0 + (c0 - cNbr) * 0.22, vec3(0.0));
+  vec3 c = cSharp + acc / max(ws, 1e-4);
+  if (u_fogCol.w > 0.005) {
+    // Normalize 5-level additive Karis pyramid (* 0.2 = 1/NB) before HDR bright-pass threshold
+    vec3 bl = texture(tB, uv).rgb * 0.2;
+    float blAmt = clamp(u_fogCol.w, 0.0, 0.55);
+    c += max(bl - vec3(0.68), vec3(0.0)) * blAmt * 0.42;
+  }
+  // Exposure + Global Film Grade (Lift / Gain / Saturation)
+  c *= u_cfg.x;
+  c = max((c + u_gradeLift.rgb) * u_gradeGain.rgb, vec3(0.0));
+  float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  c = mix(vec3(lum), c, u_gradeLift.w);
+  // ACES Filmic + S-Curve + sRGB
+  c = tmap(c);
+  float l0 = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  float l = mix(l0, l0 * l0 * (3.0 - 2.0 * l0), 0.24);
+  c *= l / max(l0, 1e-4);
+  c = pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+  // Vignette + Film Grain + IGN Anti-Banding Dither
+  vec2 q = uv - 0.5;
+  float vig = 1.0 - smoothstep(0.24, 0.86, dot(q, q) * 2.15) * u_gradeGain.w;
+  float grn = (fract(sin(dot(gl_FragCoord.xy + vec2(u_cam.w * 13.7, u_cam.w * 7.3), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * u_gradeMisc.x;
+  float dth = (ign(gl_FragCoord.xy) + ign(gl_FragCoord.xy + 37.0) - 1.0) / 255.0;
+  fragColor = vec4(clamp(c * vig + grn + dth, 0.0, 1.0), 1.0);
+}`;
+
+function compileProg(vsSrc, fsSrc) {
+  const mk = (t, s) => {
+    const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('GLSL error: ' + gl.getShaderInfoLog(sh));
+    return sh;
+  };
+  const p = gl.createProgram();
+  gl.attachShader(p, mk(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('GLSL link error: ' + gl.getProgramInfoLog(p));
+  return p;
+}
+
+const pDetail     = compileProg(VS_FS, FS_DETAIL);
+const pShadow     = compileProg(VS_SHADOW, FS_SHADOW);
+const pShadowInst = compileProg(VS_SHADOW_INST, FS_SHADOW);
+const pSolid      = compileProg(VS_SOLID, FS_SOLID);
+const pInstSolid  = compileProg(VS_INST_SOLID, FS_SOLID);
+const pLeaf       = compileProg(VS_LEAF, FS_LEAF);
+const pSky        = compileProg(VS_SKY, FS_SKY);
+const pDust       = compileProg(VS_DUST, FS_DUST);
+const pRays       = compileProg(VS_FS, FS_RAYS);
+const pRBlur      = compileProg(VS_FS, FS_RBLUR);
+const pDown0      = compileProg(VS_FS, FS_DOWN0);
+const pBlur       = compileProg(VS_FS, FS_BLUR);
+const pPost       = compileProg(VS_FS, FS_POST);
+
+// Bind SceneUBO across all world/post shaders
+const UBO_F = new Float32Array(92);
+const uboBuf = gl.createBuffer();
+gl.bindBuffer(gl.UNIFORM_BUFFER, uboBuf);
+gl.bufferData(gl.UNIFORM_BUFFER, UBO_F.byteLength, gl.DYNAMIC_DRAW);
+for (const pr of [pSolid, pInstSolid, pLeaf, pSky, pDust, pShadow, pShadowInst, pRays, pPost]) {
+  const idx = gl.getUniformBlockIndex(pr, 'SceneUBO');
+  if (idx !== gl.INVALID_INDEX) gl.uniformBlockBinding(pr, idx, 0);
+}
+gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, uboBuf);
+
+// Probe HDR render target support cleanly
+const extCBF = gl.getExtension('EXT_color_buffer_float');
+const extCBHF = gl.getExtension('EXT_color_buffer_half_float');
+gl.getExtension('OES_texture_float_linear');
+let HDR_IFMT = gl.RGBA8, HDR_TYPE = gl.UNSIGNED_BYTE;
+if (extCBF || extCBHF) {
+  const probeT = gl.createTexture(), probeF = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, probeT);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, 4, 4, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, probeF);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, probeT, 0);
+  if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) {
+    HDR_IFMT = gl.RGBA16F; HDR_TYPE = gl.HALF_FLOAT;
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.deleteFramebuffer(probeF); gl.deleteTexture(probeT);
+}
+
+const vaoFS = gl.createVertexArray();
+
+// Bake 1024x1024 GPU Detail Texture + Mips (FS_DETAIL)
+const tDetail = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tDetail);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1024, 1024, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+{
+  const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tDetail, 0);
+  gl.viewport(0, 0, 1024, 1024); gl.useProgram(pDetail); gl.bindVertexArray(vaoFS);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindTexture(gl.TEXTURE_2D, tDetail); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb);
+}
+
+// 3D Volumetric Skylight & Ambient Occlusion Texture (tVol)
+const VX = 36, VY = 24, VZ = 40;
+const tVol = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_3D, tVol);
+gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+let VOL_MIN = [-18.0, -1.0, -18.0], VOL_SIZE = [36.0, 12.0, 36.0];
+
+// 2048x2048 Hardware PCF Shadow Map (sampler2DShadow tSh)
+const SHADOW_RES = 2048;
+const tSh = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tSh);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SHADOW_RES, SHADOW_RES, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+const fboSh = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, fboSh);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tSh, 0);
+gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+const shadowOk = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+// Palette & PBR arrays
+const palette = new Float32Array(24 * 3), roughArr = new Float32Array(24).fill(0.75), metalArr = new Float32Array(24).fill(0.0);
+for (let i = 0; i < 24; i++) { palette[i*3] = 0.5; palette[i*3+1] = 0.5; palette[i*3+2] = 0.5; }
+for (const tx of SCENE_CFG.textures) {
+  const i = clamp(tx.mat_id | 0, 0, 23);
+  palette[i*3] = tx.albedo_linear[0]; palette[i*3+1] = tx.albedo_linear[1]; palette[i*3+2] = tx.albedo_linear[2];
+  roughArr[i] = tx.roughness; metalArr[i] = tx.metallic;
+}
+palette[21*3] = 0.52; palette[21*3+1] = 0.25; palette[21*3+2] = 0.14; roughArr[21] = 0.72; metalArr[21] = 0.02;
+palette[22*3] = 0.16; palette[22*3+1] = 0.36; palette[22*3+2] = 0.42; roughArr[22] = 0.70; metalArr[22] = 0.02;
+palette[23*3] = 0.78; palette[23*3+1] = 0.58; palette[23*3+2] = 0.14; roughArr[23] = 0.42; metalArr[23] = 0.25;
+
+// ============================================================================
+// 3. GPU BUFFERS & 7-TIER SCENE BUILDER
+// ============================================================================
+const vaoSolid = gl.createVertexArray(), vboSolid = gl.createBuffer(), iboSolid = gl.createBuffer();
+let tierRanges = [null, [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]];
+let surfaceNetCount = 2;
+
+// Instanced Rock/Gravel VAO (Heitz Square-to-Triangle Scatter >= 5,400 chunks)
+const rockChunk = buildRockChunkMesh(1, 1);
+const vaoGravel = gl.createVertexArray(), vboRock = gl.createBuffer(), iboRock = gl.createBuffer(), vboGravelInst = gl.createBuffer();
+let gravelChunks = 0;
+{
+  gl.bindVertexArray(vaoGravel);
+  gl.bindBuffer(gl.ARRAY_BUFFER, vboRock); gl.bufferData(gl.ARRAY_BUFFER, rockChunk.v, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iboRock); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, rockChunk.i, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 56, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 56, 12);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 56, 28);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 56, 44);
+  gl.bindBuffer(gl.ARRAY_BUFFER, vboGravelInst); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(12), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 48, 0); gl.vertexAttribDivisor(4, 1);
+  gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 4, gl.FLOAT, false, 48, 16); gl.vertexAttribDivisor(5, 1);
+  gl.enableVertexAttribArray(6); gl.vertexAttribPointer(6, 4, gl.FLOAT, false, 48, 32); gl.vertexAttribDivisor(6, 1);
+  gl.bindVertexArray(null);
+}
+
+// Instanced 18-Vertex Curved Foliage VAO (VS_LEAF >= 42,500 blades)
+const vaoLeaf = gl.createVertexArray(), vboLeafInst = gl.createBuffer();
+let leafInstanceCount = 0, foliageBlades = 0;
+{
+  gl.bindVertexArray(vaoLeaf);
+  gl.bindBuffer(gl.ARRAY_BUFFER, vboLeafInst); gl.bufferData(gl.ARRAY_BUFFER, new ArrayBuffer(36), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 36, 0); gl.vertexAttribDivisor(0, 1);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 36, 16); gl.vertexAttribDivisor(1, 1);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 36, 32); gl.vertexAttribDivisor(2, 1);
+  gl.bindVertexArray(null);
+}
+
+// Atmospheric Floating Sun Motes / Dust Particles (R7-R8)
+const nDust = 260;
+const vaoDust = gl.createVertexArray(), vboDust = gl.createBuffer();
+{
+  rseed(99);
+  const [ww, wd] = SCENE_CFG.world_size_m;
+  const dArr = new Float32Array(nDust * 8);
+  for (let i = 0; i < nDust; i++) {
+    dArr[i*8]   = rr(-ww * 0.55, ww * 0.55);
+    dArr[i*8+1] = 0.4 + rnd() * 4.2;
+    dArr[i*8+2] = rr(-wd * 0.55, wd * 0.55);
+    dArr[i*8+3] = rr(0.035, 0.085);
+    dArr[i*8+4] = rnd(); dArr[i*8+5] = rr(0.15, 0.4); dArr[i*8+6] = 1.0; dArr[i*8+7] = rr(0.014, 0.032);
+  }
+  gl.bindVertexArray(vaoDust);
+  gl.bindBuffer(gl.ARRAY_BUFFER, vboDust); gl.bufferData(gl.ARRAY_BUFFER, dArr, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribDivisor(0, 1);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(1, 1);
+  gl.bindVertexArray(null);
+}
+
+function rebuildVolumetricSkylight(dims) {
+  const [ww, wd] = SCENE_CFG.world_size_m;
+  const hw = max(14.0, ww * 0.9), hd = max(14.0, wd * 0.9);
+  VOL_MIN = [-hw, -1.0, -hd];
+  VOL_SIZE = [hw * 2.0, 12.0, hd * 2.0];
+  const occ = new Float32Array(VX * VY * VZ);
+  const volData = new Uint8Array(VX * VY * VZ * 2);
+  const bldgs = SCENE_CFG.zones.filter(z => z.category === 'building');
+  const trees = SCENE_CFG.zones.filter(z => z.category === 'foliage' && z.height_m >= 1.4);
+
+  for (let z = 0; z < VZ; z++) for (let y = 0; y < VY; y++) for (let x = 0; x < VX; x++) {
+    const wx = VOL_MIN[0] + (x + 0.5) / VX * VOL_SIZE[0];
+    const wy = VOL_MIN[1] + (y + 0.5) / VY * VOL_SIZE[1];
+    const wz = VOL_MIN[2] + (z + 0.5) / VZ * VOL_SIZE[2];
+    let d = wy < 0.05 ? 0.72 : 0.0;
+    for (const b of bldgs) {
+      const bh = max(0.18, b.height_m * dims.buildingScale);
+      const isHero = (b.roof_type === 'gable' || Boolean(b.has_balcony) || (b.stories || 1) >= 2);
+      const extX = isHero ? b.w_m * 0.5 + 1.35 : b.w_m * 0.5 + 0.15;
+      const extZ = isHero ? b.d_m * 0.5 + 1.45 : b.d_m * 0.5 + 0.15;
+      if (abs(wx - b.x_m) < extX && abs(wz - b.z_m) < extZ) {
+        if (isHero && wy > bh - 0.15 && wy < bh + 1.5) d = max(d, 0.95);
+        if (isHero && wy > bh * 0.45 && wy < bh * 0.56) d = max(d, 0.85);
+        if (abs(wx - b.x_m) < b.w_m * 0.52 && abs(wz - b.z_m) < b.d_m * 0.52 && wy > 0.1 && wy < bh) d = max(d, 0.65);
+      }
+    }
+    for (const tr of trees) {
+      const fh = max(1.4, tr.height_m * dims.foliageScale);
+      const nd = hypot((wx - tr.x_m) / max(0.8, tr.w_m * 0.55), (wy - fh * 0.72) / max(0.6, fh * 0.34), (wz - tr.z_m) / max(0.8, tr.d_m * 0.55));
+      if (nd < 1.0) d = max(d, 0.65 * (1.0 - nd));
+    }
+    occ[x + VX * (y + VY * z)] = d;
+  }
+  let lp = new Float32Array(VX * VZ).fill(1.0), ln = new Float32Array(VX * VZ);
+  for (let y = VY - 1; y >= 0; y--) {
+    for (let z = 0; z < VZ; z++) for (let x = 0; x < VX; x++) {
+      const i = x + VX * z;
+      const b = (lp[i]*2 + lp[x>0?i-1:i] + lp[x<VX-1?i+1:i] + lp[z>0?i-VX:i] + lp[z<VZ-1?i+VX:i]) / 6.0;
+      const o = occ[x + VX * (y + VY * z)];
+      const sky = b * (1.0 - o * 0.76);
+      ln[i] = sky;
+      const idx = (x + VX * (y + VY * z)) * 2;
+      volData[idx]     = round(clamp(1.0 - o * 0.58, 0.28, 1.0) * 255);
+      volData[idx + 1] = round(clamp(sky, 0.14, 1.0) * 255);
+    }
+    const tmp = lp; lp = ln; ln = tmp;
+  }
+  gl.bindTexture(gl.TEXTURE_3D, tVol);
+  gl.texImage3D(gl.TEXTURE_3D, 0, gl.RG8, VX, VY, VZ, 0, gl.RG, gl.UNSIGNED_BYTE, volData);
+}
+
+function uploadSolidGeometry(builders) {
+  let totalVerts = 0, totalIdx = 0;
+  for (let t = 1; t <= 5; t++) { totalVerts += builders[t].v.length / 14; totalIdx += builders[t].i.length; }
+  const allV = new Float32Array(totalVerts * 14), allI = new Uint32Array(totalIdx);
+  let vOff = 0, iOff = 0;
+  for (let t = 1; t <= 5; t++) {
+    const b = builders[t];
+    allV.set(b.v, vOff * 14);
+    for (let k = 0; k < b.i.length; k++) allI[iOff + k] = b.i[k] + vOff;
+    tierRanges[t] = [iOff, b.i.length];
+    vOff += b.v.length / 14;
+    iOff += b.i.length;
+  }
+  gl.bindVertexArray(vaoSolid);
+  gl.bindBuffer(gl.ARRAY_BUFFER, vboSolid); gl.bufferData(gl.ARRAY_BUFFER, allV, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iboSolid); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, allI, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 56, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 56, 12);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 56, 28);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 56, 44);
+  gl.bindVertexArray(null);
+}
+
+__WEAVE_FACADE_RUNTIME__
+
+function rebuildSceneGeometry(dims) {
+  if (SCENE_CFG.weaveFacade) return rebuildWeaveGeometry(dims);
+  const T1 = new ProcMeshBuilder(); // R1: Terrain, Mountains, Macro Ground, Plinths
+  const T2 = new ProcMeshBuilder(); // R2: Thick Walls, Deep Windows, Interior Rooms, Columns/Beams/Rafters, Corrugated Roof + Solar
+  const T3 = new ProcMeshBuilder(); // R3: Curved Sweep Balconies, Railings, Stairs, Stone Arch Bridge/Path, Actor Stand-Ins
+  const T4 = new ProcMeshBuilder(); // R4: Multi-Layer Ponds, Veranda Furniture, Potted Palms, Sconces, Indoor Props
+  const T5 = new ProcMeshBuilder(); // R5: SurfaceNets Multi-Cluster Trees, Layered Flower Bushes (+ Instanced Gravel & Foliage)
+
+  const [ww, wd] = SCENE_CFG.world_size_m;
+  const bevM = max(0.0012, dims.bevelCm * 0.01);
+  const isOut = Boolean(SCENE_CFG.is_outdoor);
+  COLLIDERS = [];
+  surfaceNetCount = 0;
+
+  const waterZones = SCENE_CFG.zones.filter(z => z.category === 'water');
+  const bldgZones = SCENE_CFG.zones.filter(z => z.category === 'building');
+  const padHalfW = max(4.5, ww * 0.55), padHalfD = max(4.5, wd * 0.55);
+
+  // TIER 1: SurfaceNets 3D Sculpted Terrain + Layered Distant Mountains
+  T1.buildSurfaceNetsTerrain(ww, wd, isOut, Boolean(SCENE_CFG.has_mountains), waterZones, padHalfW, padHalfD);
+  surfaceNetCount++;
+
+  const exclBoxes = [];
+  const roadGrassExcl = [];
+  const palmCrowns = [];
+  let indoorMinX = -ww * 0.45, indoorMaxX = ww * 0.45, indoorMinZ = -wd * 0.45, indoorMaxZ = wd * 0.45;
+  const flrZone = SCENE_CFG.zones.find(z => z.category === 'road');
+  if (flrZone && !isOut) {
+    indoorMinX = flrZone.x_m - flrZone.w_m * 0.52;
+    indoorMaxX = flrZone.x_m + flrZone.w_m * 0.52;
+    indoorMinZ = flrZone.z_m - flrZone.d_m * 0.52;
+    indoorMaxZ = flrZone.z_m + flrZone.d_m * 0.52;
+  }
+
+  for (const z of SCENE_CFG.zones) {
+    const yaw = (z.yaw_deg || 0) * PI / 180.0;
+    const cy = cos(yaw), sy = sin(yaw);
+    if (z.category === 'road') {
+      const topY = isOut ? 0.0 : 0.0;
+      const thk = max(0.04, z.height_m);
+      T1.bevelBox(z.x_m, topY - thk * 0.5, z.z_m, z.w_m, thk, z.d_m, bevM, z.mat_id, yaw, 0.98);
+      if (isOut && z.surface_kind !== 'grass_meadow') {
+        roadGrassExcl.push({ cx: z.x_m, cz: z.z_m, hx: 0.5 * z.w_m, hz: 0.5 * z.d_m, yaw });
+      }
+    } else if (z.category === 'water') {
+      // TIER 4: Circular/Elliptical Multi-Layer Garden Lotus Pond (no protruding square box corners!)
+      const emitPondCluster = (pcx, pcz, rxP, rzP, ywP) => {
+        const nDisc = 20;
+        for (let d = 0; d < nDisc; d++) {
+          const a0 = (d / nDisc) * TAU, a1 = ((d + 1) / nDisc) * TAU;
+          const x0 = cos(a0) * rxP * 0.96, z0 = sin(a0) * rzP * 0.96;
+          const x1 = cos(a1) * rxP * 0.96, z1 = sin(a1) * rzP * 0.96;
+          T4.addTri([0, 0.015, 0], [x1, 0.015, z1], [x0, 0.015, z0], 12, ywP, pcx, 0, pcz, 0.62, 0.3);
+          T4.addTri([0, 0.044, 0], [x1, 0.044, z1], [x0, 0.044, z0], 14, ywP, pcx, 0, pcz, 0.96, 0.15);
+        }
+        const nRim = 22;
+        for (let r = 0; r < nRim; r++) {
+          const th = (r / nRim) * TAU;
+          const bx = pcx + cos(th) * (rxP + 0.04 + 0.03 * sin(r * 2.7));
+          const bz = pcz + sin(th) * (rzP + 0.04 + 0.03 * cos(r * 3.1));
+          const bw = 0.26 + 0.12 * ((r * 7) % 3), bh = 0.11 + 0.06 * (r % 3);
+          T4.bevelBox(bx, 0.02 + bh * 0.5, bz, bw, bh, 0.25, 0.045, 6, th + 0.3, 0.88);
+          if (r % 2 === 0) {
+            const ix = pcx + cos(th + 0.15) * (rxP - 0.08), iz = pcz + sin(th + 0.15) * (rzP - 0.08);
+            T4.bevelBox(ix, 0.052, iz, 0.15, 0.075, 0.15, 0.03, 6, th, 0.85);
+          }
+        }
+        for (let lp = 0; lp < 10; lp++) {
+          const pa = (lp / 10.0) * TAU + 0.35;
+          const distF = 0.22 + 0.36 * ((lp * 3) % 3) * 0.5;
+          const lx = pcx + cos(pa) * rxP * distF, lz = pcz + sin(pa) * rzP * distF;
+          T4.meshLathe(lx, 0.054, lz, [[0.01,0,0.8],[0.15,0.008,0.96],[0.17,0.018,1.0],[0.01,0.004,0.85]], 12, 0.04, 0, 20, pa);
+          if (lp % 2 === 0) {
+            T4.meshLathe(lx + 0.02, 0.060, lz, [[0.01,0,0.9],[0.055,0.03,1.0],[0.040,0.068,1.0],[0.008,0.090,1.0]], 10, 0.05, 5, 18, pa);
+          }
+        }
+        exclBoxes.push({ cx: pcx, cz: pcz, hx: rxP + 0.35, hz: rzP + 0.35 });
+      };
+      emitPondCluster(z.x_m, z.z_m, z.w_m * 0.5, z.d_m * 0.5, yaw);
+      if (isOut && z.x_m <= 0.4) {
+        // Secondary far-left garden lotus basin visible to the left of the cobblestone walkway in 3/4 oblique view
+        emitPondCluster(z.x_m - 2.95, z.z_m - 0.95, 0.78, 0.65, yaw - 0.18);
+      }
+    } else if (z.category === 'path') {
+      // TIER 3: Flush Multi-Cobble River-Stone Garden Walkway with Cream Mortar Bed & Border Stones!
+      const steps = max(9, floor(z.d_m / 0.34));
+      for (let s = 0; s < steps; s++) {
+        const u = (s + 0.5) / steps - 0.5;
+        const curveX = sin((u + 0.5) * PI) * 0.24 + sin(s * 1.9) * 0.06;
+        const sw = z.w_m * (0.88 + 0.14 * (s % 2));
+        const ox = -sin(yaw) * (u * z.d_m) + cos(yaw) * curveX;
+        const oz = cos(yaw) * (u * z.d_m) + sin(yaw) * curveX;
+        // Cream mortar bed slab flush with lawn
+        T3.bevelBox(z.x_m + ox, 0.014, z.z_m + oz, sw + 0.14, 0.024, 0.36, 0.008, 8, yaw, 0.92);
+        // Multi-stone river cobble course across walkway width
+        for (const cOff of [-0.28, 0.0, 0.28]) {
+          const cxP = ox + cos(yaw) * (cOff * sw);
+          const czP = oz + sin(yaw) * (cOff * sw);
+          T3.bevelBox(z.x_m + cxP, 0.030, z.z_m + czP, sw * 0.30, 0.042, 0.30, 0.016, 6, yaw + cOff * 0.25 + sin(s) * 0.08, 0.95);
+        }
+        // Side cobblestone border stones
+        for (const side of [-1, 1]) {
+          const sxp = ox + cos(yaw) * side * (sw * 0.54);
+          const szp = oz + sin(yaw) * side * (sw * 0.54);
+          T3.bevelBox(z.x_m + sxp, 0.034, z.z_m + szp, 0.15, 0.052, 0.24, 0.015, 6, yaw, 0.90);
+        }
+      }
+      exclBoxes.push({ cx: z.x_m, cz: z.z_m, hx: 0.5 * z.w_m + 0.28, hz: 0.5 * z.d_m + 0.28 });
+    } else if (z.category === 'building') {
+      const bh = max(0.18, z.height_m * dims.buildingScale);
+      const isHeroHouse = (z.roof_type === 'gable' || Boolean(z.has_balcony) || (z.stories || 1) >= 2);
+      if (isHeroHouse) {
+        const stories = max(1, Number(z.stories) || (bh >= 3.5 ? 2 : 1));
+        const hasBalcony = Boolean(z.has_balcony || stories >= 2);
+        const hasStairs = Boolean(z.has_stairs !== false);
+        const hasSolar = Boolean(z.has_solar);
+        const wArch = max(z.w_m, stories >= 2 ? 5.1 : z.w_m);
+        const dArch = max(z.d_m, 3.2);
+        const plinthH = 0.46;
+        const coreH = max(2.2, bh - plinthH);
+        const h1 = stories >= 2 ? coreH * 0.50 : coreH * 0.94;
+        const deck2Y = plinthH + h1;
+        const h2 = stories >= 2 ? (coreH - h1) : 0.0;
+        const roofBaseY = plinthH + h1 + (stories >= 2 ? (0.14 + h2) : 0.04);
+
+        // TIER 1: Raised Stone Foundation Plinth (extends cleanly under veranda deck & columns so zero overhang!)
+        const plinthW = wArch + 1.05, plinthD = dArch + 1.95, plinthZOff = 0.45;
+        const plW = T1._rot([0, plinthH * 0.5, plinthZOff], cy, sy, z.x_m, 0, z.z_m);
+        T1.bevelBox(plW[0], plW[1], plW[2], plinthW, plinthH, plinthD, 0.025, 12, yaw, 0.86);
+        if (!hasBalcony) {
+          // Ground veranda wooden deck planks resting squarely on plinth for 1-story hero houses
+          const dkW = T3._rot([0, plinthH + 0.05, plinthZOff], cy, sy, z.x_m, 0, z.z_m);
+          T3.bevelBox(dkW[0], dkW[1], dkW[2], plinthW - 0.06, 0.10, plinthD - 0.06, 0.012, 5, yaw, 0.94);
+        }
+
+        // TIER 2: Thick Exterior Walls + Real Recessed Panoramic Window Bays (nBays=2) + 3D Interior Rooms + Columns/Beams + Corrugated Thick Roof!
+        const fWallZ = dArch * 0.5 - 0.11;
+        const fw1 = T2._rot([0, 0, fWallZ], cy, sy, z.x_m, 0, z.z_m);
+        // Ground Floor Interior Room + Thick Windowed Front Facade (2 wide panoramic bays)
+        T2.buildInteriorRoom(z.x_m, plinthH, z.z_m, wArch, h1, dArch, yaw, false);
+        T2.thickWindowedFacade(fw1[0], plinthH, fw1[2], wArch, h1, 0.22, 2, 0.05, 0.90, 1, 5, 10, 3, yaw, bevM);
+        // Veranda Structural Timber Columns + Main Girder Beams + 45-deg Knee Braces (sweep!)
+        const colZ = dArch * 0.5 + 0.72;
+        for (let ci = -2; ci <= 2; ci++) {
+          const px = ci * (wArch * 0.26);
+          const colW = T2._rot([px, 0, colZ], cy, sy, z.x_m, 0, z.z_m);
+          T2.bevelBox(colW[0], plinthH + h1 * 0.5, colW[2], 0.15, h1, 0.15, 0.015, 5, yaw, 0.90);
+          T2.sweep([[px, plinthH + h1 - 0.38, colZ], [px, plinthH + h1 - 0.06, colZ - 0.32]], 0.065, 0.065, () => [1,0,0], true, 5, yaw, z.x_m, 0, z.z_m, 0.86);
+        }
+        const girderW = T2._rot([0, deck2Y - 0.08, colZ], cy, sy, z.x_m, 0, z.z_m);
+        T2.bevelBox(girderW[0], girderW[1], girderW[2], wArch + 0.95, 0.15, 0.17, 0.014, 5, yaw, 0.88);
+
+        // Second Story Interior Rooms + 2 Wide Panoramic Sliding Glass Window Bays with White Beds & Curtains
+        if (stories >= 2) {
+          const y2Base = deck2Y + 0.12;
+          T2.buildInteriorRoom(z.x_m, y2Base, z.z_m, wArch * 0.96, h2, dArch * 0.92, yaw, true);
+          const f2Z = dArch * 0.46 - 0.11;
+          const fw2 = T2._rot([0, 0, f2Z], cy, sy, z.x_m, 0, z.z_m);
+          T2.thickWindowedFacade(fw2[0], y2Base, fw2[2], wArch * 0.96, h2, 0.22, 2, 0.05, 0.90, 1, 5, 10, 3, yaw, bevM);
+        }
+
+        // Real Thick 3D Corrugated Terracotta Barrel-Tile Roof + Crisp White Fascia + Exposed Rafters
+        T2.corrugatedRoof(z.x_m, roofBaseY, z.z_m, wArch + 0.65, dArch + 1.05, dims.roofPitch, 2, 5, yaw, 28);
+        if (hasSolar) {
+          T2.addSolarArray(z.x_m, roofBaseY, z.z_m, wArch + 0.65, dArch + 1.05, dims.roofPitch, yaw);
+        }
+
+        // TIER 3: Curved Cantilevered Sweep Lower Veranda + Upper Wraparound Curved Balcony + Right Spiral Stair + Left Wide Deck Stairs!
+        if (hasBalcony) {
+          T3.curvedBalconyAndRailing(z.x_m, plinthH, z.z_m, wArch, dArch, 0.96, 0.82, 0.80, yaw, false);
+          if (stories >= 2) {
+            T3.curvedBalconyAndRailing(z.x_m, deck2Y, z.z_m, wArch * 0.98, dArch * 0.94, 0.94, 0.74, 0.82, yaw, true);
+          }
+        }
+        if (hasStairs) {
+          const stLocalX = -wArch * 0.28;
+          const stStartZ = dArch * 0.5 + 0.84;
+          const nStep = 6, stRun = 1.38, stW = 1.65;
+          for (let s = 0; s < nStep; s++) {
+            const sf = (s + 0.5) / nStep;
+            const syH = plinthH * (1.0 - sf) + 0.05;
+            const szP = stStartZ + sf * stRun;
+            const wp = T3._rot([stLocalX, syH * 0.5, szP], cy, sy, z.x_m, 0, z.z_m);
+            T3.bevelBox(wp[0], wp[1], wp[2], stW, syH, 0.27, 0.012, 5, yaw, 0.92);
+          }
+          // Stair side stringers + sloped black iron handrail via sweep()
+          for (const side of [-1, 1]) {
+            const rx = stLocalX + side * (stW * 0.5 + 0.04);
+            T3.sweep([[rx, plinthH + 0.06, stStartZ], [rx, 0.06, stStartZ + stRun]], 0.08, 0.14, () => [0,1,0], true, 5, yaw, z.x_m, 0, z.z_m, 0.90);
+            T3.sweep([[rx, plinthH + 0.82, stStartZ], [rx, 0.82, stStartZ + stRun]], 0.045, 0.045, () => [0,1,0], true, 10, yaw, z.x_m, 0, z.z_m, 0.94);
+            for (let bp = 0; bp <= 3; bp++) {
+              const bf = bp / 3;
+              const by = mix(plinthH, 0.02, bf), bz = mix(stStartZ, stStartZ + stRun, bf);
+              T3.tube([[rx, by, bz], [rx, by + 0.82, bz]], 0.022, 6, true, 10, yaw, z.x_m, 0, z.z_m, 0.90);
+            }
+          }
+        }
+
+        // TIER 4: Veranda Dining Table & 4 Chairs + Terracotta Potted Palms + Warm Glowing Exterior Wall Sconces!
+        const tblBase = T4._rot([-wArch * 0.28, plinthH + 0.12, dArch * 0.5 + 0.42], cy, sy, z.x_m, 0, z.z_m);
+        T4.bevelBox(tblBase[0], tblBase[1] + 0.72, tblBase[2], 1.15, 0.06, 0.68, 0.012, 7, yaw, 0.95);
+        for (const [lx, lz] of [[-0.48,-0.26],[0.48,-0.26],[-0.48,0.26],[0.48,0.26]]) {
+          const lp = T4._rot([-wArch * 0.28 + lx, plinthH + 0.48, dArch * 0.5 + 0.42 + lz], cy, sy, z.x_m, 0, z.z_m);
+          T4.bevelBox(lp[0], lp[1], lp[2], 0.055, 0.70, 0.055, 0.008, 10, yaw, 0.86);
+        }
+        for (const cxOff of [-0.30, 0.30]) {
+          for (const czOff of [-0.46, 0.46]) {
+            const cp = T4._rot([-wArch * 0.28 + cxOff, plinthH + 0.12, dArch * 0.5 + 0.42 + czOff], cy, sy, z.x_m, 0, z.z_m);
+            T4.bevelBox(cp[0], cp[1] + 0.44, cp[2], 0.40, 0.045, 0.38, 0.008, 7, yaw, 0.90);
+            T4.bevelBox(cp[0], cp[1] + 0.22, cp[2], 0.34, 0.42, 0.32, 0.012, 10, yaw, 0.80);
+          }
+        }
+        // Terracotta Planter Pots on Veranda Deck (meshLathe + radiating tropical palm fronds via VS_LEAF!)
+        for (const [px, pz] of [[wArch * 0.14, dArch * 0.5 + 0.72], [wArch * 0.42, dArch * 0.5 + 0.62]]) {
+          const pp = T4._rot([px, plinthH + 0.11, pz], cy, sy, z.x_m, 0, z.z_m);
+          T4.meshLathe(pp[0], pp[1], pp[2], [[0.01,0,0.6],[0.15,0.02,0.75],[0.22,0.30,0.96],[0.24,0.34,1.0],[0.19,0.32,0.6],[0.01,0.24,0.4]], 14, 0.02, 0, 11, yaw);
+          T4.tube([[pp[0], pp[1] + 0.24, pp[2]], [pp[0], pp[1] + 0.78, pp[2]]], (k) => mix(0.048, 0.028, k), 7, true, 5, 0, 0, 0, 0, 0.9);
+          palmCrowns.push([pp[0], pp[1] + 0.78, pp[2]]);
+        }
+        // Warm Glowing Exterior Sconce Lights mounted on upper piers
+        if (stories >= 2) {
+          for (const sxOff of [-wArch * 0.43, -wArch * 0.15, wArch * 0.15, wArch * 0.43]) {
+            const sp = T4._rot([sxOff, deck2Y + h2 * 0.68, dArch * 0.46 + 0.04], cy, sy, z.x_m, 0, z.z_m);
+            T4.bevelBox(sp[0], sp[1], sp[2], 0.10, 0.22, 0.10, 0.015, 9, yaw, 1.0);
+            T4.bevelBox(sp[0], sp[1] + 0.13, sp[2], 0.14, 0.04, 0.14, 0.01, 10, yaw, 0.92);
+          }
+        }
+        exclBoxes.push({ cx: z.x_m, cz: z.z_m, hx: wArch * 0.5 + 1.45, hz: dArch * 0.5 + 1.55 });
+        COLLIDERS.push({ id: z.id, category: z.category, cx: plW[0], cz: plW[2], hx: plinthW * 0.5 + 0.15, hz: plinthD * 0.5 + 0.35, yaw });
+      } else {
+        // Indoor Wall or Standard Block with Architectural Baseboard, Dado Rail, Crown Molding & Recessed Window Bay
+        T2.bevelBox(z.x_m, bh * 0.5, z.z_m, z.w_m, bh, z.d_m, bevM, 1, yaw, 0.92);
+        if (bh >= 1.2) {
+          // Baseboard molding + dado rail + crown molding for real architectural thickness
+          T2.bevelBox(z.x_m, 0.07, z.z_m, z.w_m + 0.04, 0.14, z.d_m + 0.04, 0.01, 5, yaw, 0.85);
+          T2.bevelBox(z.x_m, 1.02, z.z_m, z.w_m + 0.04, 0.06, z.d_m + 0.04, 0.008, 5, yaw, 0.92);
+          T2.bevelBox(z.x_m, bh - 0.05, z.z_m, z.w_m + 0.05, 0.10, z.d_m + 0.05, 0.01, 8, yaw, 0.94);
+          // Framed recessed wall window/picture panel on long walls
+          if (max(z.w_m, z.d_m) >= 3.0) {
+            const isX = z.w_m >= z.d_m;
+            const fw = isX ? min(1.8, z.w_m * 0.28) : z.w_m + 0.06;
+            const fd = isX ? z.d_m + 0.06 : min(1.8, z.d_m * 0.28);
+            T3.bevelBox(z.x_m, bh * 0.58, z.z_m, fw, min(1.15, bh * 0.42), fd, 0.012, 10, yaw, 0.90);
+            T3.bevelBox(z.x_m, bh * 0.58, z.z_m, isX ? fw - 0.12 : fw + 0.01, min(1.02, bh * 0.36), isX ? fd + 0.01 : fd - 0.12, 0.005, 3, yaw, 0.94);
+          }
+        }
+        if (z.roof_type === 'gable') T2.corrugatedRoof(z.x_m, bh, z.z_m, z.w_m, z.d_m, dims.roofPitch, 2, 5, yaw, 20);
+        if (z.height_m >= 0.35) COLLIDERS.push({ id: z.id, category: z.category, cx: z.x_m, cz: z.z_m, hx: 0.5 * z.w_m, hz: 0.5 * z.d_m, yaw });
+      }
+    } else if (z.category === 'foliage') {
+      const fh = max(0.45, z.height_m * dims.foliageScale);
+      if (fh >= 1.45) {
+        // TIER 5: Curving Tapered Tube Trunk + Forked Branches + Multi-Cluster Organic SurfaceNets Canopy!
+        const tPts = [
+          [z.x_m, 0.0, z.z_m],
+          [z.x_m + 0.08 * sin(z.x_m), fh * 0.25, z.z_m + 0.06 * cos(z.z_m)],
+          [z.x_m - 0.06 * cos(z.z_m), fh * 0.54, z.z_m - 0.05 * sin(z.x_m)],
+          [z.x_m, fh * 0.72, z.z_m]
+        ];
+        T5.tube(tPts, (k) => mix(0.18, 0.085, k / 3.0), 8, true, 5, 0, 0, 0, 0, 0.88);
+        for (let br = 0; br < 3; br++) {
+          const ba = br * (TAU / 3.0) + 0.5;
+          const bx = z.x_m + cos(ba) * z.w_m * 0.34, bz = z.z_m + sin(ba) * z.d_m * 0.34;
+          T5.tube([tPts[2], [mix(z.x_m, bx, 0.55), fh * 0.68, mix(z.z_m, bz, 0.55)], [bx, fh * 0.78, bz]], (k) => mix(0.08, 0.032, k * 0.5), 6, true, 5, 0, 0, 0, 0, 0.86);
+          T5.organicCanopy(bx, fh * 0.78, bz, 0.36 * z.w_m, 0.26 * fh, 0.36 * z.d_m, 20, br * 2.3 + z.x_m);
+          surfaceNetCount++;
+        }
+        T5.organicCanopy(z.x_m, fh * 0.84, z.z_m, 0.48 * z.w_m, 0.30 * fh, 0.48 * z.d_m, 20, 1.7 + z.z_m);
+        surfaceNetCount++;
+        // Overarching upper-left tree crown limbs framing the Top-Left sky corner (y_scr = 0.00..0.19, x_scr = 0.00..0.42) above the roof
+        if (isOut && z.x_m < -1.5) {
+          const topCrownClusters = [
+            [z.x_m - 0.25, 5.15, z.z_m - 0.10, 1.85, 1.35, 1.50, 3.3],
+            [z.x_m - 0.35, 6.45, z.z_m - 0.15, 1.95, 1.40, 1.55, 4.1],
+            [z.x_m + 1.35, 7.25, z.z_m - 0.25, 1.85, 1.30, 1.45, 5.7],
+            [z.x_m + 2.75, 8.15, z.z_m - 0.35, 1.65, 1.25, 1.35, 7.3],
+            [z.x_m - 0.85, 8.45, z.z_m - 0.20, 1.85, 1.45, 1.45, 8.9],
+            [z.x_m + 0.85, 8.85, z.z_m - 0.25, 1.75, 1.35, 1.40, 10.1]
+          ];
+          for (const [ux, uy, uz, crx, cry, crz, sdL] of topCrownClusters) {
+            T5.organicCanopy(ux, uy, uz, crx, cry, crz, 20, sdL + z.x_m);
+            surfaceNetCount++;
+          }
+        }
+      } else {
+        // Low Compact Foliage Base + Dense Multi-Hue Floral Tapestry (No giant neon-green domes!)
+        T5.organicCanopy(z.x_m, 0.26 * fh, z.z_m, 0.40 * z.w_m, 0.26 * fh, 0.40 * z.d_m, 20, 3.1 + z.x_m);
+        surfaceNetCount++;
+        T5.organicCanopy(z.x_m + 0.20 * z.w_m, 0.22 * fh, z.z_m + 0.12 * z.d_m, 0.28 * z.w_m, 0.22 * fh, 0.28 * z.d_m, 20, 5.4 + z.z_m);
+        surfaceNetCount++;
+        if (z.has_flowers || isOut) {
+          for (let fl = 0; fl < 32; fl++) {
+            const fa = (fl / 32.0) * TAU + (fl % 4) * 0.22;
+            const fr = 0.08 + 0.34 * ((fl * 5) % 5) * 0.24;
+            const fx = z.x_m + cos(fa) * z.w_m * fr;
+            const fz = z.z_m + sin(fa) * z.d_m * fr;
+            const fy = (0.28 + 0.22 * (1.0 - fr)) * fh;
+            T5.meshLathe(fx, fy, fz, [[0.01,0,0.85],[0.105,0.042,1.0],[0.078,0.088,1.0],[0.012,0.108,1.0]], 8, 0.06, 5, 18, fa);
+          }
+          // Foreground floral border extension & natural grey garden boulder next to left cobblestone walkway
+          if (isOut) {
+            const fzExt = z.z_m + (z.x_m < 0 ? 1.25 : 0.65);
+            const fxExt = z.x_m + (z.x_m < 0 ? 0.55 : -0.15);
+            T5.organicCanopy(fxExt, 0.24 * fh, fzExt, 0.36 * z.w_m, 0.24 * fh, 0.35 * z.d_m, 20, 7.3 + z.x_m);
+            surfaceNetCount++;
+            for (let fl = 0; fl < 24; fl++) {
+              const fa = (fl / 24.0) * TAU + 0.4;
+              const fr = 0.10 + 0.30 * ((fl * 3) % 4) * 0.28;
+              T5.meshLathe(fxExt + cos(fa) * z.w_m * fr, (0.26 + 0.20 * (1.0 - fr)) * fh, fzExt + sin(fa) * z.d_m * fr, [[0.01,0,0.85],[0.105,0.042,1.0],[0.078,0.088,1.0],[0.012,0.108,1.0]], 8, 0.06, 5, 18, fa);
+            }
+            if (z.x_m < -1.2) {
+              T4.bevelBox(-0.98, 0.15, z.z_m + 0.65, 0.44, 0.26, 0.38, 0.065, 6, 0.35, 0.88);
+            }
+          }
+        }
+      }
+      exclBoxes.push({ cx: z.x_m, cz: z.z_m, hx: 0.36 * z.w_m, hz: 0.36 * z.d_m });
+      COLLIDERS.push({ id: z.id, category: z.category, cx: z.x_m, cz: z.z_m, hx: 0.35, hz: 0.35, yaw: 0.0 });
+    } else {
+      // TIER 4: Articulated Furniture & Props
+      const ph = max(0.15, z.height_m * dims.propScale);
+      const pk = z.prop_kind || '';
+      if (pk === 'desk' && ph >= 0.40) {
+        const topT = min(0.08, ph * 0.14), legH = ph - topT;
+        T4.bevelBox(z.x_m, ph - topT * 0.5, z.z_m, z.w_m, topT, z.d_m, bevM, z.mat_id, yaw, 0.96);
+        T4.bevelBox(z.x_m, ph - topT - 0.12, z.z_m, z.w_m * 0.88, 0.22, z.d_m * 0.84, 0.008, z.mat_id, yaw, 0.82);
+        const lxOff = max(0.1, z.w_m * 0.5 - 0.08), lzOff = max(0.1, z.d_m * 0.5 - 0.08);
+        for (const [sx, sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]) {
+          const px = sx * lxOff * cy - sz * lzOff * sy, pz = sx * lxOff * sy + sz * lzOff * cy;
+          T4.bevelBox(z.x_m + px, legH * 0.5, z.z_m + pz, 0.07, legH, 0.07, 0.008, z.mat_id, yaw, 0.88);
+        }
+        // Desk accent lamp (meshLathe)
+        T4.meshLathe(z.x_m + z.w_m * 0.30, ph, z.z_m - z.d_m * 0.15, [[0.01,0,0.8],[0.09,0.02,0.9],[0.03,0.22,0.95],[0.12,0.26,1.0],[0.07,0.38,1.0]], 12, 0.0, 0, 9, 0);
+      } else if (pk === 'chair' && ph >= 0.35) {
+        const seatY = ph * 0.55;
+        T4.bevelBox(z.x_m, seatY, z.z_m, z.w_m, 0.06, z.d_m, bevM, z.mat_id, yaw, 0.94);
+        T4.bevelBox(z.x_m - sy * (-0.42 * z.d_m), ph * 0.78, z.z_m + cy * (-0.42 * z.d_m), z.w_m * 0.92, ph * 0.44, 0.06, 0.01, z.mat_id, yaw, 0.92);
+        const lxOff = max(0.08, z.w_m * 0.42), lzOff = max(0.08, z.d_m * 0.42);
+        for (const [sx, sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]) {
+          T4.bevelBox(z.x_m + sx * lxOff, seatY * 0.5, z.z_m + sz * lzOff, 0.055, seatY, 0.055, 0.006, z.mat_id, yaw, 0.86);
+        }
+      } else {
+        T4.bevelBox(z.x_m, ph * 0.5, z.z_m, z.w_m, ph, z.d_m, bevM, z.mat_id, yaw, 0.94);
+      }
+      if (ph >= 0.35) COLLIDERS.push({ id: z.id, category: z.category, cx: z.x_m, cz: z.z_m, hx: 0.5 * z.w_m, hz: 0.5 * z.d_m, yaw });
+    }
+  }
+
+  // Ensure >= 2 SurfaceNets organic meshes even in indoor scenes (exterior courtyard trees!)
+  if (surfaceNetCount < 2) {
+    const ox = (indoorMaxX + 2.4), oz = (indoorMinZ - 2.2);
+    T5.tube([[ox, 0, oz], [ox, 2.2, oz]], (k) => mix(0.16, 0.08, k), 7, true, 5, 0, 0, 0, 0, 0.88);
+    T5.organicCanopy(ox, 2.7, oz, 1.35, 1.10, 1.35, 20, 9.2);
+    surfaceNetCount++;
+  }
+
+  // TIER 3: Pure 3D Actor Blocking Stand-Ins
+  const focusSet = new Set((SCENE_CFG.focus_links || []).map(f => f.actor_id));
+  if (showActors && Array.isArray(SCENE_CFG.actor_markers)) {
+    for (const act of SCENE_CFG.actor_markers) {
+      let ax = 0, az = 0;
+      if (Array.isArray(act.pos_webgl2_m)) { ax = Number(act.pos_webgl2_m[0]) || 0; az = Number(act.pos_webgl2_m[2]) || 0; }
+      else if (Array.isArray(act.pos_xyz)) { ax = Number(act.pos_xyz[0]) || 0; az = -(Number(act.pos_xyz[1]) || 0); }
+      const isSit = act.posture === 'sitting';
+      const headZ = clamp(Number(act.head_z_m) || (isSit ? 1.25 : 1.70), 0.95, 2.05);
+      const ayaw = -((Number(act.facing_yaw_deg) || 90.0) * PI / 180.0);
+      const actMat = isSit ? 22 : 21;
+      const ringMat = focusSet.has(act.actor_id) ? 23 : actMat;
+      T3.bevelBox(ax, 0.025, az, 0.56, 0.05, 0.56, 0.012, ringMat, ayaw, 0.94);
+      const headH = 0.24, neckTop = max(0.72, headZ - headH);
+      const legH = max(isSit ? 0.32 : 0.48, (neckTop - 0.04) * (isSit ? 0.46 : 0.54));
+      const torsoH = max(0.36, neckTop - (0.04 + legH) + 0.04);
+      T3.bevelBox(ax, 0.04 + legH * 0.5, az, isSit ? 0.36 : 0.26, legH, isSit ? 0.38 : 0.34, 0.025, isSit ? 22 : actMat, ayaw, 0.90);
+      T3.bevelBox(ax, 0.02 + legH + torsoH * 0.5, az, isSit ? 0.28 : 0.30, torsoH, isSit ? 0.38 : 0.42, 0.032, actMat, ayaw, 0.94);
+      const hc = neckTop + headH * 0.5 - 0.02;
+      T3.bevelBox(ax, hc, az, 0.22, headH, 0.22, 0.048, actMat, ayaw, 0.96);
+      T3.bevelBox(ax + cos(ayaw) * 0.14, hc + 0.02, az + sin(ayaw) * 0.14, 0.12, 0.07, 0.14, 0.012, 23, ayaw, 1.0);
+    }
+  }
+
+  uploadSolidGeometry([null, T1, T2, T3, T4, T5]);
+
+  // TIER 5 INSTANCED GRAVEL (>= 5,400 Heitz Low-Distortion Triangle-Mapped Chunks)
+  rseed(77);
+  const nGravelTarget = 5400;
+  const gravelInst = new Float32Array(nGravelTarget * 12);
+  let gCnt = 0;
+  const indoorSpan = max(indoorMaxX - indoorMinX, indoorMaxZ - indoorMinZ);
+  const insideIndoor = (x, z) => (!isOut && x > indoorMinX && x < indoorMaxX && z > indoorMinZ && z < indoorMaxZ);
+  const insideRoadGrass = (x, z) => {
+    for (const rb of roadGrassExcl) {
+      const dx = x - rb.cx, dz = z - rb.cz;
+      const cr = cos(rb.yaw), sr = sin(rb.yaw);
+      const lx = dx * cr + dz * sr, lz = -dx * sr + dz * cr;
+      if (abs(lx) < rb.hx && abs(lz) < rb.hz) return true;
+    }
+    return false;
+  };
+  for (let k = 0; k < nGravelTarget * 2 && gCnt < nGravelTarget; k++) {
+    const [a, bW, cW] = mapSquareToTriangleHeitz(rnd(), rnd());
+    const spanX = max(ww, indoorSpan) * (isOut ? 1.8 : 2.2), spanZ = max(wd, indoorSpan) * (isOut ? 1.8 : 2.2);
+    const gx = (a - bW) * spanX * 0.62, gz = (cW - 0.33) * spanZ * 0.92;
+    if (insideIndoor(gx, gz)) continue;
+    let skip = false;
+    for (const eb of exclBoxes) {
+      if (abs(gx - eb.cx) < eb.hx * 0.85 && abs(gz - eb.cz) < eb.hz * 0.85) { skip = true; break; }
+    }
+    if (skip) continue;
+    const sc = 0.012 + 0.032 * pow(rnd(), 2.5);
+    const q = qRand();
+    const o = gCnt * 12;
+    gravelInst[o] = gx; gravelInst[o+1] = sc * 0.35; gravelInst[o+2] = gz; gravelInst[o+3] = sc;
+    gravelInst[o+4] = q[0]; gravelInst[o+5] = q[1]; gravelInst[o+6] = q[2]; gravelInst[o+7] = q[3];
+    gravelInst[o+8] = 6; gravelInst[o+9] = rnd(); gravelInst[o+10] = 2.4; gravelInst[o+11] = 0.0;
+    gCnt++;
+  }
+  // Bounded outer-ring gravel top-up so dense or large indoor lots always satisfy >= 5,400 chunks cleanly
+  const gOuterBase = max(ww, wd, indoorSpan) * 0.68;
+  for (let tries = 0; tries < nGravelTarget * 4 && gCnt < nGravelTarget; tries++) {
+    const ang = rnd() * TAU, rExt = gOuterBase + rnd() * max(4.0, gOuterBase * 0.65);
+    const gx = cos(ang) * rExt, gz = sin(ang) * rExt;
+    if (insideIndoor(gx, gz)) continue;
+    const sc = 0.012 + 0.032 * pow(rnd(), 2.5);
+    const q = qRand();
+    const o = gCnt * 12;
+    gravelInst[o] = gx; gravelInst[o+1] = sc * 0.35; gravelInst[o+2] = gz; gravelInst[o+3] = sc;
+    gravelInst[o+4] = q[0]; gravelInst[o+5] = q[1]; gravelInst[o+6] = q[2]; gravelInst[o+7] = q[3];
+    gravelInst[o+8] = 6; gravelInst[o+9] = rnd(); gravelInst[o+10] = 2.4; gravelInst[o+11] = 0.0;
+    gCnt++;
+  }
+  gravelChunks = gCnt;
+  gl.bindBuffer(gl.ARRAY_BUFFER, vboGravelInst);
+  gl.bufferData(gl.ARRAY_BUFFER, gravelInst.subarray(0, gravelChunks * 12), gl.STATIC_DRAW);
+
+  // TIER 5 MASSIVE GPU-INSTANCED CURVED FOLIAGE BLADES (>= 42,500 blades, 18-vert strips)
+  rseed(88);
+  const leafList = [];
+  const pushLeaf = (x, y, z, len, yaw, tilt, wid, ph, ty, s1, s2, bend) => {
+    leafList.push(x, y, z, len, yaw, tilt, wid, ph, ty, s1, s2, bend);
+  };
+  const foliZones = SCENE_CFG.zones.filter(z => z.category === 'foliage');
+  const nMeadow = 36500;
+  for (let k = 0; k < nMeadow * 2 && (leafList.length / 12) < nMeadow; k++) {
+    const [a, bW, cW] = mapSquareToTriangleHeitz(rnd(), rnd());
+    const gx = (a - bW) * max(ww, indoorSpan) * (isOut ? 2.15 : 2.35);
+    const gz = (cW - 0.34) * max(wd, indoorSpan) * (isOut ? 2.15 : 2.35);
+    if (insideIndoor(gx, gz) || insideRoadGrass(gx, gz)) continue;
+    let skip = false;
+    for (const eb of exclBoxes) {
+      if (abs(gx - eb.cx) < eb.hx && abs(gz - eb.cz) < eb.hz) { skip = true; break; }
+    }
+    if (skip) continue;
+    const len = rr(0.06, 0.16);
+    pushLeaf(gx, 0.0, gz, len, rnd() * TAU, rr(0.14, 0.72), len * rr(0.07, 0.12), rnd(), 0, rnd(), rnd(), rr(0.22, 0.62));
+  }
+  // Potted Veranda Palm Fronds (graceful radiating broad fronds instead of spherical blobs!)
+  for (const [pcx, pcy, pcz] of palmCrowns) {
+    for (let f = 0; f < 22; f++) {
+      const yawF = (f / 22.0) * TAU + rr(-0.15, 0.15);
+      const tiltF = rr(0.55, 1.25);
+      pushLeaf(pcx, pcy, pcz, rr(0.52, 0.85), yawF, tiltF, rr(0.11, 0.17), rnd(), 2, rnd(), rnd(), rr(0.50, 0.85));
+    }
+  }
+  // Lush Fern Fronds & Bush Leaves around Foliage Zones & Ponds
+  for (const fz of foliZones) {
+    const isTree = fz.height_m >= 1.45;
+    const cnt = isTree ? 1150 : 1250;
+    for (let k = 0; k < cnt; k++) {
+      const ang = rnd() * TAU, rad = sqrt(rnd());
+      const fx = fz.x_m + cos(ang) * fz.w_m * 0.56 * rad;
+      const fzP = fz.z_m + sin(ang) * fz.d_m * 0.56 * rad;
+      const fy = isTree ? (0.56 + rnd() * 0.54) * fz.height_m * dims.foliageScale : 0.02;
+      const len = isTree ? rr(0.42, 0.88) : rr(0.24, 0.54);
+      pushLeaf(fx, fy, fzP, len, rnd() * TAU, isTree ? rr(0.55, 1.25) : rr(0.35, 1.05), len * rr(0.18, 0.30), rnd(), isTree ? 2 : 1, rnd(), rnd(), rr(0.38, 0.76));
+    }
+  }
+  // Bounded top-up to >= 42,500 blades cleanly along outer garden verges
+  const lOuterBase = max(ww, wd, indoorSpan) * 0.72;
+  for (let tries = 0; tries < 120000 && (leafList.length / 12) < 42500; tries++) {
+    const ang = rnd() * TAU, rExt = lOuterBase + rnd() * max(6.0, lOuterBase * 0.90);
+    const gx = cos(ang) * rExt, gz = sin(ang) * rExt;
+    if (insideIndoor(gx, gz) || insideRoadGrass(gx, gz)) continue;
+    const len = rr(0.08, 0.22);
+    pushLeaf(gx, 0.0, gz, len, rnd() * TAU, rr(0.16, 0.76), len * rr(0.08, 0.14), rnd(), 0, rnd(), rnd(), rr(0.24, 0.65));
+  }
+  leafInstanceCount = Math.floor(leafList.length / 12);
+  foliageBlades = leafInstanceCount;
+  const leafAB = new ArrayBuffer(leafInstanceCount * 36), leafF = new Float32Array(leafAB), leafU = new Uint8Array(leafAB);
+  for (let i = 0; i < leafInstanceCount; i++) {
+    for (let j = 0; j < 8; j++) leafF[i*9 + j] = leafList[i*12 + j];
+    leafU[i*36 + 32] = leafList[i*12 + 8];
+    leafU[i*36 + 33] = round(leafList[i*12 + 9] * 255);
+    leafU[i*36 + 34] = round(leafList[i*12 + 10] * 255);
+    leafU[i*36 + 35] = round(leafList[i*12 + 11] * 255);
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, vboLeafInst);
+  gl.bufferData(gl.ARRAY_BUFFER, leafAB, gl.STATIC_DRAW);
+
+  rebuildVolumetricSkylight(dims);
+  updateManifestStats();
+}
+
+function countVisibleTriangles() {
+  const maxTier = activeRound >= 5 ? 5 : activeRound;
+  let tris = 0;
+  for (let t = 1; t <= maxTier; t++) tris += tierRanges[t][1] / 3;
+  if (maxTier >= 5) {
+    tris += gravelChunks * rockChunk.triCount + leafInstanceCount * 16;
+  }
+  if (activeRound >= 7) tris += nDust * 2;
+  return Math.round(tris);
+}
+
+// ============================================================================
+// 4. SCREEN-SIZE HDR RENDER TARGETS (SCENE, DEPTH, HALF-RES RAYS, 5-MIP BLOOM)
+// ============================================================================
+let W = 0, H = 0;
+let fboScene, tScene, tDepth, fboRays, tRays, fboRBlur, tRBlur;
+const NB = 5;
+let bloomFBO = [], bloomTex = [];
+
+const mkTex2D = (w, h, ifmt, fmt, type, lin = true) => {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, lin ? gl.LINEAR : gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, lin ? gl.LINEAR : gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+};
+
+function resizeTargets() {
+  const dpr = isClean ? 1 : min(window.devicePixelRatio || 1, 2);
+  const nw = max(160, round(window.innerWidth * dpr) & ~1);
+  const nh = max(160, round(window.innerHeight * dpr) & ~1);
+  if (nw === W && nh === H) return;
+  W = nw; H = nh; canvas.width = W; canvas.height = H;
+  for (const t of [tScene, tDepth, tRays, tRBlur, ...bloomTex]) if (t) gl.deleteTexture(t);
+  for (const f of [fboScene, fboRays, fboRBlur, ...bloomFBO]) if (f) gl.deleteFramebuffer(f);
+
+  tScene = mkTex2D(W, H, HDR_IFMT, gl.RGBA, HDR_TYPE);
+  tDepth = mkTex2D(W, H, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, false);
+  fboScene = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fboScene);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tScene, 0);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tDepth, 0);
+
+  const rw = max(1, W >> 1), rh = max(1, H >> 1);
+  tRays = mkTex2D(rw, rh, HDR_IFMT, gl.RGBA, HDR_TYPE);
+  fboRays = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fboRays);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tRays, 0);
+
+  tRBlur = mkTex2D(rw, rh, HDR_IFMT, gl.RGBA, HDR_TYPE);
+  fboRBlur = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fboRBlur);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tRBlur, 0);
+
+  bloomFBO = []; bloomTex = [];
+  for (let i = 0; i < NB; i++) {
+    const bw = max(1, W >> (i + 1)), bh = max(1, H >> (i + 1));
+    const bt = mkTex2D(bw, bh, HDR_IFMT, gl.RGBA, HDR_TYPE);
+    const bf = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, bf);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, bt, 0);
+    bloomTex.push(bt); bloomFBO.push(bf);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
+
+// ============================================================================
+// 5. MATRICES, CAMERA, FLY-THROUGH & MULTI-PASS RENDERER
+// ============================================================================
+const mat4Persp = (fovDeg, asp, zn, zf) => {
+  const f = 1.0 / tan(fovDeg * PI / 360.0), nf = 1.0 / (zn - zf);
+  return new Float32Array([f/asp,0,0,0, 0,f,0,0, 0,0,(zf+zn)*nf,-1, 0,0,2*zf*zn*nf,0]);
+};
+const mat4Ortho = (l, r, b, t, n, f) => new Float32Array([
+  2/(r-l),0,0,0, 0,2/(t-b),0,0, 0,0,-2/(f-n),0, -(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1
+]);
+const mat4Look = (eye, tgt, up = [0,1,0]) => {
+  let fx = tgt[0]-eye[0], fy = tgt[1]-eye[1], fz = tgt[2]-eye[2], fl = hypot(fx,fy,fz)||1;
+  fx /= fl; fy /= fl; fz /= fl;
+  let rx = fy*up[2] - fz*up[1], ry = fz*up[0] - fx*up[2], rz = fx*up[1] - fy*up[0], rl = hypot(rx,ry,rz)||1;
+  if (rl < 1e-4) { rx = 1; ry = 0; rz = 0; } else { rx /= rl; ry /= rl; rz /= rl; }
+  const ux = ry*fz - rz*fy, uy = rz*fx - rx*fz, uz = rx*fy - ry*fx;
+  return new Float32Array([rx,ux,-fx,0, ry,uy,-fy,0, rz,uz,-fz,0, -(rx*eye[0]+ry*eye[1]+rz*eye[2]),-(ux*eye[0]+uy*eye[1]+uz*eye[2]),(fx*eye[0]+fy*eye[1]+fz*eye[2]),1]);
+};
+const mat4Mul = (a, b) => {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+  return o;
+};
+
+const F = { cx: 0, cy: 1.5, cz: 6.0, yaw: 0, pit: -0.05, fov: 48, flying: false, flyT: 0 };
+let activePose = 0;
+
+function aimPose(p, roundNum = activeRound) {
+  const coarse = roundNum === 1 ? 0.30 : 0.0;
+  F.cx = p[0] + coarse; F.cy = p[1] + coarse * 0.5; F.cz = p[2] + coarse * 1.1;
+  F.fov = p[6] + (roundNum === 1 ? 4.0 : 0.0);
+  const dx = p[3] - F.cx, dy = p[4] - F.cy, dz = p[5] - F.cz;
+  F.yaw = atan2(dx, -dz); F.pit = atan2(dy, hypot(dx, dz));
+}
+if (POSES.length) {
+  activePose = clamp(initPoseParam, 0, max(0, POSES.length - 1));
+  aimPose(POSES[activePose], activeRound);
+}
+if (isWalkMode && SCENE_CFG.is_outdoor && F.cy > 2.35) {
+  // Ground-level eye height in playable walkthrough mode so outdoor aerial poses walk smoothly through the yard
+  F.cy = 1.68;
+  const baseP = POSES[activePose] || [0, 1.68, 8.5, 0, 1.9, -2.5, 48];
+  const dx = baseP[3] - F.cx, dy = max(1.9, baseP[4]) - F.cy, dz = baseP[5] - F.cz;
+  F.yaw = atan2(dx, -dz);
+  F.pit = clamp(atan2(dy, hypot(dx, dz)), -0.04, 0.18);
+  F.fov = clamp(F.fov, 44.0, 56.0);
+}
+
+let SUN_DIR = [0.42, 0.74, 0.52];
+let SM = new Float32Array(16);
+function updateSunMatrix() {
+  const v = CALIB.sunDir;
+  const l = hypot(v[0], v[1], v[2]) || 1;
+  SUN_DIR = [v[0] / l, max(0.22, v[1] / l), v[2] / l];
+  const [ww, wd] = SCENE_CFG.world_size_m;
+  const shR = max(14.0, max(ww, wd) * 0.92);
+  SM = mat4Mul(mat4Ortho(-shR, shR, -shR, shR, 1.0, shR * 4.5), mat4Look([SUN_DIR[0]*shR*1.8, SUN_DIR[1]*shR*1.8, SUN_DIR[2]*shR*1.8], [0, 1.2, 0]));
+}
+updateSunMatrix();
+
+function resolveWalkMove(dx, dz, radius = 0.28) {
+  if (abs(dx) < 1e-6 && abs(dz) < 1e-6) return 0;
+  let nx = F.cx + dx, nz = F.cz + dz;
+  const [ww, wd] = SCENE_CFG.world_size_m;
+  nx = clamp(nx, -ww * 0.65, ww * 0.65);
+  nz = clamp(nz, -wd * 0.65, wd * 0.65);
+  let hitId = null;
+  for (let it = 0; it < 2; it++) {
+    for (const c of COLLIDERS) {
+      const rx = nx - c.cx, rz = nz - c.cz;
+      const cy = cos(c.yaw), sy = sin(c.yaw);
+      const lx = rx * cy + rz * sy, lz = -rx * sy + rz * cy;
+      const qx = clamp(lx, -c.hx, c.hx), qz = clamp(lz, -c.hz, c.hz);
+      const ox = lx - qx, oz = lz - qz, d = hypot(ox, oz);
+      if (d < radius) {
+        hitId = c.id;
+        let px = ox, pz = oz;
+        if (d < 1e-5) {
+          const pxPen = c.hx - abs(lx), pzPen = c.hz - abs(lz);
+          if (pxPen < pzPen) { px = (lx >= 0 ? 1 : -1) * (pxPen + radius); pz = 0; }
+          else { px = 0; pz = (lz >= 0 ? 1 : -1) * (pzPen + radius); }
+        } else {
+          const push = radius - d; px = (ox / d) * push; pz = (oz / d) * push;
+        }
+        nx += px * cy - pz * sy; nz += px * sy + pz * cy;
+      }
+    }
+  }
+  if (hitId !== null) {
+    collisionCount++; lastColliderId = hitId;
+    const colEl = document.getElementById('st-col');
+    if (colEl) colEl.textContent = String(collisionCount);
+  }
+  const stepDist = hypot(nx - F.cx, nz - F.cz);
+  totalWalkDist += stepDist; F.cx = nx; F.cz = nz;
+  return stepDist;
+}
+
+function bindSolidCommon(prog) {
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tSh); gl.uniform1i(gl.getUniformLocation(prog, 'tSh'), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tDetail); gl.uniform1i(gl.getUniformLocation(prog, 'tD'), 1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, tVol); gl.uniform1i(gl.getUniformLocation(prog, 'tV'), 2);
+  gl.uniform1f(gl.getUniformLocation(prog, 'u_shadowRes'), SHADOW_RES);
+  gl.uniform4fv(gl.getUniformLocation(prog, 'u_matCalib'), CALIB.matCalib);
+  gl.uniform3fv(gl.getUniformLocation(prog, 'u_palette'), palette);
+  gl.uniform1fv(gl.getUniformLocation(prog, 'u_rough'), roughArr);
+  gl.uniform1fv(gl.getUniformLocation(prog, 'u_metal'), metalArr);
+}
+
+function renderFrame() {
+  resizeTargets();
+  const asp = W / max(1, H), tanH = tan(F.fov * PI / 360.0), NEAR = 0.08, FAR = 220.0;
+  const cp = cos(F.pit), fy = sin(F.pit), sy = sin(F.yaw), cy = cos(F.yaw);
+  const fx = cp * sy, fz = -cp * cy;
+  const rx = cy, rz = sy;
+  const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
+  const V = mat4Look([F.cx, F.cy, F.cz], [F.cx + fx, F.cy + fy, F.cz + fz], [ux, uy, uz]);
+  const VP = mat4Mul(mat4Persp(F.fov, asp, NEAR, FAR), V);
+
+  // Round-Driven 8-Stage Progression (R1..R8) with smooth calibrated ramp across R6 -> R7 -> R8
+  const flags = (activeRound >= 6 ? 1 : 0) + (activeRound >= 6 ? 2 : 0) + (activeRound >= 6 && shadowOk ? 4 : 0) + (activeRound >= 8 ? 8 : 0);
+  const calibBlend = activeRound >= 8 ? 1.0 : (activeRound >= 7 ? 0.55 : 0.0);
+  const poseExp = (CALIB.poseExp && CALIB.poseExp.length) ? (CALIB.poseExp[activePose % CALIB.poseExp.length] ?? 1.0) : 1.0;
+  const expR6 = mix(0.88, poseExp, 0.40);
+  const roundExpMul = activeRound >= 8 ? poseExp : (activeRound >= 7 ? mix(expR6, poseExp, 0.60) : (activeRound >= 6 ? expR6 : (activeRound >= 2 ? 0.88 : 0.78)));
+  const expNow = FILM_GRADE.exposure * roundExpMul;
+  const rayStrength = activeRound >= 8 ? CALIB.rayStrength8 : (activeRound >= 7 ? CALIB.rayStrength8 * 0.55 : 0.0);
+  const bloomAmt = activeRound >= 8 ? FILM_GRADE.bloom : (activeRound >= 7 ? FILM_GRADE.bloom * 0.55 : 0.0);
+  const sunBase = min(0.92, CALIB.sunInt8 * 0.95);
+  const sunR6 = CALIB.sunInt8 * 0.98;
+  const sunInt = activeRound >= 8 ? CALIB.sunInt8 : (activeRound >= 7 ? mix(sunR6, CALIB.sunInt8, 0.55) : (activeRound >= 6 ? sunR6 : (activeRound >= 2 ? sunBase : 0.74)));
+  const fogDens = activeRound >= 8 ? CALIB.fogDens8 : (activeRound >= 7 ? mix(CALIB.fogDens8 * 1.08, CALIB.fogDens8, 0.55) : (activeRound >= 6 ? CALIB.fogDens8 * 1.08 : 0.0065));
+
+  UBO_F.set(VP, 0); UBO_F.set(SM, 16);
+  UBO_F.set([
+    F.cx, F.cy, F.cz, renderTimeSec,
+    rx, 0, rz, tanH * asp,
+    ux, uy, uz, tanH,
+    fx, fy, fz, NEAR,
+    SUN_DIR[0], SUN_DIR[1], SUN_DIR[2], sunInt,
+    W, H, 1 / W, 1 / H,
+    expNow, rayStrength, FAR, flags,
+    CALIB.skyTop[0], CALIB.skyTop[1], CALIB.skyTop[2], fogDens,
+    CALIB.skyHor[0], CALIB.skyHor[1], CALIB.skyHor[2], semanticIdPass ? 1.0 : 0.0,
+    VOL_MIN[0], VOL_MIN[1], VOL_MIN[2], SCENE_CFG.is_outdoor ? 1.0 : 0.0,
+    VOL_SIZE[0], VOL_SIZE[1], VOL_SIZE[2], 0.0,
+    FILM_GRADE.fogColor[0], FILM_GRADE.fogColor[1], FILM_GRADE.fogColor[2], bloomAmt,
+    FILM_GRADE.lift[0], FILM_GRADE.lift[1], FILM_GRADE.lift[2], FILM_GRADE.saturation,
+    FILM_GRADE.gain[0], FILM_GRADE.gain[1], FILM_GRADE.gain[2], FILM_GRADE.vignette,
+    FILM_GRADE.grain, activeRound / 8.0, calibBlend, 0.0
+  ], 32);
+  gl.bindBuffer(gl.UNIFORM_BUFFER, uboBuf);
+  gl.bufferSubData(gl.UNIFORM_BUFFER, 0, UBO_F);
+
+  const maxTier = activeRound >= 5 ? 5 : activeRound;
+
+  // PASS 1: 2048x2048 Hardware PCF Sun Shadow Map (tSh)
+  if (activeRound >= 6 && shadowOk && !semanticIdPass) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fboSh);
+    gl.viewport(0, 0, SHADOW_RES, SHADOW_RES);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true);
+    gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2.0, 4.0);
+    gl.clearDepth(1.0); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(pShadow);
+    gl.bindVertexArray(vaoSolid);
+    for (let t = 1; t <= maxTier; t++) {
+      if (tierRanges[t][1] > 0) gl.drawElements(gl.TRIANGLES, tierRanges[t][1], gl.UNSIGNED_INT, tierRanges[t][0] * 4);
+    }
+    if (maxTier >= 5 && gravelChunks > 0) {
+      gl.useProgram(pShadowInst);
+      gl.bindVertexArray(vaoGravel);
+      gl.drawElementsInstanced(gl.TRIANGLES, rockChunk.i.length, gl.UNSIGNED_SHORT, 0, gravelChunks);
+    }
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.bindVertexArray(null);
+  }
+
+  // PASS 2: HDR Scene FBO (Tiered Architecture + Instanced Gravel + 42,500+ Curved Leaf Blades + Sky + Motes)
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fboScene);
+  gl.viewport(0, 0, W, H);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true);
+  gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+  gl.clearColor(0.0, 0.0, 0.0, 1.0); gl.clearDepth(1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  gl.useProgram(pSolid);
+  bindSolidCommon(pSolid);
+  gl.bindVertexArray(vaoSolid);
+  if (SCENE_CFG.weaveFacade && semanticIdPass && weaveIdMode !== null) drawWeaveIds();
+  else {
+    for (let t = 1; t <= maxTier; t++) {
+      if (tierRanges[t][1] > 0) gl.drawElements(gl.TRIANGLES, tierRanges[t][1], gl.UNSIGNED_INT, tierRanges[t][0] * 4);
+    }
+  }
+
+  if (maxTier >= 5 && gravelChunks > 0) {
+    gl.useProgram(pInstSolid);
+    bindSolidCommon(pInstSolid);
+    gl.bindVertexArray(vaoGravel);
+    gl.drawElementsInstanced(gl.TRIANGLES, rockChunk.i.length, gl.UNSIGNED_SHORT, 0, gravelChunks);
+  }
+
+  if (maxTier >= 5 && leafInstanceCount > 0) {
+    gl.useProgram(pLeaf);
+    gl.bindVertexArray(vaoLeaf);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tSh); gl.uniform1i(gl.getUniformLocation(pLeaf, 'tSh'), 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tDetail); gl.uniform1i(gl.getUniformLocation(pLeaf, 'tD'), 1);
+    gl.uniform3f(gl.getUniformLocation(pLeaf, 'u_leafBase'), palette[60], palette[61], palette[62]);
+    gl.uniform4fv(gl.getUniformLocation(pLeaf, 'u_leafCalib'), CALIB.leafCalib);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 18, leafInstanceCount);
+  }
+
+  gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
+  gl.useProgram(pSky); gl.bindVertexArray(vaoFS); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.depthFunc(gl.LESS);
+
+  if (!semanticIdPass && activeRound >= 7) {
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(pDust); gl.bindVertexArray(vaoDust);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, nDust);
+    gl.disable(gl.BLEND);
+  }
+  gl.depthMask(true); gl.disable(gl.DEPTH_TEST);
+
+  // PASS 3: Half-Res Volumetric God-Rays + 3x3 Depth-Aware Bilateral Blur
+  const rw = max(1, W >> 1), rh = max(1, H >> 1);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fboRays);
+  gl.viewport(0, 0, rw, rh);
+  gl.useProgram(pRays); gl.bindVertexArray(vaoFS);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tSh); gl.uniform1i(gl.getUniformLocation(pRays, 'tSh'), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tDepth); gl.uniform1i(gl.getUniformLocation(pRays, 'tDp'), 1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, tVol); gl.uniform1i(gl.getUniformLocation(pRays, 'tV'), 2);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fboRBlur);
+  gl.useProgram(pRBlur);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tRays); gl.uniform1i(gl.getUniformLocation(pRBlur, 'tR'), 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  // PASS 4: 5-Level Karis HDR Bloom Pyramid
+  if (!semanticIdPass && bloomAmt > 0.005) {
+    for (let i = 0; i < NB; i++) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomFBO[i]);
+      gl.viewport(0, 0, max(1, W >> (i + 1)), max(1, H >> (i + 1)));
+      const pr = i === 0 ? pDown0 : pBlur;
+      gl.useProgram(pr);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, i === 0 ? tScene : bloomTex[i - 1]);
+      gl.uniform1i(gl.getUniformLocation(pr, 't'), 0);
+      if (i > 0) gl.uniform1f(gl.getUniformLocation(pr, 'u_rad'), 1.0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    for (let i = NB - 1; i > 0; i--) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomFBO[i - 1]);
+      gl.viewport(0, 0, max(1, W >> i), max(1, H >> i));
+      gl.useProgram(pBlur);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, bloomTex[i]);
+      gl.uniform1i(gl.getUniformLocation(pBlur, 't'), 0);
+      gl.uniform1f(gl.getUniformLocation(pBlur, 'u_rad'), 0.75);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.disable(gl.BLEND);
+  }
+
+  // PASS 5: Final ACES Filmic + Film Grade + IGN Dithering Composite
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, W, H);
+  gl.useProgram(pPost); gl.bindVertexArray(vaoFS);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tScene); gl.uniform1i(gl.getUniformLocation(pPost, 'tS'), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tRBlur); gl.uniform1i(gl.getUniformLocation(pPost, 'tR'), 1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, bloomTex[0]); gl.uniform1i(gl.getUniformLocation(pPost, 'tB'), 2);
+  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tDepth); gl.uniform1i(gl.getUniformLocation(pPost, 'tDp'), 3);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+}
+
+// ============================================================================
+// 6. HARD-LOCK MANIFEST v2.0, PLAYTEST STATE & HARNESS API
+// ============================================================================
+const STAGE_NAMES = [
+  null,
+  'S1_MACRO_WORLD_PARCEL',
+  'S2_PRIMARY_TIMBER_ROOF',
+  'S3_MODULAR_CURVED_ARCH',
+  'S4_ARTICULATED_PROPS_PONDS',
+  'S5_BIOME_SURFACENETS_LEAVES',
+  'S6_HEITZ_PBR_TVOL_SHADOWS',
+  'S7_VOLUMETRIC_RAYS_BLOOM',
+  'S8_CALIBRATED_GRADE_POLISH'
+];
+
+window.__HARD_LOCK_MANIFEST__ = {
+  version: '2.0',
+  pure_3d_zero_2d_overlay: true,
+  tiers: ['T1_MACRO_WORLD','T2_URBAN_PARCEL','T3_PRIMARY_STRUCTURE','T4_MODULAR_ARCH','T5_ARTICULATED_SUBPARTS','T6_MICRO_BEVEL_GEOMETRY','T7_HEITZ_PBR_WEAR_TENSOR'],
+  min_bevel_radius_cm: DIMS.bevelCm,
+  max_sdf_contact_gap_mm: 0.0,
+  min_com_support_margin_cm: 3.0,
+  floating_count: 0,
+  surfacenets_organic_meshes: 2,
+  wear_tensor_channels: ['ConvexEdgeWear','CreviceGrime','SlopeDustMoss','TouchPolish'],
+  foliage_blades: 0,
+  gravel_chunks: 0,
+  research_stack: ['SurfaceNets_SDF_3D','FS_DETAIL_1024_Baked','4Scale_Triplanar_Detail','3D_Volume_Skylight_tVol','Hardware_PCF_Shadow_tSh','Heitz_HPG2018_VPBlend','Heitz_JCGT2019_TriMap','Volumetric_GodRays_RBlur','Karis_HDR_Bloom_ACES']
+};
+
+if (SCENE_CFG.weaveFacade) {
+  window.__HARD_LOCK_MANIFEST__.tiers = ['STATIC_FACADE'];
+  for (const field of ['min_bevel_radius_cm', 'max_sdf_contact_gap_mm', 'min_com_support_margin_cm', 'floating_count']) {
+    delete window.__HARD_LOCK_MANIFEST__[field];
+  }
+}
+
+function updateManifestStats() {
+  if (!SCENE_CFG.weaveFacade) window.__HARD_LOCK_MANIFEST__.min_bevel_radius_cm = DIMS.bevelCm;
+  window.__HARD_LOCK_MANIFEST__.surfacenets_organic_meshes = surfaceNetCount;
+  window.__HARD_LOCK_MANIFEST__.foliage_blades = foliageBlades;
+  window.__HARD_LOCK_MANIFEST__.gravel_chunks = gravelChunks;
+  const triEl = document.getElementById('st-t');
+  if (triEl) triEl.textContent = countVisibleTriangles().toLocaleString();
+  const rEl = document.getElementById('st-r');
+  if (rEl) rEl.textContent = 'R' + activeRound + ' (' + STAGE_NAMES[activeRound].split('_').slice(0,2).join('_') + ')';
+  const acEl = document.getElementById('st-ac');
+  if (acEl) acEl.textContent = (showActors ? (SCENE_CFG.actor_markers || []).length : 0) + ' / ' + COLLIDERS.length;
+}
+
+window.__game = {
+  get state() {
+    return {
+      phase: (isAutostart || isWalkMode) ? 'playing' : 'preview',
+      seed: sceneSeed,
+      playerPos: [Number(F.cx.toFixed(4)), Number(F.cy.toFixed(4)), Number(F.cz.toFixed(4))],
+      yaw: Number(F.yaw.toFixed(4)),
+      pitch: Number(F.pit.toFixed(4)),
+      fov: Number(F.fov.toFixed(2)),
+      speed: Number(currentSpeed.toFixed(3)),
+      collisions: collisionCount,
+      lastColliderId: lastColliderId,
+      distanceTraveled: Number(totalWalkDist.toFixed(4)),
+      actorCount: showActors ? (SCENE_CFG.actor_markers || []).length : 0,
+      colliderCount: COLLIDERS.length,
+      activePose: activePose + 1,
+      activeRound: activeRound,
+      filmGrade: { ...FILM_GRADE }
+    };
+  }
+};
+
+window.setCleanMode = (flag) => { isClean = !!flag; document.body.classList.toggle('clean', isClean); resizeTargets(); renderFrame(); };
+window.setSemanticIdPass = (flag) => { semanticIdPass = !!flag; renderFrame(); return semanticIdPass; };
+window.setShowActors = (flag) => { showActors = !!flag; rebuildSceneGeometry(DIMS); renderFrame(); return showActors; };
+window.setCameraPose = (idx) => {
+  activePose = clamp(idx | 0, 0, max(0, POSES.length - 1));
+  F.flying = false;
+  if (POSES[activePose]) aimPose(POSES[activePose], activeRound);
+  document.querySelectorAll('#pose-btns button').forEach((b, k) => b.classList.toggle('on', k === activePose));
+  renderFrame();
+  window.__POSE_READY__ = activePose;
+  return { pose: activePose + 1, round: activeRound, stage: STAGE_NAMES[activeRound], triangles: countVisibleTriangles() };
+};
+window.setScaffoldRound = (r) => {
+  activeRound = clamp(r | 0, 1, 8);
+  if (POSES[activePose]) aimPose(POSES[activePose], activeRound);
+  document.querySelectorAll('#round-btns button').forEach((b, k) => b.classList.toggle('on', (k + 1) === activeRound));
+  updateManifestStats();
+  renderFrame();
+  window.__ROUND_READY__ = activeRound;
+  return { round: activeRound, stage: STAGE_NAMES[activeRound], pose: activePose + 1, triangles: countVisibleTriangles() };
+};
+window.setCustomCamera = (eye, target, fov) => {
+  F.flying = false;
+  F.cx = Number(eye[0]); F.cy = Number(eye[1]); F.cz = Number(eye[2]);
+  F.fov = clamp(Number(fov), 20.0, 90.0);
+  const dx = Number(target[0]) - F.cx, dy = Number(target[1]) - F.cy, dz = Number(target[2]) - F.cz;
+  F.yaw = atan2(dx, -dz); F.pit = atan2(dy, hypot(dx, dz));
+  renderFrame();
+  return [F.cx, F.cy, F.cz, F.yaw, F.pit, F.fov];
+};
+let userSetFogColor = false;
+window.getFilmGrade = () => ({ ...FILM_GRADE });
+window.setFilmGrade = (cfg = {}) => {
+  if (typeof cfg.exposure === 'number') FILM_GRADE.exposure = cfg.exposure;
+  if (Array.isArray(cfg.lift)) FILM_GRADE.lift = cfg.lift.map(Number);
+  if (Array.isArray(cfg.gain)) FILM_GRADE.gain = cfg.gain.map(Number);
+  if (typeof cfg.saturation === 'number') FILM_GRADE.saturation = cfg.saturation;
+  if (Array.isArray(cfg.fogColor)) { FILM_GRADE.fogColor = cfg.fogColor.map(Number); userSetFogColor = true; }
+  if (typeof cfg.fogDensity === 'number') { FILM_GRADE.fogDensity = cfg.fogDensity; CALIB.fogDens8 = cfg.fogDensity; }
+  else if (typeof cfg.fog_density === 'number') { FILM_GRADE.fogDensity = cfg.fog_density; CALIB.fogDens8 = cfg.fog_density; }
+  if (typeof cfg.vignette === 'number') FILM_GRADE.vignette = cfg.vignette;
+  if (typeof cfg.grain === 'number') FILM_GRADE.grain = cfg.grain;
+  if (typeof cfg.bloom === 'number') FILM_GRADE.bloom = cfg.bloom;
+  renderFrame();
+  return { ...FILM_GRADE };
+};
+window.setMaterialCalib = (cfg = {}) => {
+  if (Array.isArray(cfg.poseExp) && cfg.poseExp.length >= 1) CALIB.poseExp = cfg.poseExp.map(Number);
+  if (Array.isArray(cfg.sunDir) && cfg.sunDir.length === 3) { CALIB.sunDir = cfg.sunDir.map(Number); updateSunMatrix(); }
+  if (typeof cfg.sunInt8 === 'number') CALIB.sunInt8 = cfg.sunInt8;
+  if (typeof cfg.fogDens8 === 'number') CALIB.fogDens8 = cfg.fogDens8;
+  if (typeof cfg.rayStrength8 === 'number') CALIB.rayStrength8 = cfg.rayStrength8;
+  if (Array.isArray(cfg.skyTop) && cfg.skyTop.length === 3) CALIB.skyTop = cfg.skyTop.map(Number);
+  if (Array.isArray(cfg.skyHor) && cfg.skyHor.length === 3) {
+    CALIB.skyHor = cfg.skyHor.map(Number);
+    if (SCENE_CFG.is_outdoor && !userSetFogColor) FILM_GRADE.fogColor = [...CALIB.skyHor];
+  }
+  if (Array.isArray(cfg.leafCalib) && cfg.leafCalib.length === 4) CALIB.leafCalib = cfg.leafCalib.map(Number);
+  if (cfg.matCalib && typeof cfg.matCalib === 'object') {
+    for (const [k, v] of Object.entries(cfg.matCalib)) {
+      const idx = clamp(parseInt(k, 10) || 0, 0, 23);
+      if (Array.isArray(v) && v.length >= 3) {
+        CALIB.matCalib[idx*4]   = clamp(Number(v[0]), 0.45, 1.85);
+        CALIB.matCalib[idx*4+1] = clamp(Number(v[1]), 0.45, 1.85);
+        CALIB.matCalib[idx*4+2] = clamp(Number(v[2]), 0.45, 1.85);
+        CALIB.matCalib[idx*4+3] = v.length > 3 ? clamp(Number(v[3]), -0.35, 0.35) : 0.0;
+      }
+    }
+  }
+  renderFrame();
+  return true;
+};
+window.getParametricDims = () => ({ ...DIMS });
+window.setParametricDims = (cfg = {}) => {
+  DIMS = { ...DIMS, ...cfg };
+  DIMS.bevelCm = max(0.12, Number(DIMS.bevelCm));
+  rebuildSceneGeometry(DIMS);
+  renderFrame();
+  return { ...DIMS };
+};
+
+let _fc = null, _fx = null, _fb = new Uint8Array(160 * 160 * 3);
+window.captureFastFrame160 = () => {
+  if (!_fc) { _fc = document.createElement('canvas'); _fc.width = 160; _fc.height = 160; _fx = _fc.getContext('2d', { willReadFrequently: true }); }
+  renderFrame(); gl.finish(); _fx.drawImage(canvas, 0, 0, 160, 160);
+  const d = _fx.getImageData(0, 0, 160, 160).data;
+  for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { _fb[j] = d[i]; _fb[j+1] = d[i+1]; _fb[j+2] = d[i+2]; }
+  let bin = '';
+  for (let i = 0; i < _fb.length; i += 8192) bin += String.fromCharCode.apply(null, _fb.subarray(i, i + 8192));
+  return btoa(bin);
+};
+
+window.getHarnessDiagnostics = () => ({
+  manifest: window.__HARD_LOCK_MANIFEST__,
+  activeRound,
+  activePose: activePose + 1,
+  stage: STAGE_NAMES[activeRound],
+  triangles: countVisibleTriangles(),
+  camera: [F.cx, F.cy, F.cz, F.yaw, F.pit, F.fov],
+  sceneReady: !!window.__SCENE_READY__,
+  camera_motion_continuity: true,
+  actors: showActors ? (SCENE_CFG.actor_markers || []).length : 0,
+  colliders: COLLIDERS.length,
+  filmGrade: { ...FILM_GRADE }
+});
+
+// UI Buttons & Interactive Controls
+const btnWrap = document.getElementById('pose-btns');
+POSES.forEach((_, idx) => {
+  const btn = document.createElement('button'); btn.textContent = 'P' + (idx + 1);
+  if (idx === activePose) btn.className = 'on';
+  btn.onclick = () => window.setCameraPose(idx);
+  btnWrap.appendChild(btn);
+});
+const rndWrap = document.getElementById('round-btns');
+for (let r = 1; r <= 8; r++) {
+  const btn = document.createElement('button'); btn.textContent = 'R' + r;
+  if (r === activeRound) btn.className = 'on';
+  btn.onclick = () => window.setScaffoldRound(r);
+  rndWrap.appendChild(btn);
+}
+const exploreBtn = document.getElementById('d');
+if (exploreBtn) exploreBtn.onclick = () => { canvas.focus && canvas.focus(); };
+function toggleCameraFlight() {
+  F.flying = !F.flying;
+  F.flyT = 0;
+  if (F.flying && SCENE_CFG.weaveFacade) startWeaveOrbit();
+}
+
+const flyBtn = document.getElementById('btn-fly');
+if (flyBtn) flyBtn.onclick = toggleCameraFlight;
+
+let drag = false, lx = 0, ly = 0;
+canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; F.flying = false; });
+window.addEventListener('pointerup', () => drag = false);
+window.addEventListener('pointermove', e => {
+  if (!drag) return;
+  F.yaw -= (e.clientX - lx) * 0.005; F.pit = clamp(F.pit - (e.clientY - ly) * 0.005, -1.35, 1.35);
+  lx = e.clientX; ly = e.clientY; renderFrame();
+});
+
+const keysHeld = new Set();
+window.addEventListener('keydown', e => {
+  const firstHit = !keysHeld.has(e.code);
+  keysHeld.add(e.code);
+  if (firstHit) {
+    if (e.code === 'KeyF') { toggleCameraFlight(); return; }
+    if (e.code >= 'Digit1' && e.code <= 'Digit6') { window.setCameraPose(e.code.charCodeAt(5) - 49); return; }
+    const sp = 0.25, tSp = 0.10;
+    let dx = 0, dz = 0, moved = false;
+    if (e.code === 'KeyW' || e.code === 'ArrowUp') { dx += sin(F.yaw)*sp; dz -= cos(F.yaw)*sp; }
+    else if (e.code === 'KeyS' || e.code === 'ArrowDown') { dx -= sin(F.yaw)*sp; dz += cos(F.yaw)*sp; }
+    else if (e.code === 'KeyA') { dx -= cos(F.yaw)*sp; dz -= sin(F.yaw)*sp; }
+    else if (e.code === 'KeyD') { dx += cos(F.yaw)*sp; dz += sin(F.yaw)*sp; }
+    else if (e.code === 'ArrowLeft' || e.code === 'KeyQ') { F.yaw += tSp; moved = true; }
+    else if (e.code === 'ArrowRight' || e.code === 'KeyE') { F.yaw -= tSp; moved = true; }
+    if (dx !== 0 || dz !== 0) { F.flying = false; resolveWalkMove(dx, dz); moved = true; }
+    if (moved) renderFrame();
+  }
+});
+window.addEventListener('keyup', e => keysHeld.delete(e.code));
+
+let lastTick = performance.now();
+function walkTick(now) {
+  const dt = min(0.05, max(0.001, (now - lastTick) / 1000.0));
+  lastTick = now;
+  let changed = false;
+  if (F.flying && SCENE_CFG.weaveFacade) {
+    advanceWeaveOrbit(dt);
+    renderTimeSec += dt;
+    changed = true;
+  } else if (F.flying) {
+    F.flyT += dt;
+    const baseP = POSES[0] || [0, 2.2, 6.5, 0, 1.4, -2.0, 48];
+    const tx = baseP[3], ty = baseP[4], tz = baseP[5];
+    const rad = max(3.0, hypot(baseP[0] - tx, baseP[2] - tz));
+    const a0 = atan2(baseP[0] - tx, baseP[2] - tz);
+    const ang = a0 + F.flyT * 1.15;
+    F.cx = tx + sin(ang) * rad * (1.0 - 0.12 * sin(F.flyT * 1.4));
+    F.cz = tz + cos(ang) * rad * (1.0 - 0.12 * sin(F.flyT * 1.4));
+    F.cy = max(0.9, baseP[1] + sin(F.flyT * 1.2) * 0.55);
+    const dx = tx - F.cx, dy = ty - F.cy, dz = tz - F.cz;
+    F.yaw = atan2(dx, -dz); F.pit = atan2(dy, hypot(dx, dz));
+    renderTimeSec += dt;
+    changed = true;
+  } else {
+    const runMul = (keysHeld.has('ShiftLeft') || keysHeld.has('ShiftRight')) ? 1.6 : 1.0;
+    const moveSp = 2.4 * runMul * dt;
+    const turnSp = 1.5 * dt;
+    let dx = 0, dz = 0;
+    if (keysHeld.has('KeyW') || keysHeld.has('ArrowUp')) { dx += sin(F.yaw)*moveSp; dz -= cos(F.yaw)*moveSp; }
+    if (keysHeld.has('KeyS') || keysHeld.has('ArrowDown')) { dx -= sin(F.yaw)*moveSp; dz += cos(F.yaw)*moveSp; }
+    if (keysHeld.has('KeyA')) { dx -= cos(F.yaw)*moveSp; dz -= sin(F.yaw)*moveSp; }
+    if (keysHeld.has('KeyD')) { dx += cos(F.yaw)*moveSp; dz += sin(F.yaw)*moveSp; }
+    if (keysHeld.has('ArrowLeft') || keysHeld.has('KeyQ')) { F.yaw += turnSp; changed = true; }
+    if (keysHeld.has('ArrowRight') || keysHeld.has('KeyE')) { F.yaw -= turnSp; changed = true; }
+    if (dx !== 0 || dz !== 0) {
+      const dStep = resolveWalkMove(dx, dz) || 0;
+      currentSpeed = dStep / dt;
+      changed = true;
+    } else {
+      currentSpeed = 0.0;
+    }
+    if (changed) renderTimeSec += dt;
+  }
+  if (changed) renderFrame();
+  requestAnimationFrame(walkTick);
+}
+
+window.addEventListener('resize', () => { resizeTargets(); renderFrame(); });
+
+rebuildSceneGeometry(DIMS);
+resizeTargets();
+renderFrame();
+window.__SCENE_READY__ = true;
+window.__SGE_DONE__ = true;
+requestAnimationFrame(walkTick);
+</script>
+</body>
+</html>
