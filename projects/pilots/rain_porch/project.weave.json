@@ -1,0 +1,1089 @@
+{
+  "schema": "image2scene.cinematic-weave/1",
+  "coordinates": {
+    "unit": "cm",
+    "up": "+Z",
+    "forward": "+X",
+    "left": "+Y",
+    "pivot": "bottom_center"
+  },
+  "project_id": "RainPorchPilot",
+  "set_id": "RainPorch",
+  "revision": "R03",
+  "seed": 20261126,
+  "profile": {
+    "size": [
+      3840,
+      2160
+    ],
+    "preview_size": [
+      1280,
+      720
+    ],
+    "fps": 24,
+    "color": "bt709_sdr"
+  },
+  "sources": {
+    "DesignPlan": {
+      "authority": "designed",
+      "permission": "OWNED",
+      "path": "blueprint.svg",
+      "sha256": "dff707f771b57a06b8f002eff1e8fc54f170495a0e830e80160dcdbb20a3c211",
+      "note": "Designed metric blueprint and camera blocking"
+    },
+    "LookBrief": {
+      "authority": "designed",
+      "permission": "OWNED",
+      "path": "look.md",
+      "sha256": "6afcaf22723f79a936e863a8158c273c791048886c1a639b10c0ead595ab56d5",
+      "note": "Authored reference direction and surface constraints"
+    }
+  },
+  "story": {
+    "look": "Wet timber at blue hour with warm brass practical light. The cedar threshold, raised deck and open front stay legible across angles.",
+    "beats": {
+      "Arrival": "Move from the mossy approach to the open timber shelter and the lantern as rain crosses the grounds.",
+      "Settle": "A traveler sets an amber bowl beside the catch basin. Watch a drop fall from the copper spout and strike the water."
+    }
+  },
+  "blueprint": {
+    "anchors": {
+      "Terrain": [
+        0,
+        0,
+        0
+      ],
+      "Deck": [
+        -145,
+        0,
+        0
+      ],
+      "Room": [
+        -104,
+        0,
+        18
+      ],
+      "Roof": [
+        -105,
+        0,
+        302
+      ],
+      "Walk": [
+        208,
+        0,
+        0
+      ],
+      "Table": [
+        88,
+        -76,
+        18
+      ],
+      "Bowl": [
+        102,
+        -110,
+        104
+      ],
+      "Basin": [
+        140,
+        -28,
+        104
+      ],
+      "Hand": [
+        102,
+        -110,
+        104
+      ],
+      "Spout": [
+        140,
+        -28,
+        241
+      ],
+      "Drop": [
+        140,
+        -28,
+        114.335
+      ],
+      "Lantern": [
+        34,
+        -43,
+        104
+      ],
+      "BackgroundPines": [
+        -865,
+        43,
+        0
+      ],
+      "SidePines": [
+        -8,
+        865,
+        0
+      ]
+    },
+    "evidence": {
+      "Terrain": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Deck": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Room": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Roof": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Walk": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Table": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Bowl": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Basin": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Hand": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Spout": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Drop": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Lantern": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "BackgroundPines": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "SidePines": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      }
+    },
+    "extent_cm": [
+      3500,
+      3200,
+      900
+    ],
+    "rooms": {
+      "Shelter": [
+        "Deck",
+        "Room",
+        "Roof",
+        "Table"
+      ],
+      "Approach": [
+        "Terrain",
+        "Walk"
+      ]
+    }
+  },
+  "materials": {
+    "Soil": {
+      "slot": 0,
+      "albedo_linear": [
+        0.085,
+        0.1,
+        0.082
+      ],
+      "roughness": 0.86,
+      "metallic": 0
+    },
+    "Wood": {
+      "slot": 1,
+      "albedo_linear": [
+        0.209,
+        0.111,
+        0.062
+      ],
+      "roughness": 0.53,
+      "metallic": 0,
+      "material_uid": "wood.thai_hardwood.weathered",
+      "category": "Timber/Wood"
+    },
+    "Wall": {
+      "slot": 2,
+      "albedo_linear": [
+        0.19,
+        0.175,
+        0.14
+      ],
+      "roughness": 0.73,
+      "metallic": 0
+    },
+    "RoofMetal": {
+      "slot": 4,
+      "albedo_linear": [
+        0.048,
+        0.089,
+        0.108
+      ],
+      "roughness": 0.32,
+      "metallic": 0.49
+    },
+    "DarkTrim": {
+      "slot": 5,
+      "albedo_linear": [
+        0.036,
+        0.052,
+        0.052
+      ],
+      "roughness": 0.38,
+      "metallic": 0.42
+    },
+    "Stone": {
+      "slot": 6,
+      "albedo_linear": [
+        0.17,
+        0.19,
+        0.19
+      ],
+      "roughness": 0.49,
+      "metallic": 0
+    },
+    "Foot": {
+      "slot": 7,
+      "albedo_linear": [
+        0.11,
+        0.126,
+        0.136
+      ],
+      "roughness": 0.65,
+      "metallic": 0,
+      "material_uid": "stone.concrete_pier.weathered",
+      "category": "Soil/Rock"
+    },
+    "TableTop": {
+      "slot": 8,
+      "albedo_linear": [
+        0.207,
+        0.124,
+        0.079
+      ],
+      "roughness": 0.43,
+      "metallic": 0
+    },
+    "Bark": {
+      "slot": 9,
+      "albedo_linear": [
+        0.059,
+        0.038,
+        0.028
+      ],
+      "roughness": 0.89,
+      "metallic": 0
+    },
+    "Bronze": {
+      "slot": 10,
+      "albedo_linear": [
+        0.158,
+        0.085,
+        0.036
+      ],
+      "roughness": 0.33,
+      "metallic": 0.74
+    },
+    "BowlClay": {
+      "slot": 11,
+      "albedo_linear": [
+        0.54,
+        0.212,
+        0.055
+      ],
+      "roughness": 0.27,
+      "metallic": 0
+    },
+    "BowlRim": {
+      "slot": 12,
+      "albedo_linear": [
+        0.079,
+        0.151,
+        0.147
+      ],
+      "roughness": 0.26,
+      "metallic": 0
+    },
+    "BasinStone": {
+      "slot": 13,
+      "albedo_linear": [
+        0.092,
+        0.113,
+        0.116
+      ],
+      "roughness": 0.52,
+      "metallic": 0
+    },
+    "Water": {
+      "slot": 14,
+      "albedo_linear": [
+        0.072,
+        0.145,
+        0.172
+      ],
+      "roughness": 0.11,
+      "metallic": 0
+    },
+    "Pine": {
+      "slot": 15,
+      "albedo_linear": [
+        0.027,
+        0.089,
+        0.079
+      ],
+      "roughness": 0.92,
+      "metallic": 0
+    },
+    "PineYoung": {
+      "slot": 16,
+      "albedo_linear": [
+        0.045,
+        0.137,
+        0.109
+      ],
+      "roughness": 0.87,
+      "metallic": 0
+    },
+    "Glove": {
+      "slot": 17,
+      "albedo_linear": [
+        0.114,
+        0.148,
+        0.16
+      ],
+      "roughness": 0.62,
+      "metallic": 0
+    },
+    "LampGlass": {
+      "slot": 18,
+      "albedo_linear": [
+        0.96,
+        0.34,
+        0.075
+      ],
+      "roughness": 0.26,
+      "metallic": 0
+    },
+    "Sleeve": {
+      "slot": 19,
+      "albedo_linear": [
+        0.047,
+        0.088,
+        0.102
+      ],
+      "roughness": 0.82,
+      "metallic": 0
+    },
+    "RockRidge": {
+      "slot": 20,
+      "albedo_linear": [
+        0.086,
+        0.126,
+        0.131
+      ],
+      "roughness": 0.83,
+      "metallic": 0
+    },
+    "DeckWood": {
+      "slot": 21,
+      "albedo_linear": [
+        0.119,
+        0.076,
+        0.045
+      ],
+      "roughness": 0.62,
+      "metallic": 0
+    },
+    "DeckTrim": {
+      "slot": 22,
+      "albedo_linear": [
+        0.086,
+        0.058,
+        0.04
+      ],
+      "roughness": 0.63,
+      "metallic": 0
+    },
+    "DropWater": {
+      "slot": 23,
+      "albedo_linear": [
+        0.43,
+        0.67,
+        0.72
+      ],
+      "roughness": 0.15,
+      "metallic": 0
+    }
+  },
+  "objects": {
+    "Terrain": {
+      "anchor_id": "Terrain",
+      "recipe_id": "site.contoured_terrain",
+      "category": "terrain",
+      "params": {
+        "width": 3500,
+        "depth": 3200,
+        "relief": 225
+      },
+      "materials": {
+        "soil": "Soil",
+        "ridge": "RockRidge"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Deck": {
+      "anchor_id": "Deck",
+      "recipe_id": "arch.plank_deck",
+      "category": "structure",
+      "params": {
+        "width": 650,
+        "depth": 640,
+        "height": 18,
+        "entry_width": 260
+      },
+      "materials": {
+        "foot": "Foot",
+        "board": "DeckWood",
+        "trim": "DeckTrim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Room": {
+      "anchor_id": "Room",
+      "recipe_id": "arch.framed_room",
+      "category": "structure",
+      "params": {
+        "depth": 550,
+        "width": 570,
+        "front_height": 250,
+        "rear_height": 315,
+        "doorway": 131
+      },
+      "materials": {
+        "foot": "Foot",
+        "beam": "Wood",
+        "trim": "DarkTrim",
+        "wall": "Wall"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Roof": {
+      "anchor_id": "Roof",
+      "recipe_id": "arch.standing_seam_shed",
+      "category": "structure",
+      "params": {
+        "run": 660,
+        "width": 684,
+        "rise": 80
+      },
+      "materials": {
+        "wood": "Wood",
+        "tile": "RoofMetal",
+        "trim": "DarkTrim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Walk": {
+      "anchor_id": "Walk",
+      "recipe_id": "site.flagstone_walk",
+      "category": "terrain",
+      "params": {
+        "length": 650,
+        "width": 224,
+        "bend": -49
+      },
+      "materials": {
+        "stone": "Stone",
+        "edge": "Foot"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Table": {
+      "anchor_id": "Table",
+      "recipe_id": "prop.trestle_table",
+      "category": "furniture",
+      "params": {
+        "width": 140,
+        "depth": 173,
+        "height": 86
+      },
+      "materials": {
+        "top": "TableTop",
+        "wood": "Wood",
+        "metal": "DarkTrim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Bowl": {
+      "anchor_id": "Bowl",
+      "recipe_id": "prop.ceramic_bowl",
+      "category": "vessel",
+      "params": {
+        "radius": 17,
+        "height": 12
+      },
+      "materials": {
+        "ceramic": "BowlClay",
+        "rim": "BowlRim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Basin": {
+      "anchor_id": "Basin",
+      "recipe_id": "prop.stone_basin",
+      "category": "vessel",
+      "params": {
+        "radius": 27,
+        "height": 13
+      },
+      "materials": {
+        "stone": "BasinStone",
+        "water": "Water"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Hand": {
+      "anchor_id": "Hand",
+      "recipe_id": "actor.gloved_hand",
+      "category": "performer",
+      "params": {
+        "grip_radius": 17,
+        "grip_height": 11.76
+      },
+      "materials": {
+        "cloth": "Sleeve",
+        "trim": "DarkTrim",
+        "glove": "Glove"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Spout": {
+      "anchor_id": "Spout",
+      "recipe_id": "prop.rain_spout",
+      "category": "fixture",
+      "params": {
+        "length": 83
+      },
+      "materials": {
+        "metal": "Bronze",
+        "trim": "DarkTrim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Drop": {
+      "anchor_id": "Drop",
+      "recipe_id": "fx.rain_drop",
+      "category": "effect",
+      "params": {
+        "radius": 0.78
+      },
+      "materials": {
+        "water": "DropWater"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Lantern": {
+      "anchor_id": "Lantern",
+      "recipe_id": "prop.caged_lantern",
+      "category": "fixture",
+      "params": {
+        "radius": 10,
+        "height": 35
+      },
+      "materials": {
+        "metal": "Bronze",
+        "light": "LampGlass"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "BackgroundPines": {
+      "anchor_id": "BackgroundPines",
+      "recipe_id": "biome.clustered_pines",
+      "category": "vegetation",
+      "params": {
+        "count": 21,
+        "area_x": 240,
+        "area_y": 2600,
+        "height": 450
+      },
+      "materials": {
+        "bark": "Bark",
+        "leaf": "Pine",
+        "young": "PineYoung"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "SidePines": {
+      "anchor_id": "SidePines",
+      "recipe_id": "biome.clustered_pines",
+      "category": "vegetation",
+      "params": {
+        "count": 7,
+        "area_x": 780,
+        "area_y": 478,
+        "height": 470
+      },
+      "materials": {
+        "bark": "Bark",
+        "leaf": "Pine",
+        "young": "PineYoung"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "S010",
+      "beat_id": "Arrival",
+      "start_frame": 0,
+      "frame_count": 50,
+      "eye_from_cm": [
+        875,
+        -630,
+        286
+      ],
+      "eye_to_cm": [
+        723,
+        -414,
+        258
+      ],
+      "look_from_cm": [
+        -62,
+        -17,
+        158
+      ],
+      "look_to_cm": [
+        -28,
+        -7,
+        143
+      ],
+      "fov_deg": 41,
+      "objects": [
+        "Terrain",
+        "Deck",
+        "Room",
+        "Roof",
+        "Walk",
+        "Table",
+        "Lantern",
+        "BackgroundPines",
+        "SidePines"
+      ]
+    },
+    {
+      "id": "S020",
+      "beat_id": "Settle",
+      "start_frame": 50,
+      "frame_count": 70,
+      "eye_from_cm": [
+        245,
+        -263,
+        206
+      ],
+      "eye_to_cm": [
+        228,
+        -224,
+        185
+      ],
+      "look_from_cm": [
+        112,
+        -74,
+        126
+      ],
+      "look_to_cm": [
+        115,
+        -72,
+        126
+      ],
+      "fov_deg": 36,
+      "objects": [
+        "Table",
+        "Bowl",
+        "Hand",
+        "Basin",
+        "Spout",
+        "Drop",
+        "Lantern",
+        "Room",
+        "Roof",
+        "BackgroundPines"
+      ]
+    }
+  ],
+  "review_cameras": {
+    "Entry": {
+      "eye_cm": [
+        780,
+        -580,
+        277
+      ],
+      "look_cm": [
+        -87,
+        -5,
+        151
+      ],
+      "fov_deg": 46
+    },
+    "Reverse": {
+      "eye_cm": [
+        -617,
+        351,
+        236
+      ],
+      "look_cm": [
+        -131,
+        0,
+        153
+      ],
+      "fov_deg": 46
+    },
+    "Profile": {
+      "eye_cm": [
+        183,
+        500,
+        235
+      ],
+      "look_cm": [
+        -101,
+        0,
+        144
+      ],
+      "fov_deg": 48
+    },
+    "UnderEave": {
+      "eye_cm": [
+        186,
+        41,
+        155
+      ],
+      "look_cm": [
+        -332,
+        61,
+        154
+      ],
+      "fov_deg": 56
+    },
+    "Table": {
+      "eye_cm": [
+        237,
+        -222,
+        183
+      ],
+      "look_cm": [
+        114,
+        -73,
+        127
+      ],
+      "fov_deg": 37
+    },
+    "Roof": {
+      "eye_cm": [
+        444,
+        345,
+        613
+      ],
+      "look_cm": [
+        -76,
+        -12,
+        185
+      ],
+      "fov_deg": 46
+    }
+  },
+  "lighting": {
+    "sun_azimuth_deg": -38,
+    "sun_elevation_deg": 17,
+    "sun_intensity": 0.44,
+    "sky_top_linear": [
+      0.043,
+      0.092,
+      0.185
+    ],
+    "sky_horizon_linear": [
+      0.135,
+      0.201,
+      0.303
+    ],
+    "fog_density": 0.024,
+    "exposure": 1.14,
+    "practical": {
+      "object_id": "Lantern",
+      "range_cm": 265,
+      "intensity": 3.45,
+      "color_linear": [
+        1.0,
+        0.48,
+        0.16
+      ]
+    },
+    "grade": {
+      "exposure": 1.07,
+      "saturation": 0.97,
+      "bloom_strength": 0.18,
+      "vignette_strength": 0.19,
+      "grain_strength": 0.013,
+      "fog_color_linear": [
+        0.14,
+        0.194,
+        0.243
+      ]
+    }
+  },
+  "weather": {
+    "rain_count": 132,
+    "wind_mps": 1.5,
+    "wetness": 0.8,
+    "mist": 0.16,
+    "rain_volume_cm": [
+      1680,
+      1600,
+      610
+    ],
+    "rain_center_cm": [
+      285,
+      -13,
+      0
+    ],
+    "shelter_box_cm": [
+      [
+        -423,
+        -343,
+        260
+      ],
+      [
+        222,
+        343,
+        352
+      ]
+    ]
+  },
+  "action": {
+    "placement": {
+      "bowl": "Bowl",
+      "hand": "Hand",
+      "support": "Table",
+      "enter_frame": 50,
+      "settle_frame": 76,
+      "retract_end_frame": 92,
+      "entry_offset_cm": [
+        18,
+        -53,
+        37
+      ],
+      "exit_offset_cm": [
+        17,
+        -82,
+        35
+      ]
+    },
+    "droplet": {
+      "drop": "Drop",
+      "spout": "Spout",
+      "basin": "Basin",
+      "release_frame": 79,
+      "gravity_cm_s2": 981
+    }
+  },
+  "sound": {
+    "preset": "rain",
+    "ambience_gain": 0.42
+  }
+}

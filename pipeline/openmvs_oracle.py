@@ -1076,10 +1076,15 @@ def run_openmvs_oracle(
     if dry_run:
         plan = build_openmvs_lean_cpu_commands(work_dir / "views", work_dir, bins)
         plan["binaries_detected"] = bins
-        plan["selected_backend"] = "openmvs_cpu" if has_full_openmvs else "builtin_cpu"
+        plan["selected_backend"] = ("openmvs_cpu" if has_full_openmvs else
+                                    "blocked_missing_openmvs") if backend == "openmvs_cpu" else (
+                                    "openmvs_cpu" if backend == "auto" and has_full_openmvs else "builtin_cpu")
         plan["mode"] = eff_mode
         print(json.dumps(plan, indent=2))
         return plan
+
+    if backend == "openmvs_cpu" and (not has_full_openmvs or eff_mode != "auto_multiview"):
+        raise RuntimeError("The explicit OpenMVS backend requires the native binaries and multi-view mode")
 
     oracle_res: Optional[Dict[str, Any]] = None
     view_paths: List[Path] = []
@@ -1148,6 +1153,8 @@ def run_openmvs_oracle(
                 }
 
         if oracle_res is None:
+            if backend == "openmvs_cpu":
+                raise RuntimeError("OpenMVS failed to produce the expected native mesh")
             oracle_res = run_builtin_cpu_oracle(
                 view_paths,
                 work_dir,

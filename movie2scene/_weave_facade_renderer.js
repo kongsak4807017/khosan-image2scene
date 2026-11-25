@@ -112,6 +112,7 @@ function rebuildWeaveGeometry(dims) {
   const empty = new ProcMeshBuilder();
   uploadSolidGeometry([null, solid, empty, empty, empty, empty]);
   COLLIDERS = [];
+  if (SCENE_CFG.weaveFacade.cinema) indexCinemaParts();
   surfaceNetCount = gravelChunks = foliageBlades = leafInstanceCount = 0;
   rebuildVolumetricSkylight(dims);
   updateManifestStats();

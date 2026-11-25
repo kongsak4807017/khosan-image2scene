@@ -2794,6 +2794,52 @@
           "sha256": "3a30eb4df7d8e25521255c0545b86e1456b294d368b89023ba2b70a92f8bbbb2"
         }
       ]
+    },
+    "cinematic_weave_fixed_frame_pilots": {
+      "reviewed_on": "2026-11-26",
+      "scope": "Designed sets, WebGL2 quality gates and fixed-frame picture locks from actual multi-view and contact captures.",
+      "pattern": "Resolve support, grip and impact sockets from procedural parts; send a single fixed-frame state to beauty, shadow and ID passes.",
+      "observations": [
+        "Do not overwrite authored material slots with legacy palette presets.",
+        "Check side and reverse cameras for foliage occlusion before shape sign-off.",
+        "Report kinematic grip and ground support separately from general contacts."
+      ],
+      "scenes": [
+        {
+          "name": "rain_porch_r03",
+          "build_sha256": "856e7c618d0da4606b73e72dd6c9072f99b81989b58d336cab37fcf4f297af2c",
+          "review_sha256": "a858a422ea189c0481ba65fc58e6ad992dc9da11d20d149dc8f6545e5cb5498b",
+          "picture_lock_sha256": "23f529f19586d2a18a91d390c485395057b198c2faa0e12cd9857ac92fd0b2e1",
+          "views": 6,
+          "gates": {
+            "Interaction": "VERIFIED",
+            "Motion": "VERIFIED",
+            "Performance": "VERIFIED",
+            "Revision": "VERIFIED",
+            "Shape": "VERIFIED",
+            "Source": "VERIFIED",
+            "Surface": "VERIFIED"
+          },
+          "artifact_location": "workspace/runs/rain_porch_r03/qa"
+        },
+        {
+          "name": "sandstone_archive_r03",
+          "build_sha256": "ecaa8882a4d4b110f27fb1456a4ab8be38f99539f673c2d6a335e0461d710cfb",
+          "review_sha256": "4bdc14c9e3d0c54858532da7ef97c677c91bb498f71748c3e4e3ce632cc69424",
+          "picture_lock_sha256": "e765315b8a30bcf6986820ea48373838b5d751362568a307f58409cdaa971a19",
+          "views": 4,
+          "gates": {
+            "Interaction": "N/A - Static Scene",
+            "Motion": "N/A - Static Scene",
+            "Performance": "VERIFIED",
+            "Revision": "VERIFIED",
+            "Shape": "VERIFIED",
+            "Source": "VERIFIED",
+            "Surface": "VERIFIED"
+          },
+          "artifact_location": "workspace/runs/sandstone_archive_r03/qa"
+        }
+      ]
     }
   }
 }

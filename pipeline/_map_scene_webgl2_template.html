@@ -885,9 +885,20 @@ void main() {
   fragColor = vec4(-s * 0.5 + 0.5, h, tf(uv + 3.7, 3.0, 5));
 }`;
 
-const VS_SHADOW = GL_COMMON + `
+const GL_CINEMA_POSE = `
+uniform vec3 u_cineShift;
+uniform vec2 u_cineSway;
+vec3 cinemaPose(vec3 p) {
+  float h = max(0.0,p.y-u_cineSway.y);
+  float amount = u_cineSway.x * h * h / (1.0+h);
+  return p + u_cineShift + vec3(amount * sin(u_cam.w * 2.6 + p.x * 0.6 + p.z * 0.34),
+                                 0.0, amount * .46 * sin(u_cam.w * 2.93 + p.z * .63));
+}
+`;
+
+const VS_SHADOW = GL_COMMON + GL_CINEMA_POSE + `
 layout(location=0) in vec3 a_pos;
-void main() { gl_Position = u_sm * vec4(a_pos, 1.0); }`;
+void main() { gl_Position = u_sm * vec4(cinemaPose(a_pos), 1.0); }`;
 
 const VS_SHADOW_INST = GL_COMMON + `
 layout(location=0) in vec3 a_pos;
@@ -902,7 +913,7 @@ const FS_SHADOW = `#version 300 es
 precision highp float;
 void main() {}`;
 
-const VS_SOLID = GL_COMMON + `
+const VS_SOLID = GL_COMMON + GL_CINEMA_POSE + `
 layout(location=0) in vec3 a_pos;
 layout(location=1) in vec4 a_normAo;
 layout(location=2) in vec4 a_uvMatWear;
@@ -912,7 +923,7 @@ out vec2 v_uv;
 out float v_ao, v_wear, v_seed;
 flat out int v_mat;
 void main() {
-  v_wp = a_pos;
+  v_wp = cinemaPose(a_pos);
   v_wn = normalize(a_normAo.xyz);
   v_ao = a_normAo.w;
   v_uv = a_uvMatWear.xy;
@@ -920,7 +931,7 @@ void main() {
   v_wear = a_uvMatWear.w;
   v_op = a_op;
   v_seed = 0.0;
-  gl_Position = u_vp * vec4(a_pos, 1.0);
+  gl_Position = u_vp * vec4(v_wp, 1.0);
 }`;
 
 const VS_INST_SOLID = GL_COMMON + `
@@ -956,6 +967,10 @@ uniform float u_shadowRes;
 uniform vec4 u_matCalib[24];
 uniform vec3 u_palette[24];
 uniform int u_weave_pick;
+uniform vec4 u_cinePractical, u_cineWater, u_cineShelter;
+uniform vec3 u_cinePracticalRGB;
+uniform vec2 u_cineWeather;
+uniform float u_cineEnabled;
 uniform float u_rough[24], u_metal[24];
 
 in vec3 v_wp, v_wn, v_op;
@@ -1038,7 +1053,34 @@ void main() {
   float emiss = 0.0;
   vec3 extraBump = vec3(0.0);
 
-  if (v_mat == 0) {
+  if (u_cineEnabled > 0.5) {
+    float detail = 0.76 + 0.34*hgt + 0.23*vp;
+    if (idx == 1 || idx == 8 || idx == 9 || idx == 21 || idx == 22) {
+      vec3 wood = abs(n0.y) > .48 ? vec3(v_wp.x*.38,v_wp.z*7.0,v_wp.y)
+                 : vec3((v_wp.x+v_wp.z)*5.1,v_wp.y*.56,v_wp.z);
+      float rings = texture(tD,wood.xy).a*.65 + texture(tD,wood.xy*2.75).b*.35;
+      alb *= .66 + .58*rings + .09*vp;
+      bump = useDet * (idx == 9 ? .34 : .13);
+    } else if (idx == 11 || idx == 12) {
+      alb *= .93 + .15*B.h;
+      bump = .036*useDet;
+      gloss = clamp(gloss + .12*F.h,.12,.92);
+    } else if (idx == 14 || idx == 23) {
+      float tx = v_wp.x*13.0 + u_cam.w*1.51, tz = v_wp.z*11.4-u_cam.w*1.1;
+      extraBump = vec3(sin(tx)*cos(tz),0.,cos(tx*.81+tz))*0.041;
+      bump = .04*useDet;
+    } else if (idx == 18) {
+      bump = .014*useDet;
+      emiss = .8;
+    } else {
+      alb *= detail;
+      if (idx == 15 || idx == 16) {
+        alb *= .65 + .68*F.c;
+        sss = .16;
+      }
+      bump = useDet * (idx == 4 || idx == 5 || idx == 10 ? .10 : .28);
+    }
+  } else if (v_mat == 0) {
     if (isOut > 0.5) {
       // 3-Tone Chromatic Micro-Texture: Deep Turf Shadow + Lush Emerald Lawn + Sunlit Chartreuse Rice Paddy
       float patchM = ss(0.28, 0.72, vp * 0.62 + A.c * 0.38);
@@ -1235,6 +1277,22 @@ void main() {
 
   // Perturb normal via 4-scale triplanar gradients
   vec3 triGrad = (A.n * 0.72 + B.n * 0.56 + C.n * 0.38 * ss(36.0, 7.0, dist) + F.n * 0.42 * fk) * bump;
+  bool exposed = v_wp.x<u_cineShelter.x || v_wp.x>u_cineShelter.y ||
+                 v_wp.z<u_cineShelter.z || v_wp.z>u_cineShelter.w || v_wp.y > 2.7;
+  float wet = exposed ? u_cineWeather.x * smoothstep(.25,.92,n0.y) : 0.0;
+  if (v_mat != 14 && v_mat != 18 && v_mat != 23) {
+    alb *= 1.0 - wet * 0.33;
+    gloss = mix(gloss, .84, wet*.65);
+  }
+  if (v_mat == 14 && u_cineWater.w > 0.0 && u_cineWater.z >= 0.0) {
+    vec2 d = v_wp.xz-u_cineWater.xy;
+    float r = length(d);
+    float age = u_cineWater.z;
+    float wavefront = r-age*.37;
+    float amp = exp(-abs(wavefront)*27.0-age*1.3) * (1.0-smoothstep(u_cineWater.w*.71,u_cineWater.w,r));
+    extraBump.xz += normalize(d+vec2(.0001)) * sin(83.0*wavefront)*amp*.46;
+    alb *= 1.0+.17*amp*sin(83.0*wavefront);
+  }
   vec3 N = normalize(n0 + triGrad + extraBump);
   vec3 L = normalize(u_sun.xyz), V = normalize(u_cam.xyz - v_wp), H = normalize(V + L);
 
@@ -1255,11 +1313,20 @@ void main() {
   vec3 amb = (skyAmb + groundBounce) * ao;
 
   vec3 c = alb * (sunCol * mix(ndl, wrap, sss) + amb) + alb * emiss;
+  if (u_cinePractical.w > .0) {
+    vec3 dl = u_cinePractical.xyz-v_wp;
+    float dd = length(dl);
+    vec3 ll = dl/max(.015,dd);
+    float fall = 1.0-smoothstep(u_cinePractical.w*.23,u_cinePractical.w,dd);
+    vec3 lamp = u_cinePracticalRGB * fall / max(1.0,1.0+dd*dd*1.9);
+    c += lamp * (alb * (.06+.94*max(0.,dot(N,ll))) + .4*gloss*pow(max(0.,dot(N,normalize(V+ll))),mix(12.,124.,gloss)));
+    if (v_mat == 18) c += alb*1.03;
+  }
   float specPow = mix(10.0, 92.0, gloss);
   c += sunCol * pow(max(dot(N, H), 0.0), specPow) * (gloss * 0.65 + met * 0.35) * ndl;
 
   float fres = pow(1.0 - ndv, 3.6);
-  if (v_mat == 3 || v_mat == 4 || v_mat == 14) {
+  if (v_mat == 3 || (v_mat == 4 && u_cineEnabled < .5) || v_mat == 14) {
     vec3 R = reflect(-V, N);
     c += fogColor(R) * fres * (v_mat == 14 ? 0.28 : 0.78);
   } else {
@@ -1669,9 +1736,11 @@ for (const tx of SCENE_CFG.textures) {
   palette[i*3] = tx.albedo_linear[0]; palette[i*3+1] = tx.albedo_linear[1]; palette[i*3+2] = tx.albedo_linear[2];
   roughArr[i] = tx.roughness; metalArr[i] = tx.metallic;
 }
-palette[21*3] = 0.52; palette[21*3+1] = 0.25; palette[21*3+2] = 0.14; roughArr[21] = 0.72; metalArr[21] = 0.02;
-palette[22*3] = 0.16; palette[22*3+1] = 0.36; palette[22*3+2] = 0.42; roughArr[22] = 0.70; metalArr[22] = 0.02;
-palette[23*3] = 0.78; palette[23*3+1] = 0.58; palette[23*3+2] = 0.14; roughArr[23] = 0.42; metalArr[23] = 0.25;
+if (!SCENE_CFG.weaveFacade?.cinema) {
+  palette[21*3] = 0.52; palette[21*3+1] = 0.25; palette[21*3+2] = 0.14; roughArr[21] = 0.72; metalArr[21] = 0.02;
+  palette[22*3] = 0.16; palette[22*3+1] = 0.36; palette[22*3+2] = 0.42; roughArr[22] = 0.70; metalArr[22] = 0.02;
+  palette[23*3] = 0.78; palette[23*3+1] = 0.58; palette[23*3+2] = 0.14; roughArr[23] = 0.42; metalArr[23] = 0.25;
+}
 
 // ============================================================================
 // 3. GPU BUFFERS & 7-TIER SCENE BUILDER
@@ -2505,7 +2574,9 @@ function renderFrame() {
   const sunBase = min(0.92, CALIB.sunInt8 * 0.95);
   const sunR6 = CALIB.sunInt8 * 0.98;
   const sunInt = activeRound >= 8 ? CALIB.sunInt8 : (activeRound >= 7 ? mix(sunR6, CALIB.sunInt8, 0.55) : (activeRound >= 6 ? sunR6 : (activeRound >= 2 ? sunBase : 0.74)));
-  const fogDens = activeRound >= 8 ? CALIB.fogDens8 : (activeRound >= 7 ? mix(CALIB.fogDens8 * 1.08, CALIB.fogDens8, 0.55) : (activeRound >= 6 ? CALIB.fogDens8 * 1.08 : 0.0065));
+  const isCinema = !!SCENE_CFG.weaveFacade?.cinema;
+  const baseFog = activeRound >= 8 ? CALIB.fogDens8 : (activeRound >= 7 ? mix(CALIB.fogDens8 * 1.08, CALIB.fogDens8, 0.55) : (activeRound >= 6 ? CALIB.fogDens8 * 1.08 : 0.0065));
+  const fogDens = isCinema ? baseFog * (1.0 + cine.weather.mist * cineState.gust) : baseFog;
 
   UBO_F.set(VP, 0); UBO_F.set(SM, 16);
   UBO_F.set([
@@ -2540,7 +2611,8 @@ function renderFrame() {
     gl.clearDepth(1.0); gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.useProgram(pShadow);
     gl.bindVertexArray(vaoSolid);
-    for (let t = 1; t <= maxTier; t++) {
+    if (isCinema) drawCinemaParts(pShadow);
+    else for (let t = 1; t <= maxTier; t++) {
       if (tierRanges[t][1] > 0) gl.drawElements(gl.TRIANGLES, tierRanges[t][1], gl.UNSIGNED_INT, tierRanges[t][0] * 4);
     }
     if (maxTier >= 5 && gravelChunks > 0) {
@@ -2563,7 +2635,10 @@ function renderFrame() {
   gl.useProgram(pSolid);
   bindSolidCommon(pSolid);
   gl.bindVertexArray(vaoSolid);
-  if (SCENE_CFG.weaveFacade && semanticIdPass && weaveIdMode !== null) drawWeaveIds();
+  if (isCinema) {
+    bindCinemaLook(pSolid);
+    drawCinemaParts(pSolid, semanticIdPass && weaveIdMode !== null);
+  } else if (SCENE_CFG.weaveFacade && semanticIdPass && weaveIdMode !== null) drawWeaveIds();
   else {
     for (let t = 1; t <= maxTier; t++) {
       if (tierRanges[t][1] > 0) gl.drawElements(gl.TRIANGLES, tierRanges[t][1], gl.UNSIGNED_INT, tierRanges[t][0] * 4);
@@ -2591,12 +2666,13 @@ function renderFrame() {
   gl.useProgram(pSky); gl.bindVertexArray(vaoFS); gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.depthFunc(gl.LESS);
 
-  if (!semanticIdPass && activeRound >= 7) {
+  if (!semanticIdPass && activeRound >= 7 && !isCinema) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(pDust); gl.bindVertexArray(vaoDust);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, nDust);
     gl.disable(gl.BLEND);
   }
+  if (isCinema) drawCinemaRain();
   gl.depthMask(true); gl.disable(gl.DEPTH_TEST);
 
   // PASS 3: Half-Res Volumetric God-Rays + 3x3 Depth-Aware Bilateral Blur
@@ -2939,6 +3015,7 @@ resizeTargets();
 renderFrame();
 window.__SCENE_READY__ = true;
 window.__SGE_DONE__ = true;
+if (SCENE_CFG.weaveFacade?.cinema) installCinemaControls();
 requestAnimationFrame(walkTick);
 </script>
 </body>

@@ -4,6 +4,10 @@
 
 [แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
 
+## ฉากนำร่องสำหรับงานผลิต
+
+Rain Porch ใช้สองช็อตสำหรับตรวจแสงฝน กริปชาม และระลอกน้ำ Sandstone Archive ใช้โครงสร้างการผลิตเดียวกันในแสงเช้าและวัสดุหิน โปรแกรม `production` ตรวจ context และ dependencies, build, จับภาพ, ล็อกช็อต และตรวจมาสเตอร์ UHD [คำสั่งรันทั้งสองฉาก](docs/production/EXECUTABLE_PILOTS_TH.md)
+
 ## เริ่มบนเครื่องใหม่
 
 ใช้ Git, Python 3.12 และ Chrome หรือ Edge ที่เปิด WebGL2 ได้ ผลทดสอบของชุดตั้งต้นใช้ Python 3.12.10 บน Windows และ Chrome คำสั่งด้านล่างรันจาก PowerShell
