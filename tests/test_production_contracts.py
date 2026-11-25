@@ -1,10 +1,11 @@
 from copy import deepcopy
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 
 from production.context import Project, impact, read_project
-from production.assembly import assemble
+from production.assembly import assemble, native_source
 
 ROOT = Path(__file__).resolve().parents[1]
 PORCH = ROOT / "projects/pilots/rain_porch/project.weave.json"
@@ -54,6 +55,37 @@ class ProductionContracts(unittest.TestCase):
         self.assertIn("Drop", frame["hidden"])
         self.assertGreater(before["offsets_cm"]["Drop"][2], 0)
         self.assertGreaterEqual(frame["water_age_s"], 0)
+
+    def test_native_basin_exports_water_at_the_vessel_anchor(self):
+        scene = assemble(self.project)
+        source = native_source(self.project, scene, "test")
+        vessel = source.split("object Basin {\n", 1)[1].split("\n}", 1)[0]
+        water = re.search(r"^display (\w+) \{\n([^}]+water = true\n)\}", source, re.MULTILINE)
+        self.assertIsNotNone(water, "The basin needs a native water display")
+        self.assertIn("collision = mesh", vessel)
+        position = next(line for line in vessel.splitlines() if "position =" in line)
+        self.assertIn(position, water[2])
+        self.assertNotIn("collision =", water[2])
+        self.assertIn('material:"Water"', source.split(f"#mesh {water[1]}Mesh\n", 1)[1].split("#end", 1)[0])
+        solid = source.split("#meshpart BasinSolid\n", 1)[1].split("#end", 1)[0]
+        self.assertIn('material:"BasinStone"', solid)
+        self.assertNotIn('material:"Water"', solid)
+
+    def test_native_canopy_budget_covers_expanded_cage_indices(self):
+        project = self.edit(lambda doc: doc.setdefault("look_fx", {}).update(
+            pine_canopies=["BackgroundPines"]
+        ))
+        scene = assemble(project)
+        minimum = sum(
+            3 * (len(face) - 2)
+            for part in scene["parts"] if part["owner"] == "BackgroundPines"
+            for face in part["shape"]["faces"]
+        )
+        source = native_source(project, scene, "test")
+        budget = re.search(r"#mesh BackgroundPinesMesh\nbudget\(verts:\d+,indices:(\d+)\);", source)
+        self.assertIsNotNone(budget)
+        self.assertGreater(minimum, 160000)
+        self.assertGreaterEqual(int(budget[1]), minimum)
 
     def test_explicit_openmvs_never_returns_cpu_proxy(self):
         from unittest.mock import patch

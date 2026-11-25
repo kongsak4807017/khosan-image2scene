@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from hashlib import sha256
 import json
-from math import ceil, cos, radians, sin
+from math import ceil, cos, prod, radians, sin
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
@@ -115,6 +115,37 @@ def assemble(project):
     return {"materials": materials, "objects": objects, "parts": parts}
 
 
+def _water_surfaces(compiled):
+    surfaces = {}
+    for part in compiled["parts"]:
+        owner = part["owner"]
+        if (part["id"] == f"{owner}.Water" and not part["collision"]
+                and "water" in compiled["objects"][owner]["sockets"]):
+            surfaces[owner] = part
+    return surfaces
+
+
+def _native_shape_budget(shape):
+    """Estimate vertex and index counts for the expanded native render mesh."""
+    kind = shape["type"]
+    if kind == "cage":
+        # Normals can split a control point into multiple face-corner vertices.
+        corners = sum(len(face) for face in shape["faces"])
+        return max(len(shape["points"]), corners), 3 * (corners - 2 * len(shape["faces"]))
+    if kind == "box":
+        return 96, 132  # box_center with one bevel segment
+    if kind == "sweep":
+        points = len(shape["points"])
+        return 96 * points, 132 * points  # conservative allowance per path point
+    if kind == "transform":
+        return _native_shape_budget(shape["shape"])
+    if kind == "array":
+        copies = prod(count for count, _ in shape["axes"])
+        verts, indices = _native_shape_budget(shape["shape"])
+        return verts * copies, indices * copies
+    raise ValueError(f"Unsupported shape {kind}")
+
+
 def native_source(project, compiled, build_id):
     doc = project.doc
     text = [f"// Weave cm Z-up scene geometry · build {build_id}",
@@ -130,27 +161,46 @@ def native_source(project, compiled, build_id):
         text.extend((f"#meshpart {name}", f"out.geo = {command};", "#end"))
     hidden = {doc["action"].get("placement", {}).get("hand"),
               doc["action"].get("droplet", {}).get("drop")}
-    for owner, obj in compiled["objects"].items():
-        if owner in hidden:
-            continue
-        parts = [p for p in compiled["parts"] if p["owner"] == owner]
+    waters = _water_surfaces(compiled)
+
+    def emit_instance(name, position, parts, *, water=False):
         collision = [commands[p["id"]] for p in parts if p["collision"]]
         decor = [commands[p["id"]] for p in parts if not p["collision"]]
         if collision:
-            text.extend((f"#meshpart {owner}Solid", "out.geo = " + merge(collision)+";", "#end"))
-        draw = [f"part({owner}Solid)", *decor] if collision else decor
-        sx,sy,sz = (ceil(max(_shape_bound(p["shape"])[i] for p in parts)) for i in range(3))
-        text.extend((f"#mesh {owner}Mesh", "budget(verts:100000,indices:160000);",
+            text.extend((f"#meshpart {name}Solid", f"out.geo = {merge(collision)};", "#end"))
+        draw = [f"part({name}Solid)", *decor] if collision else decor
+        sx, sy, sz = (ceil(max(_shape_bound(p["shape"])[i] for p in parts)) for i in range(3))
+        verts, indices = map(sum, zip(*(_native_shape_budget(p["shape"]) for p in parts)))
+        verts = min(600000, max(100000, verts))
+        indices = min(1800000, max(160000, indices))
+        text.extend((f"#mesh {name}Mesh", f"budget(verts:{verts},indices:{indices});",
                      f"sim_box(min:(-{sx},-{sy},0),max:({sx},{sy},{sz}));",
-                     'anchor(mode:"origin");', "out.geo = "+merge(draw)+";", "#end"))
-        if collision and decor:
-            text.extend((f"#mesh {owner}Mesh collider", f"out.geo = part({owner}Solid);", "#end"))
+                     'anchor(mode:"origin");', f"out.geo = {merge(draw)};", "#end"))
+        if collision and (decor or name in waters):
+            text.extend((f"#mesh {name}Mesh collider", f"out.geo = part({name}Solid);", "#end"))
         kind = "object" if collision else "display"
-        text.extend((f"{kind} {owner} {{", f'    model = "mesh.{owner}Mesh"',
-                     f"    position = {_tuple(obj['position_cm'])}"))
+        text.extend((f"{kind} {name} {{", f'    model = "mesh.{name}Mesh"',
+                     f"    position = {_tuple(position)}"))
         if collision:
             text.append("    collision = mesh")
-        text.extend(("}",""))
+        if water:
+            text.append("    water = true")
+        text.extend(("}", ""))
+
+    reserved_names = set(compiled["objects"])
+    for owner, obj in compiled["objects"].items():
+        if owner in hidden:
+            continue
+        water = waters.get(owner)
+        parts = [p for p in compiled["parts"] if p["owner"] == owner and p is not water]
+        if parts:
+            emit_instance(owner, obj["position_cm"], parts)
+        if water is not None:
+            name = f"{owner}Water"
+            while name in reserved_names:
+                name += "_"
+            reserved_names.add(name)
+            emit_instance(name, obj["position_cm"], [water], water=True)
     light = doc["lighting"]
     text.extend(('#adjuster', 'section "Set lighting"', f'knob SetSunRotation={light["sun_azimuth_deg"]}',
                  f'knob SetSunTilt={light["sun_elevation_deg"]}', f'knob SetSunIntensity={light["sun_intensity"]}', '#end', ''))
@@ -190,7 +240,7 @@ def resolve_look_fx(doc, compiled):
                          "phase":number(cloud.get("phase",0),"cloud phase",-12,12)}
     if ref:=src.get("reflection"):
         oid=ref["surface_id"]
-        surface=next((p for p in compiled["parts"] if p["id"]==f"{oid}.Water"),None)
+        surface=_water_surfaces(compiled).get(oid)
         if surface is None:
             raise ValueError("Planar reflection must bind to a procedural water part")
         result["reflection"]={"plane_cm":compiled["objects"][oid]["sockets"]["water"][2],

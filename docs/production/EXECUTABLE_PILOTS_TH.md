@@ -14,7 +14,9 @@ python -B -m production build projects/pilots/rain_porch/project.weave.json work
 python -B -m production review workspace/runs/rain_porch --browser-channel chrome
 ~~~
 
-เปิด `scene.html` เพื่อดูหลายมุม เล่นช็อตหรือเลื่อนเฟรม `scene.weave` แสดง geometry และแสงตั้งต้นที่ rest pose ใน native Weave ส่วนช็อต motion, water, rain และ final color เป็นขอบเขตของ cinematic WebGL2 runtime ที่ใช้ context เดียวกัน
+เปิด `scene.html` เพื่อดูหลายมุม เล่นช็อตหรือเลื่อนเฟรม เปิด `scene.weave` ใน Oriverse เพื่อดู geometry และแสงตั้งต้นที่ rest pose ผิวน้ำ Procedural อย่าง `Basin.Water` ใช้ระบบน้ำ native ของ Oriverse โดยตัวอ่างและผิวน้ำใช้ anchor เดียวกัน ตัวอ่างรับการชนและผิวน้ำสะท้อนผ่าน SSR และท้องฟ้า
+
+ช็อต การเคลื่อนไหว หยดน้ำ ระลอกจากการกระทบ ฝน และสีมาสเตอร์ใช้ cinematic WebGL2 runtime จาก context ชุดเดียวกัน
 
 - `production_plan.json` เก็บ 17 ชนิดของงาน พร้อม job fingerprint, scope และ dependency
 - `build.json` เก็บ hash ของ source, renderer และผล build รวม geometry/collider และ socket รายวัตถุ

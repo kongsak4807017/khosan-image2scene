@@ -2857,6 +2857,30 @@
         }
       ]
     },
+    "native_placed_water_rain_porch": {
+      "reviewed_on": "2026-11-26",
+      "scope": "Rain Porch R04G01 native rest-pose export at the S020 frame 76 camera.",
+      "pattern": "Emit a non-colliding Water part with a water socket as a native water display at its procedural owner's anchor. Keep the vessel collision on the owner mesh.",
+      "observations": [
+        "Oriverse captured placed water with the SSR and sky route ready.",
+        "The same Weave context retained its WebGL2 timeline and vessel collider fingerprints.",
+        "Native capture evaluated the water surface. The shot timeline supplies droplet impact and ripple timing in WebGL2."
+      ],
+      "build_sha256": "c136c2a292cd7c2339da607732d10d70a2cb11df530789645ba72f6b01c03ebc",
+      "verified": {
+        "shot": "S020",
+        "camera_frame": 76,
+        "native_size_px": [1280, 720],
+        "part_id": "Basin.Water",
+        "placed_water_route": "ssr_sky"
+      },
+      "evidence": [
+        {
+          "path": "workspace/native_water_integration/rain_porch/native_water_verification.json",
+          "sha256": "e2ec85e35d835c5e60d83d51b01a4520e2870a9e65b8ffc2f1cae35b506b0d7d"
+        }
+      ]
+    },
     "cinematic_weave_fixed_frame_pilots": {
       "reviewed_on": "2026-11-26",
       "scope": "Designed sets, WebGL2 quality gates and fixed-frame picture locks from actual multi-view and contact captures.",
