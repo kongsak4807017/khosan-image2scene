@@ -50,6 +50,37 @@ def main():
     p = cmd.add_parser("survey")
     for name in ("source", "images", "colmap_text", "scale", "out"):
         p.add_argument(name,type=Path)
+    for name, fields in {
+        "assist-plan":("bundle","brief","out"),
+        "assist-record":("bundle","out","decisions"),
+        "material-review":("directory","probes","out"),
+        "asset-register":("model","authority","out"),
+        "world-plan":("project","out"),
+    }.items():
+        p = cmd.add_parser(name)
+        for field in fields:
+            p.add_argument(field,type=Path)
+        if name=="material-review":
+            p.add_argument("--assist",type=Path)
+            p.add_argument("--browser-channel",choices=("chrome","msedge","chromium"),default="chrome")
+    p = cmd.add_parser("material-candidate")
+    p.add_argument("project",type=Path)
+    p.add_argument("review",type=Path)
+    p.add_argument("patch_id")
+    p.add_argument("revision")
+    p.add_argument("out",type=Path)
+    p.add_argument("--strength",type=float,default=.65)
+    p = cmd.add_parser("material-compare")
+    p.add_argument("base",type=Path)
+    p.add_argument("candidate",type=Path)
+    p.add_argument("--tolerance",type=float,default=.75)
+    p = cmd.add_parser("asset-query")
+    p.add_argument("directory",type=Path)
+    p.add_argument("query")
+    p.add_argument("--category")
+    p.add_argument("--require-rig",action="store_true")
+    p.add_argument("--rig-slot")
+    p.add_argument("--bind-signature")
     args = parser.parse_args()
     try:
         if args.action == "plan":
@@ -83,6 +114,32 @@ def main():
         elif args.action == "compare-look":
             from .reference_first import compare_look
             result = compare_look(args.directory,args.browser_channel)
+        elif args.action == "assist-plan":
+            from .image_assist import plan_assist
+            result = plan_assist(args.bundle,args.brief,args.out)
+        elif args.action == "assist-record":
+            from .image_assist import record_assist
+            result = record_assist(args.bundle,args.out,args.decisions)
+        elif args.action == "material-review":
+            from .material_review import review_materials
+            report = review_materials(args.directory,args.probes,args.out,args.browser_channel,args.assist)
+            result = {"build_sha256":report["build_sha256"],"board":report["board"],
+                      "patches":[{k:r[k] for k in ("id","material_id","delta_e76","masked_swd")} for r in report["patches"]]}
+        elif args.action == "material-candidate":
+            from .material_review import material_candidate
+            result = material_candidate(args.project,args.review,args.patch_id,args.revision,args.out,args.strength)
+        elif args.action == "material-compare":
+            from .material_review import compare_material_revisions
+            result = compare_material_revisions(args.base,args.candidate,args.tolerance)
+        elif args.action == "asset-register":
+            from .asset_library import register_asset
+            result = register_asset(args.model,args.authority,args.out)
+        elif args.action == "asset-query":
+            from .asset_library import find_assets
+            result = find_assets(args.directory,args.query,args.category,args.require_rig,args.rig_slot,args.bind_signature)
+        elif args.action == "world-plan":
+            from .world import write_world_plan
+            result = write_world_plan(read_project(args.project),args.out)
         elif args.action == "identify":
             from .identify import identify
             result = identify(read_project(args.project),args.observations,args.out)

@@ -159,6 +159,37 @@ def table(add, p, _rng):
     return {"top":(0,0,h)}
 
 
+def joinery_stool(add, p, _rng):
+    w,d,h = (p[key] for key in ("width","depth","height"))
+    seat, leg = p["seat_thickness"],p["leg_width"]
+    if seat>=h*.20 or leg>=min(w,d)*.25:
+        raise ValueError("Stool seat and legs must fit the frame proportions")
+    add("Seat","paint",box((0,0,h-seat/2),(w,d,seat),.36))
+    bottom_x,bottom_y = w*.385,d*.383
+    top_x,top_y = w*.345,d*.338
+    for sx in (-1,1):
+        for sy in (-1,1):
+            points = []
+            for z,r in ((0,leg*.49),(h*.045,leg*.49),(h-seat-.9,leg*.415),(h-seat+.12,leg*.412)):
+                u = z/(h-seat+.12)
+                x = sx*(bottom_x+(top_x-bottom_x)*u)
+                y = sy*(bottom_y+(top_y-bottom_y)*u)
+                b = r-.21
+                ring = ((r,b),(b,r),(-b,r),(-r,b),(-r,-b),(-b,-r),(b,-r),(r,-b))
+                points.extend((x+a,y+c,z) for a,c in ring)
+            sides = [(8*j+i,8*j+(i+1)%8,8*(j+1)+(i+1)%8,8*(j+1)+i)
+                     for j in range(3) for i in range(8)]
+            solid = cage(points,[tuple(reversed(range(8))),*sides,tuple(range(24,32))])
+            add(f"Leg{int(sx>0)}{int(sy>0)}","wood",solid)
+    for level,span_ratio,thickness in ((h*.265,.375,h*.066),(h-seat-h*.055,.347,h*.11)):
+        key = "Stretcher" if level<h*.5 else "Apron"
+        for side in (-1,1):
+            i = int(side>0)
+            add(f"{key}X{i}","wood",box((0,side*d*span_ratio,level),(w*.716,leg*.60,thickness),.21))
+            add(f"{key}Y{i}","wood",box((side*w*span_ratio,0,level),(leg*.60,d*.716,thickness),.21))
+    return {"seat":(0,0,h)}
+
+
 def bowl(add, p, _rng):
     r,h=p["radius"],p["height"]
     add("Ceramic", "ceramic", lathe([(r*.38,0),(r*.41,.04*h),(r*.43,.16*h),(r*.69,.4*h),
@@ -320,6 +351,7 @@ RECIPES = {
     "arch.standing_seam_shed": ("structure",roof,{"run":(140,1500),"width":(160,1500),"rise":(0,300)}),
     "site.flagstone_walk": ("terrain",walk,{"length":(110,1600),"width":(72,460),"bend":(-300,300)}),
     "prop.trestle_table": ("furniture",table,{"width":(48,380),"depth":(60,430),"height":(38,160)}),
+    "prop.joinery_stool": ("furniture",joinery_stool,{"width":(22,70),"depth":(22,70),"height":(27,90),"seat_thickness":(1.5,8),"leg_width":(2.3,8)}),
     "prop.ceramic_bowl": ("vessel",bowl,{"radius":(7,40),"height":(5,30)}),
     "prop.stone_basin": ("vessel",basin,{"radius":(10,90),"height":(6,35)}),
     "actor.gloved_hand": ("performer",hand,{"grip_radius":(10,38),"grip_height":(5,35)}),

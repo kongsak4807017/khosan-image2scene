@@ -91,6 +91,7 @@ def prepare_reference(project, directory, channel):
         shutil.copyfile(image,blueprint)
     doc.pop("reference_lock",None)
     doc.pop("look_fx",None)
+    doc.pop("world",None)
     keep={name for name,obj in doc["objects"].items()
           if obj["category"] not in {"vegetation","performer","effect"}}
     doc["objects"]={name:obj for name,obj in doc["objects"].items() if name in keep}

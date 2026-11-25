@@ -2,7 +2,7 @@ name: Portable production build
 
 on:
   push:
-    branches: [production/cinematic-pilot, production/reference-first]
+    branches: [production/cinematic-pilot, production/reference-first, production/image-assist-world]
   workflow_dispatch:
 
 permissions:

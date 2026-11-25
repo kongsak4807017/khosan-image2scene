@@ -2,7 +2,7 @@
 
 ชุดตั้งต้นสำหรับสร้าง location แบบ **Procedural 3D จาก Oriverse Weave** บนเครื่องใหม่ เริ่มจากฉากตัวอย่างที่ระบุมิติไว้ใน object plan แล้ว build เป็น `.weave.json`, `.weave` และ WebGL2 preview ที่ใช้ geometry เดียวกัน
 
-[จากแปลนสู่ภาพอ้างอิงและฉาก Weave](docs/production/REFERENCE_FIRST_TH.md) · [แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
+[AI Image Assist คลังวัตถุ และคู่มือโลก](docs/production/IMAGE_ASSIST_WORLD_TH.md) · [จากแปลนสู่ภาพอ้างอิงและฉาก Weave](docs/production/REFERENCE_FIRST_TH.md) · [แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
 
 ## ฉากนำร่องสำหรับงานผลิต
 
@@ -13,7 +13,7 @@ Rain Porch ใช้สองช็อตสำหรับตรวจแสง
 ใช้ Git, Python 3.12 และ Chrome หรือ Edge ที่เปิด WebGL2 ได้ ผลทดสอบของชุดตั้งต้นใช้ Python 3.12.10 บน Windows และ Chrome คำสั่งด้านล่างรันจาก PowerShell
 
 ~~~powershell
-git clone --branch production/reference-first https://github.com/kongsak4807017/khosan-image2scene.git
+git clone --branch production/image-assist-world https://github.com/kongsak4807017/khosan-image2scene.git
 Set-Location khosan-image2scene
 python -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
@@ -44,7 +44,7 @@ $py = '.\.venv\Scripts\python.exe'
 |---|---|
 | `AGENTS.md`, `docs/production/` และ `projects/_template/` | เปิดกอง แบ่งความรับผิดชอบ และประเมินคุณภาพซ้ำได้ |
 | `movie2scene/`, `production/` และ `pipeline/` | สร้าง Weave façade และ location, ล็อกแบบกับภาพอ้างอิง, สำรวจวิดีโอและตรวจ multi-view ของงานที่เรนเดอร์จริง |
-| `rag_library/` และ `.agents/skills/art-director-harness/` | สูตร PBR, structure grammar, Weave schema และบทเรียนจากการตรวจ |
+| `rag_library/` และ `.agents/skills/art-director-harness/` | สูตร PBR, บัตรอ้างอิงวัตถุ, คู่มือภูมิประเทศและอากาศ, Weave schema และบทเรียนจากการตรวจ |
 | `tests/`, `movie2scene/tests/` และ object plan ตัวอย่าง | ตรวจ geometry, collider, หน่วย, หลักฐาน, และ regression บนเครื่องใหม่ |
 | `requirements.txt`, `requirements-tested-win-py312.txt` และ `.gitignore` | ติดตั้งซ้ำ อ้างรุ่น dependency และจำกัดไฟล์ที่เข้า Git |
 

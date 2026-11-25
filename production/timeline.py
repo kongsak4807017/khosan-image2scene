@@ -74,6 +74,16 @@ def bake(project, assembly):
         if physics["droplet"] is None:
             raise ValueError("Droplet misses the water before the cut ends")
 
+    world = None
+    if "world" in doc:
+        from .world import flash_at, plan_world
+
+        world = plan_world(project)
+        for flash in world["flash_cues"]:
+            if flash["thunder_inside_cut"]:
+                events.append({"id":flash["id"]+"Thunder","kind":"thunder","time_s":flash["thunder_time_s"],
+                               "tick":round(flash["thunder_time_s"]*ticks),"position_cm":flash["origin_cm"],
+                               "source_event":flash["id"],"distance_m":flash["distance_m"]})
     frames = []
     for shot in doc["shots"]:
         first, count = shot["start_frame"], shot["frame_count"]
@@ -114,5 +124,10 @@ def bake(project, assembly):
                 "gust": 0.8 + 0.19*sin(t*tau*.63) + .1*sin(t*tau*1.31),
                 "contacts": contacts,
             })
-    return {"fps": fps, "frame_count": last, "physics": physics,
-            "events": sorted(events, key=lambda e: e["time_s"]), "frames": frames}
+    result = {"fps": fps, "frame_count": last, "physics": physics,
+              "events": sorted(events, key=lambda e: e["time_s"]), "frames": frames}
+    if world is not None:
+        result["world"] = world
+        for frame in frames:
+            frame["world_flash"] = flash_at(world["flash_cues"],frame["time_s"])
+    return result

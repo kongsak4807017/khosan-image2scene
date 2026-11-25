@@ -175,6 +175,15 @@ def resolve_look_fx(doc, compiled):
     for name, amount in src.get("wet_materials",{}).items():
         wet[compiled["materials"][name]["slot"]]=number(amount,name,0,1)
     result={"wet_slots":wet,"dust_fraction":number(src.get("dust_fraction",0),"dust fraction",0,1)}
+    grain = [[0,0,0,0] for _ in range(24)]
+    for name, spec in src.get("wood_grain",{}).items():
+        along = number(spec["along_cm"],f"{name} along grain scale",4,400)
+        across = number(spec["across_cm"],f"{name} across grain scale",.12,25)
+        angle = radians(number(spec["direction_deg"],f"{name} grain direction",-180,180))
+        contrast = number(spec["contrast"],f"{name} grain contrast",0,.7)
+        grain[compiled["materials"][name]["slot"]] = [100/along,100/across,-angle,contrast]
+    if any(g[3]>0 for g in grain):
+        result["wood_grain"] = [v for profile in grain for v in profile]
     if cloud:=src.get("cloud"):
         result["cloud"]={"amount":number(cloud["amount"],"cloud amount",0,.7),
                          "period_s":number(cloud["period_s"],"cloud period",.25,120),
@@ -262,6 +271,9 @@ def build(project, out):
         (stage/"production_plan.json").write_bytes(json_bytes(jobs))
         preview(project,compiled,timeline,build_id,stage/"scene.html")
         names = ["scene.weave.json","scene.weave","timeline.json","production_plan.json","scene.html"]
+        if "world" in timeline:
+            (stage/"world_plan.json").write_bytes(json_bytes(timeline["world"]))
+            names.append("world_plan.json")
         for source in project.doc["sources"].values():
             name = source["path"]
             if name in names or name in {"build.json","review.json","master.json"}:

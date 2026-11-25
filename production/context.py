@@ -193,7 +193,7 @@ def read_project(path):
 
 def tool_versions():
     paths = [
-        CONTRACT, ROOT / "rag_library/multimodal_rag_index.json",
+        CONTRACT, ROOT / "rag_library/multimodal_rag_index.json", ROOT / "rag_library/world_bible.json",
         ROOT / "movie2scene/weave_facade.py", ROOT / "movie2scene/weave_facade_geometry.py",
         ROOT / "movie2scene/_weave_facade_renderer.js",
         ROOT / "pipeline/_map_scene_webgl2_template.html", ROOT / "pipeline/map_scene_builder.py",
@@ -248,7 +248,7 @@ def plan(project):
     for shot in doc["shots"]:
         sid = shot["id"]
         scene_inputs = {"scene": jobs[scene]["job_key"], "shot": shot,
-                        "look_fx": doc.get("look_fx")}
+                        "look_fx": doc.get("look_fx"), "world":doc.get("world")}
         light = add("lighting", sid, {**scene_inputs, "look": doc["lighting"]}, [ref, scene, prev[sid]])
         motion = add("motion", sid, {**scene_inputs, "actions": doc["action"], "fps": doc["profile"]["fps"]},
                      [story, scene, prev[sid]])

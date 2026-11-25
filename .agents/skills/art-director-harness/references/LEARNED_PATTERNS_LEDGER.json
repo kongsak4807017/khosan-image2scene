@@ -2795,6 +2795,37 @@
         }
       ]
     },
+    "material_probe_holdout_rain_porch": {
+      "reviewed_on": "2026-11-26",
+      "scope": "Rain Porch R04G01, Table.Top and TableTop, one registered shot with three marked surface regions.",
+      "pattern": "Use a rendered part-ID mask, lock camera and illumination, and mark corresponding surfaces independently on the generated image and rendered scene.",
+      "observations": [
+        "A display RGB tint proposal improved its fit region and regressed the held-out region in the first trial.",
+        "A bounded tint revision plus object-space grain improved all three marked regions in the selected candidate.",
+        "Use specular and texture observations to guide surface work. Keep authoring material optics distinct from graded pixel colors."
+      ],
+      "build_sha256": "d522cbdf6b2afe0c900edc138459918a3efc3cd232b24bfe132b5e8ce40ab441",
+      "verified": {
+        "fit_delta_e76_before": 19.82,
+        "fit_delta_e76_after": 17.8845,
+        "holdout_delta_e76_before": 21.8757,
+        "holdout_delta_e76_after": 20.3112,
+        "detail_delta_e76_before": 14.0796,
+        "detail_delta_e76_after": 10.6024,
+        "review_views": 6,
+        "runtime_errors": 0
+      },
+      "evidence": [
+        {
+          "path": "workspace/reference_guided/rain_porch_r04/material_assist/selected/material_qa/material_review.json",
+          "sha256": "3f488b2a76f68f9aa0521220cd8563e4ce740e60045629de462c248741703f96"
+        },
+        {
+          "path": "workspace/reference_guided/rain_porch_r04/material_assist/selected/qa/review.json",
+          "sha256": "6029d0bbf27a679b32a5fae99d5f4e3cc9e59fdbc9022b106ab0b63b42470894"
+        }
+      ]
+    },
     "architecture_conditioned_look_rain_porch": {
       "reviewed_on": "2026-11-26",
       "scope": "Rain Porch R04F, two reference angles and six review views, WebGL2.",

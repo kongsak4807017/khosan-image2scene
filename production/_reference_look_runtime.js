@@ -48,6 +48,7 @@ function reflectionTarget() {
 
 function bindReferenceLook(prog, mirrored = false) {
   gl.uniform1fv(referenceUniform(prog,"u_rfWet"),rf.wet_slots);
+  if (rf.wood_grain) gl.uniform4fv(referenceUniform(prog,"u_rfGrain[0]"),rf.wood_grain);
   const strength=rf.reflection && rfMirror && !mirrored ? rf.reflection.strength : 0;
   gl.uniform4f(referenceUniform(prog,"u_rfMirrorState"),rfPlane,rf.reflection?.slot ?? -1,strength,mirrored ? 1 : 0);
   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,mirrored ? null : (rfMirror?.tex ?? null));

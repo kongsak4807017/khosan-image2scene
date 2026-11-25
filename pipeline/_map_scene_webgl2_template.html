@@ -974,6 +974,7 @@ uniform float u_cineEnabled;
 uniform sampler2D u_rfMirror;
 uniform vec4 u_rfMirrorState;
 uniform float u_rfWet[24];
+uniform vec4 u_rfGrain[24];
 uniform float u_rough[24], u_metal[24];
 
 in vec3 v_wp, v_wn, v_op;
@@ -1277,6 +1278,24 @@ void main() {
     alb = mix(alb, mossCol, slopeMask);
     // 4. TouchPolish specular lift on timber decks, stairs & iron handrails
     if (v_mat == 5 || v_mat == 10) gloss = sat(gloss + edgeWear * 0.45);
+  }
+
+  // Art-directed timber grain in object coordinates, generated with the noise atlas.
+  vec4 grainProfile = u_rfGrain[idx];
+  if (grainProfile.w > .0) {
+    vec2 axis = vec2(cos(grainProfile.z),sin(grainProfile.z));
+    vec2 across = vec2(-axis.y,axis.x);
+    vec2 local = vec2(dot(v_op.xz,axis),dot(v_op.xz,across) + .37*v_op.y);
+    vec2 sampleAt = local * grainProfile.xy;
+    float warp = (texture(tD,sampleAt*vec2(.53,.026)).a-.5)*.11;
+    sampleAt.y += warp;
+    float base = texture(tD,sampleAt).a-.5;
+    float fine = texture(tD,sampleAt*vec2(1.19,2.8)).b-.5;
+    float woodGrain = (.73*base+.41*fine)*grainProfile.w;
+    alb *= 1.+woodGrain;
+    gloss = sat(gloss + woodGrain*.34);
+    float crossSlope = texture(tD,sampleAt+vec2(0,.025)).a-.5-base;
+    extraBump.xz += across*(crossSlope*grainProfile.w*.29);
   }
 
   // Perturb normal via 4-scale triplanar gradients
@@ -2602,6 +2621,9 @@ function renderFrame() {
   const isCinema = !!SCENE_CFG.weaveFacade?.cinema;
   const baseFog = activeRound >= 8 ? CALIB.fogDens8 : (activeRound >= 7 ? mix(CALIB.fogDens8 * 1.08, CALIB.fogDens8, 0.55) : (activeRound >= 6 ? CALIB.fogDens8 * 1.08 : 0.0065));
   const fogDens = isCinema ? baseFog * (1.0 + cine.weather.mist * cineState.gust) : baseFog;
+  const sheetFlash = isCinema ? (cineState.world_flash ?? 0) : 0;
+  const skyTopNow = CALIB.skyTop.map((v,i) => v + sheetFlash*[.27,.39,.60][i]);
+  const skyHorNow = CALIB.skyHor.map((v,i) => v + sheetFlash*[.42,.52,.72][i]);
 
   UBO_F.set(VP, 0); UBO_F.set(SM, 16);
   UBO_F.set([
@@ -2612,8 +2634,8 @@ function renderFrame() {
     SUN_DIR[0], SUN_DIR[1], SUN_DIR[2], sunInt * (isCinema && cine.look_fx ? referenceSunVisibility() : 1),
     W, H, 1 / W, 1 / H,
     expNow, rayStrength, FAR, flags,
-    CALIB.skyTop[0], CALIB.skyTop[1], CALIB.skyTop[2], fogDens,
-    CALIB.skyHor[0], CALIB.skyHor[1], CALIB.skyHor[2], semanticIdPass ? 1.0 : 0.0,
+    skyTopNow[0], skyTopNow[1], skyTopNow[2], fogDens,
+    skyHorNow[0], skyHorNow[1], skyHorNow[2], semanticIdPass ? 1.0 : 0.0,
     VOL_MIN[0], VOL_MIN[1], VOL_MIN[2], SCENE_CFG.is_outdoor ? 1.0 : 0.0,
     VOL_SIZE[0], VOL_SIZE[1], VOL_SIZE[2], 0.0,
     FILM_GRADE.fogColor[0], FILM_GRADE.fogColor[1], FILM_GRADE.fogColor[2], bloomAmt,

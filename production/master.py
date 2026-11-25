@@ -56,17 +56,29 @@ def soundtrack(source, timeline, path):
     cues = []
     for event in timeline["events"]:
         sample = round(event["time_s"]*SAMPLE_RATE)
-        local = np.arange(min(13000,n-sample))/SAMPLE_RATE
+        if sample>=n:
+            continue
+        length = 85000 if event["kind"]=="thunder" else 13000
+        local = np.arange(min(length,n-sample))/SAMPLE_RATE
         if event["kind"] == "ceramic":
             y = (.32*np.cos(2*np.pi*407*local)*np.exp(-47*local)
                  + .18*np.sin(2*np.pi*1274*local)*np.exp(-22*local)
                  + .055*rng.standard_normal(len(local))*np.exp(-218*local))
             pan = np.array([.86,.67])
-        else:
+        elif event["kind"]=="thunder":
+            band = butter(3,[35,640],btype="bandpass",fs=SAMPLE_RATE,output="sos")
+            rumble = sosfilt(band,rng.standard_normal(len(local)))
+            y = (.29*np.cos(2*np.pi*57*local)*np.exp(-22*local)
+                 + .52*rumble*np.exp(-2.5*local))
+            y *= 1/(1+event["distance_m"]/4000)
+            pan = np.array([.80,.87])
+        elif event["kind"]=="drip":
             # Decaying water impulse plus the falling pitch of the splash.
             y = (.46*np.cos(2*np.pi*(936*local-2180*local**2))*np.exp(-63*local)
                  + .085*rng.standard_normal(len(local))*np.exp(-156*local))
             pan = np.array([.70,.93])
+        else:
+            raise ValueError(f'Unknown sound cue {event["kind"]}')
         stereo[sample:sample+len(y)] += y[:,None]*pan
         cues.append({"event":event["id"],"sample":sample,"time_s":sample/SAMPLE_RATE,
                      "first_visible_frame":ceil(event["time_s"]*timeline["fps"]-1e-8)})

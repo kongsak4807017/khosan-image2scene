@@ -143,6 +143,9 @@ def review(directory, channel):
     for event in timeline["events"]:
         nearest = ceil(event["time_s"]*timeline["fps"]-1e-8)
         frames.update(i for i in (nearest-4,nearest,nearest+5) if 0 <= i < timeline["frame_count"])
+    for flash in timeline.get("world",{}).get("flash_cues",[]):
+        peak = flash["frame"]
+        frames.update(i for i in (peak-1,peak,peak+2) if 0<=i<timeline["frame_count"])
     with browser_page(root,channel,size) as (page,errors,browser):
         seek(page,0,build,size,errors)
         for i,name in enumerate(source["review_cameras"]):

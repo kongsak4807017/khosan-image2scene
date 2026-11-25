@@ -12,12 +12,15 @@
 แก้เฉพาะขอบเขตที่มอบหมาย ส่งผลใน revision ใหม่พร้อมอ้างอิงรุ่นต้นทาง
 ใช้ Weave context เป็นข้อมูลสร้างฉากและพฤติกรรม ใช้ภาพอ้างอิงในการออกแบบและตรวจเทียบ
 ถ้าออกแบบสถานที่ใหม่ ให้ล็อก blueprint และกล้องตั้งต้น แล้วส่ง clay view ให้ฝ่ายภาพอ้างอิงก่อนจูนวัสดุและแสง
+ให้ฝ่ายออกแบบเลือกภูมิประเทศ ฤดู และกฎสภาพอากาศจาก world plan ก่อนส่งงานจัดฉาก
+ให้ฝ่ายภาพอ้างอิงปิดรายการที่ขาดด้วย assist-plan และ assist-record
+ให้ฝ่ายแสงเทียบ material-review จาก part-ID pass แล้วใช้ผล holdout ประกอบการเลือก candidate
 ก่อนเริ่มฉากใหม่ให้อ่าน LEARNED_PATTERNS_LEDGER.json และเลือกสูตรที่เข้ากับ Weave target
 ตรวจผลงานจากหลักฐานที่บทบาทระบุ บันทึก hash เครื่องมือ รุ่น และขอบเขตที่ตรวจแล้ว
 ส่งรายการข้อค้างพร้อม ID ผู้รับงานต่อ และเกณฑ์ตรวจซ้ำ
 ~~~
 
-[กฎ Image2Scene](../../AGENTS.md) · [สมุดบทเรียนที่ผ่านการตรวจ](../../.agents/skills/art-director-harness/references/LEARNED_PATTERNS_LEDGER.json)
+[กฎ Image2Scene](../../AGENTS.md) · [ขั้นตอน Image Assist และคู่มือโลก](IMAGE_ASSIST_WORLD_TH.md) · [สมุดบทเรียนที่ผ่านการตรวจ](../../.agents/skills/art-director-harness/references/LEARNED_PATTERNS_LEDGER.json)
 
 ## บทบาทและเกณฑ์ส่งมอบ
 

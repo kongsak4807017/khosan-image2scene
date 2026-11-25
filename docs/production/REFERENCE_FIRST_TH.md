@@ -51,6 +51,8 @@ python -B -m production review $out --browser-channel chrome
 
 ระหว่างที่ยังเก็บงานภาพ ใช้ `python -B -m production master $out --review-cut` เพื่อส่งวิดีโอตรวจ UHD ลงโฟลเดอร์ `review_cut` แล้วตรวจสื่อด้วย `python -B -m production verify-master $out --review-cut` เมื่อรับงานภาพแล้วให้ใช้ `lock-picture` โดยระบุ `look_review_sha256` ควบคู่กับ `review_sha256` และบันทึกการตัดสินของผู้ตรวจตาม [ขั้นตอนมาสเตอร์](EXECUTABLE_PILOTS_TH.md#ล็อกภาพและส่งมาสเตอร์) เก็บไฟล์ context, source receipts, prompt, ภาพโครงสร้าง, ภาพอ้างอิงต้นฉบับ และภาพตรวจไว้กับโปรเจกต์ เครื่องใหม่ใช้แหล่งไฟล์ที่ตรง SHA เดิมเพื่อ rebuild สื่อขนาดใหญ่ส่งผ่านที่เก็บสื่อของโครงการ
 
+เมื่อภาพเดิมขาดผิวหรือมุมสำคัญ ให้เปิดรายการ Image Assist ตามช็อตและตรวจสีผ่าน part-ID pass ตาม [ขั้นตอน Image Assist และคู่มือโลก](IMAGE_ASSIST_WORLD_TH.md)
+
 ## เลือกงานวิจัยตามปัญหาที่ต้องพิสูจน์
 
 | งานและสถานะ | วิธีที่ใช้หรือเงื่อนไขก่อนเปิดใช้ |
