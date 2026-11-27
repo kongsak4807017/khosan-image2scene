@@ -1,0 +1,63 @@
+name: Anime 10-second cloud pilot
+on:
+  pull_request:
+    paths:
+      - 'experiments/anime10/**'
+      - '.github/workflows/anime10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: anime10-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install isolated cloud dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Tests and immutable source receipt
+        run: |
+          mkdir -p workspace/anime10-ci
+          git rev-parse HEAD > workspace/anime10-ci/commit.txt
+          git archive --format=zip HEAD > workspace/anime10-ci/source.zip
+          python -m pip freeze > workspace/anime10-ci/python-packages.txt
+          node --test experiments/anime10/tests/*.test.mjs
+          python -m unittest discover -s experiments/anime10/tests -p 'test_*.py' -v
+          python -B -m unittest discover -s tests -q
+          python -B -m unittest discover -s movie2scene/tests -q
+          node --test docs/production/anime/reference/contract.test.mjs
+      - name: Build original facade and opt-in variants
+        run: |
+          python -B -m movie2scene.weave_facade --object-plan movie2scene/examples/training_lodge.object-plan.json --out-dir workspace/anime10-ci/native
+          python experiments/anime10/prepare.py --scene workspace/anime10-ci/native/facade.html --out workspace/anime10-ci/bundle
+      - name: Native preflight, ID readback and repeat-seek verification
+        run: python experiments/anime10/capture.py --bundle workspace/anime10-ci/bundle --out workspace/anime10-ci/preflight --width 360 --height 640 --preflight
+      - name: Read bounded render approval
+        id: control
+        run: python -c "import json,os; x=json.load(open('experiments/anime10/render-control.json')); open(os.environ['GITHUB_OUTPUT'],'a').write('full='+str(x['render_full']).lower()+'\n')"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: anime10-preflight-${{ github.run_id }}
+          path: |
+            workspace/anime10-ci/preflight/
+            workspace/anime10-ci/commit.txt
+          retention-days: 7
+      - name: Render BOTH full 10-second silent videos at 720x1280
+        if: steps.control.outputs.full == 'true'
+        run: python experiments/anime10/capture.py --bundle workspace/anime10-ci/bundle --out workspace/anime10-ci/full
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: anime10-complete-${{ github.run_id }}
+          path: workspace/anime10-ci/
+          retention-days: 7
