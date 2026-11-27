@@ -1,5 +1,5 @@
 {
-  "schema": "image2scene.tb.cloud-preparation/1",
+  "schema": "image2scene.tb.native-ab-preparation/2",
   "base_commit": "9c9ebf7a805240c4f683c3c911efdd596e123d4a",
   "runtime": "custom-webgl2",
   "feature_flags": {
@@ -25,12 +25,51 @@
     "unit_test_fixtures": "synthetic_test_not_production_evidence"
   },
   "phases": [
-    {"id": "TB-01", "status": "CPU_ANALYZER_READY_COLLECTOR_PENDING", "next": "Opt-in draw/pass counters and rAF/CPU/GPU timing collector on native renderer; compare fixed camera and quality profile."},
-    {"id": "TB-02", "status": "EXPERIMENTAL_SHADER_GPU_NOT_RUN", "next": "Compile helper in a separate FS_SOLID build; albedo-only ground/stone A/B, same seed and geometry; no normals, wood or PV panels yet."},
-    {"id": "TB-03", "status": "NOT_IMPLEMENTED", "next": "Batch by compatible pipeline/material state; optional multi_draw only after capability detection; preserve IDs, transparency and fallback."},
-    {"id": "TB-04", "status": "NOT_IMPLEMENTED", "next": "Spatial chunk frustum culling/LOD with wind-inflated bounds and separate light-frustum shadow eligibility."},
-    {"id": "TB-05", "status": "NOT_IMPLEMENTED", "next": "Existing optimizer + 8-round Harness + five boards, six-view orbit, 360px/720px/UHD tests and actual target GPU performance; no score-only approval."}
+    {
+      "id": "TB-01",
+      "status": "NATIVE_COLLECTOR_IMPLEMENTED_SOFTWARE_RENDER_EXERCISED_TARGET_GPU_PENDING",
+      "next": "Collect 60 warmup + 300 frames per pass on target Windows GPU; GPU unavailable stays null."
+    },
+    {
+      "id": "TB-02",
+      "status": "NATIVE_ALBEDO_AB_COMPILED_RENDERED_ON_SOFTWARE_BACKEND",
+      "next": "Repeat on Joni HTML when available and real target GPU, inspect ground/stone tiling and controlled orbit; production art review pending."
+    },
+    {
+      "id": "TB-03",
+      "status": "NOT_IMPLEMENTED",
+      "next": "Batch by compatible pipeline/material state; optional multi_draw only after capability detection; preserve IDs, transparency and fallback."
+    },
+    {
+      "id": "TB-04",
+      "status": "NOT_IMPLEMENTED",
+      "next": "Spatial chunk frustum culling/LOD with wind-inflated bounds and separate light-frustum shadow eligibility."
+    },
+    {
+      "id": "TB-05",
+      "status": "NOT_IMPLEMENTED",
+      "next": "Existing optimizer + 8-round Harness + five boards, six-view orbit, 360px/720px/UHD tests and actual target GPU performance; no score-only approval."
+    }
   ],
-  "unchanged": ["main", "production renderer", "P1-P6", "existing schedules", "Weave masters", "character rigs", "source videos", "LEARNED_PATTERNS_LEDGER.json"],
-  "non_claims": ["60 FPS achieved", "GPU compiled", "full repo regression passed", "GLSL math identical at every precision", "full histogram preservation", "BatchedMesh integrated", "slash boost installed"]
+  "unchanged": [
+    "main",
+    "production renderer",
+    "P1-P6",
+    "existing schedules",
+    "Weave masters",
+    "character rigs",
+    "source videos",
+    "LEARNED_PATTERNS_LEDGER.json"
+  ],
+  "non_claims": [
+    "60 FPS achieved",
+    "full histogram preservation",
+    "Joni Village rendered",
+    "BatchedMesh integrated",
+    "slash boost registered",
+    "target GPU performance verified",
+    "production surface fidelity accepted"
+  ],
+  "native_adapter": "prepare_ab.py -> native HTML copies -> run_ab.py",
+  "tested_scene": "training_lodge.object-plan.json; NOT Joni footage"
 }

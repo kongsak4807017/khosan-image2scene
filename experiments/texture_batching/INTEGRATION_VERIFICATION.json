@@ -1,0 +1,99 @@
+{
+  "schema": "image2scene.tb.native-integration-verification/1",
+  "date": "2026-11-27",
+  "implementation_commit": "66f4bf4478b8311b98eabe3cade376c6d6551b84",
+  "status": "NATIVE_COPY_INTEGRATION_IMPLEMENTED_SOFTWARE_SMOKE_VERIFIED_TARGET_VISUAL_PENDING",
+  "tests": {
+    "local_node": {"passed": 45, "failed": 0, "skipped": 0},
+    "local_python_experiment": {"passed": 14, "failed": 0, "skipped": 0},
+    "ci_unit_run_id": 45941783374,
+    "ci_unit_job_id": 140317494971,
+    "ci_unit_result": "success",
+    "ci_node_version": "v24.22.3",
+    "syntax": "node --check + Python AST/py_compile PASS",
+    "ci_root_tests": {"command": "python -B -m unittest discover -s tests -q", "passed": 10, "failed": 0},
+    "ci_movie2scene_tests": {"command": "python -B -m unittest discover -s movie2scene/tests -q", "passed": 40, "failed": 0}
+  },
+  "native_render_witness": {
+    "commit": "f8ef175807f992462b06a5412beed2115cde223a",
+    "run_id": 45941160422,
+    "artifact_id": 15172512162,
+    "artifact_sha256": "f592c28e647a8c0e1dc69a4ab1141eb504c14b0d807fec59a3b7a3b37e19ac74",
+    "scene": "existing authored training_lodge.object-plan.json, NOT Joni footage",
+    "resolution": [360, 640],
+    "pose_indices": [0, 1],
+    "original_instrumented_baseline_pixel_parity": true,
+    "geometry_state_settings_sha_equality": true,
+    "semantic_id_pixel_parity": true,
+    "js_webgl_errors": [],
+    "backend": "Chromium 159.0.8154.6 / ANGLE Vulkan SwiftShader (software)",
+    "gpu_timer": "UNAVAILABLE (null, no CPU substitution)",
+    "draw_calls_each_variant": 16,
+    "pass_draw_calls": {"shadow": 1, "main": 3, "rays": 2, "bloom": 9, "composite": 1},
+    "visually_inspected_saved_board": true,
+    "visual_observation": "Native geometry/framing preserved; surface color variation subtle. No photographic fidelity/tiling improvement claim or 60 FPS approval."
+  },
+  "expanded_ci": {
+    "run_id": 45941783374,
+    "commit": "66f4bf4478b8311b98eabe3cade376c6d6551b84",
+    "executed_views": {"360x640": [0,1,2,3,4,5], "720x1280": [0,1]},
+    "result": "SUCCESS",
+    "native_job_id": 140317566501,
+    "artifact_id": 15173243081,
+    "artifact_sha256": "eac5e36dc544a1c64abb920c095caf657fa6b3d4d10902d1bff0439293609f80",
+    "engineering_gate": "PASS_NATIVE_AB_IDENTITY_AND_SHADER_SMOKE",
+    "js_webgl_errors": [],
+    "visual_board_review": "Reviewed all 6 native views at 360px and 2 at 720px; no observed shape/frame changes between controls; subtle surface variation, not artistic acceptance.",
+    "evidence_hashes": {
+      "evidence360/evidence.json": "29e1e21d2bd185feefd773c0165b5980db84a90f270671e43208d0455ece815d",
+      "evidence360/ab_board.jpg": "b06ad6bc001fed3f3dab9d50c71d5e487d06c3ea7e46d98d3040132370089dd2",
+      "evidence360/harness_handoff.json": "0ffda9746f4b41f61f53bb3e99b029c9b85151a6869884b48334ceec907571a4",
+      "evidence720/evidence.json": "a9d94b22e1aebf41f57c60ff344a7b8565fe9d2a3529df65f5bbf958c0874ff6",
+      "evidence720/ab_board.jpg": "05dd3cdd6cde9431d73efd4bf7e33392db8291483c209a748fb6ebd3202b226a",
+      "evidence720/harness_handoff.json": "74177aa0da710246b39bb12635eca40da628735ad9dd7b452122516060145846"
+    }
+  },
+  "red_green": [
+    "Missing collector/API and comparison modules rejected before implementation.",
+    "Active-frame disjoint test reproduced invalid GPU time 123 instead of null, then fixed and green.",
+    "Semantic ID pass label test failed, then distinct main/id labeling implemented."
+  ],
+  "scope": {
+    "native_template_modified": false,
+    "p1_p6_modified": false,
+    "main_merged": false,
+    "schedules_created": false,
+    "existing_ledger_updated_as_approved": false,
+    "media_uploaded": false,
+    "batching_culling_enabled": false
+  },
+  "open_gates": [
+    "actual Joni source HTML and reference comparison",
+    "target Windows GPU frame timing/300-frame samples",
+    "full eight-round Art Director + independent human surface approval",
+    "temporal orbit/shimmer and UHD QA",
+    "TB03 batching and TB04 culling",
+    "independent code reviewer"
+  ],
+  "limitations": [
+    "Authored albedo tile, not recovered real material.",
+    "Not full histogram-preserving synthesis.",
+    "Fixed-view causal A/B does not run an optimizer that changes camera/geometry.",
+    "Local browser administration block respected; cloud smoke uses GitHub-hosted worker.",
+    "Original VERIFICATION.json refers to prior helper-only commit and is retained as history."
+  ],
+  "files_sha256": {
+    "run_ab.py": "b0e8bd3845f31b37d0a0030ffd2c0e84fc8705fb8c1c42cd51b9f507519e75e2",
+    "tb_core.mjs": "e50bd3e7a826c3c33574a85273cffb87245d5723810c3ca8794e1d73a13a418d",
+    "prepare_ab.py": "e7fd7ccb48d9b8cb6025c343a8b1448cd60a0820930417f7d24a911d897dd6da",
+    "stochastic_albedo.glsl": "3d3d15d4c688692615b658e95289c2cf648f129b0ad612cd39c7d055b8566348",
+    "tb_profiler.mjs": "3d415033562e017f4f0cb0140e4bf304be9a4e6f0c4c4aaceb9b34a181a4b634",
+    "tb_runtime.mjs": "b4ffba6c0eba2722ca60cad78518e354f2a44d7329adb5ed00207cb32ee475a3",
+    "tests/tb_runtime.test.mjs": "09305f200664a187b76a271d894e03345f44a347527b1274645c478f14b2e70e",
+    "tests/tb_profiler_disjoint.test.mjs": "ed8abdf95df5bf0d29809ceecf2d6194bbb65b2f2047f58a146ff130420a1a21",
+    "tests/test_prepare_ab.py": "a0d582686e849fd0eacd9cac563cfd033a670525934bae0724e07494bb95b442",
+    "tests/tb_core.test.mjs": "e74829843e4c226c28576eb547a1cf97cfcad311b99e93c6d5687d053d794a31",
+    "tests/test_run_ab.py": "df974e4551fa20ddce3c46d830d66345e989dc31f8ea7390e8727b9e2c32d3a9",
+    "tests/tb_profiler.test.mjs": "afaa8b3db61b62aa4aaac932fc4de693153739ed349fb1cf1ffb4550a34c18ad"
+  }
+}
