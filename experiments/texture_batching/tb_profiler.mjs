@@ -51,7 +51,13 @@ export function createProfiler(gl, {now=()=>performance.now(), maxFrames=1200, m
     if(!active)return;
     const item=active;active=null;
     item.record.cpu_submit_ms=Math.max(0,now()-item.start);
-    if(item.query) {gl.endQuery(ext.TIME_ELAPSED_EXT);pending.push({query:item.query,record:item.record});}
+    if(item.query) {
+      gl.endQuery(ext.TIME_ELAPSED_EXT);
+      // A disjoint event can be observed while this frame is still active.
+      // Such a query stays invalid even if the disjoint flag later resets.
+      if(item.record.gpu_disjoint) gl.deleteQuery(item.query);
+      else pending.push({query:item.query,record:item.record});
+    }
     if(item.record.frame_interval_ms>0) samples.push(item.record);
   }
   return {

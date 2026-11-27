@@ -107,7 +107,8 @@ def instrument(text,config):
     # Native pass boundaries, not guessed labels from triangle count.
     for n,name in [(1,'shadow'),(2,'main'),(3,'rays'),(4,'bloom'),(5,'composite')]:
         token=f'  // PASS {n}:'
-        text=once(text,token,f"  tbProfiler.setPass('{name}');\n"+token)
+        label="semanticIdPass?'id':'main'" if n==2 else repr(name)
+        text=once(text,token,f"  tbProfiler.setPass({label});\n"+token)
     text=once(text,'function renderFrame() {','function renderFrame() {\n  tbProfiler.beginFrame(tbProfileStamp);\n  try {')
     tail='  gl.bindVertexArray(null);\n}\n\n// ============================================================================\n// 6. HARD-LOCK'
     text=once(text,tail,'  gl.bindVertexArray(null);\n  } finally { tbProfiler.endFrame(); }\n}\n\n// ============================================================================\n// 6. HARD-LOCK')
@@ -125,6 +126,7 @@ def prepare(scene,out_dir,*,resolution=(720,1280),seed=27112026,strength=0.25,sc
     raw=scene.read_bytes();text=raw.decode('utf-8')
     if any(x in text for x in ['__SCENE_JSON__','__POSES_BLOCK__','__CALIB_BLOCK__']):raise ValueError('Build native scene first; template is unexpanded')
     if text.count('<script type="module">')!=1:raise ValueError('Unsupported native module layout')
+    if re.search(r'gl\.TEXTURE7\b',text):raise ValueError('Reserved TB texture unit already used')
     settings={'seed':seed,'strength':strength,'scale':scale,'resolution':list(resolution),'batching':False,'culling':False}
     settings_hash=sha(json.dumps(settings,sort_keys=True,separators=(',',':')).encode())
     source_hash=sha(raw)

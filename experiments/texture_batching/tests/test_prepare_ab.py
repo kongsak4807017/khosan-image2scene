@@ -40,6 +40,11 @@ class PreparationTests(unittest.TestCase):
         out=self.root/'failed'
         with self.assertRaises(ValueError):mod.prepare(self.scene,out)
         self.assertFalse(out.exists())
+    def test_semantic_pass_label_distinct_from_main(self):
+        mod.prepare(self.scene,self.root/'out')
+        s=(self.root/'out/baseline.html').read_text()
+        self.assertIn("tbProfiler.setPass(semanticIdPass?'id':'main')",s)
+
     def test_raw_unexpanded_template_rejected(self):
         self.scene.write_text(TEMPLATE.read_text())
         with self.assertRaises(ValueError):mod.prepare(self.scene,self.root/'bad')
