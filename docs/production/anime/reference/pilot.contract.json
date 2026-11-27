@@ -1,0 +1,19 @@
+{
+  "schema": "khosan.anime-reference/1",
+  "binding_status": "UNBOUND_DESIGN_FIXTURE",
+  "project_id": "anime_training_lodge_v1",
+  "source_revision": "9c9ebf7a805240c4f683c3c911efdd596e123d4a",
+  "seed": 20261127,
+  "coordinates": {"authoring": "weave_cm_zup", "render": "gl_m_yup"},
+  "output": {"width": 1080, "height": 1920, "fps": {"num": 24, "den": 1}, "frame_count": 360},
+  "profile": {"id": "anime_painted_v1", "renderer": "raw_webgl2", "strict": true, "ink_width_px": 1.15, "paint_strength": 0.35, "paint_space": "object"},
+  "material_roles": {"Wood": "painted_environment", "Leaves": "foliage_mass", "Skin": "cel_character", "Sky": "sky_atmosphere", "Energy": "graphic_fx"},
+  "object_roles": {"Door": "hero_prop"},
+  "shots": [
+    {"id": "s01", "start_frame": 0, "end_frame": 72, "camera_id": "Wide_A", "pose_hold": 2},
+    {"id": "s02", "start_frame": 72, "end_frame": 168, "camera_id": "Push_B", "pose_hold": 2},
+    {"id": "s03", "start_frame": 168, "end_frame": 264, "camera_id": "Detail_C", "pose_hold": 1},
+    {"id": "s04", "start_frame": 264, "end_frame": 360, "camera_id": "Reverse_D", "pose_hold": 2}
+  ],
+  "events": [{"id": "door_begin", "frame": 12}, {"id": "door_open", "frame": 240}]
+}

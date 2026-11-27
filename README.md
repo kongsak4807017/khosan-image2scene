@@ -45,3 +45,16 @@ $py = '.\.venv\Scripts\python.exe'
 | `requirements.txt`, `requirements-tested-win-py312.txt` และ `.gitignore` | ติดตั้งซ้ำ อ้างรุ่น dependency และจำกัดไฟล์ที่เข้า Git |
 
 เก็บไฟล์ต้นฉบับของแต่ละงาน รวมถึงเสียง มาสเตอร์ แคช ผล MVS และภาพตรวจฉบับเต็มในพื้นที่สื่อของโครงการ แล้ว Commit ซอร์ส พารามิเตอร์ และไฟล์กำกับที่อ้าง hash ของหลักฐานที่จำเป็น
+
+## Anime Scene Profile V1 — แผนพัฒนาและโค้ดอ้างอิง
+
+[เปิดชุดเอกสารฉบับเต็ม](docs/production/anime/README_TH.md) · [แผนลงมือ ANM-00–ANM-12](docs/superpowers/plans/2026-11-27-anime-scene-profile.md) · [คำสั่งรับช่วงสำหรับ AI Agent](docs/production/anime/07_AGENT_HANDOFF_TH.md) · [ผลตรวจ reference](docs/production/anime/VALIDATION.json)
+
+ชุดวันที่ 27 พฤศจิกายน 2026 ครอบคลุม source audit, architecture, schema/API, raw-WebGL2 render graph, G-buffer/GLSL recipes, deterministic timeline, camera/motion/contact, QA และ pilot storyboard มี CPU reference code พร้อม tests รันได้โดยไม่ติดตั้ง npm dependencies:
+
+~~~bash
+node --test docs/production/anime/reference/contract.test.mjs
+node docs/production/anime/reference/validate.mjs
+~~~
+
+**สถานะ: เอกสาร + tested CPU reference; ยังไม่ได้เปิดใช้ anime renderer ใน production หรือยืนยัน GPU/Native/Visual parity** โหมด realistic และ runtime เดิมไม่ถูกเปลี่ยนจากชุดนี้ เริ่มทำจริงที่ ANM-00 ตามแผน ไม่ถือว่าการมี shader specification เท่ากับ renderer ผ่านตรวจแล้ว

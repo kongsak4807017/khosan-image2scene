@@ -1,0 +1,39 @@
+{
+  "schema": "khosan.anime-documentation-validation/1",
+  "date": "2026-11-27",
+  "scope": "engineering documentation and isolated CPU reference only",
+  "baseline_commit": "9c9ebf7a805240c4f683c3c911efdd596e123d4a",
+  "environment": {"os": "Linux", "node": "22.16.0", "python": "3.13.5", "jsonschema": "4.26.0"},
+  "checks": [
+    {"name": "TDD initial red", "command": "node --test docs/production/anime/reference/contract.test.mjs", "exit_code": 1, "expected_failure": "contract.mjs has not been implemented", "status": "OBSERVED_BEFORE_IMPLEMENTATION"},
+    {"name": "Reference unit tests", "command": "node --test docs/production/anime/reference/contract.test.mjs", "exit_code": 0, "tests": 33, "passed": 33, "failed": 0, "status": "PASS"},
+    {"name": "JavaScript syntax", "files": ["reference/contract.mjs", "reference/contract.test.mjs", "reference/validate.mjs"], "command_pattern": "node --check <file>", "status": "PASS"},
+    {"name": "JSON Schema meta-schema and valid fixture", "method": "jsonschema.Draft202012Validator.check_schema + validate", "status": "PASS"},
+    {"name": "Schema negative cases", "cases": ["wrong schema", "false VERIFIED binding status", "negative seed", "unknown root field"], "rejected": 4, "status": "PASS"},
+    {"name": "CLI valid fixture", "exit_code": 0, "output_status": "REFERENCE_CONTRACT_VALID", "production_ready": false, "renderer_executed": false, "status": "PASS"},
+    {"name": "CLI invalid empty object", "exit_code": 1, "output_status": "INVALID_REFERENCE_CONTRACT", "status": "PASS"}
+  ],
+  "tested_file_sha256": {
+    "reference/contract.mjs": "6bba5e50012d420042d9bf976622a0d60e92ed20b6c15c78fbd4dd1eef1ecfb6",
+    "reference/contract.test.mjs": "03bef6465326fd0577eb0ef1dbca1857364dd1c89f2beb67944b2ee8e71026bc",
+    "reference/contract.schema.json": "99177178284fd8d49bab2c356d2242a077c678ad8185190b3925af68c51da33f",
+    "reference/pilot.contract.json": "1118397c694b84afab04e6d26bfd442f4e0be53063d33dfd4fb74587e3bbf9d5",
+    "reference/validate.mjs": "e1e4836955a65dd61c8235d294211487d0d74277e5bb07d9f14c993d95b12a23"
+  },
+  "not_run": [
+    "complete baseline repository test suites",
+    "production runtime integration tests",
+    "GLSL compile/link or framebuffer tests",
+    "native Windows GPU/UI verification",
+    "native Oriverse adapter or playtest",
+    "rendered pilot / visual acceptance",
+    "audio mux / master export",
+    "independent peer review"
+  ],
+  "blockers": [{"tool": "DevSpace.open_workspace", "result": "account connection failed (400)", "impact": "no access to the owner's native checkout/GPU in this documentation run"}],
+  "production_renderer_changed": false,
+  "dependencies_changed": false,
+  "production_ready": false,
+  "native_parity_verified": false,
+  "note": "This is not a production gate receipt. Reference policy_ready never authenticates evidence files. Use the implementation plan and seven-gate QA before enabling an anime renderer."
+}
