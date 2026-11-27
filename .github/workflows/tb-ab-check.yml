@@ -1,0 +1,36 @@
+name: TB experiment checks
+on:
+  pull_request:
+    paths:
+      - 'experiments/texture_batching/**'
+      - '.github/workflows/tb-ab-check.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: CPU and static tests (not GPU visual acceptance)
+        run: |
+          node --version
+          node --test experiments/texture_batching/tests/*.test.mjs
+          if test -f experiments/texture_batching/tests/test_prepare_ab.py; then
+            python -m unittest discover -s experiments/texture_batching/tests -p 'test_*.py' -v
+          fi
+      - name: Save source identity for reproducibility (no git credentials)
+        if: always()
+        run: |
+          mkdir -p tb-receipt
+          git rev-parse HEAD > tb-receipt/commit.txt
+          git archive --format=zip HEAD > tb-receipt/reviewed-source.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tb-source-${{ github.event.pull_request.head.sha }}
+          path: tb-receipt/
+          retention-days: 3
