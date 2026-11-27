@@ -1,4 +1,4 @@
-name: Image2Scene CITY10 real renderer experiment
+name: Image2Scene CITY10 live preview only
 on:
   pull_request:
     paths:
@@ -11,43 +11,35 @@ concurrency:
   group: city10-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  render:
+  preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Test additive code before renderer integration
+      - name: Test scene and preview clock
         run: |
           python -B -m unittest discover -s experiments/anime_city10/tests -v
-          node --test experiments/anime_city10/tests/clock.test.mjs
-      - name: Install isolated renderer dependencies
+          node --test experiments/anime_city10/tests/*.test.mjs
+      - name: Install isolated browser-check dependencies
         run: |
           python -m pip install -r requirements.txt
           python -m playwright install --with-deps chromium
-          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y ffmpeg; fi
-      - name: Existing repository regression suites
-        run: |
-          python -B -m unittest discover -s tests -q
-          python -B -m unittest discover -s movie2scene/tests -q
-      - name: Build through the actual Image2Scene emitter and template
-        run: python experiments/anime_city10/build.py --output workspace/city10
-      - name: Render 240 genuine 3D frames and verify MP4
-        run: python experiments/anime_city10/render.py --directory workspace/city10 --width 720 --height 1280
-      - name: Check that original engine files are untouched
+      - name: Build live preview through actual Image2Scene emitter
+        run: python experiments/anime_city10/build_preview.py --output workspace/city10-preview
+      - name: Check play, pause, seek, three screenshots and same-geometry A-B
+        run: python experiments/anime_city10/preview_smoke.py --directory workspace/city10-preview
+      - name: Verify no production engine changes or video exports
         if: always()
-        run: git diff --exit-code -- pipeline movie2scene art_director_harness.py
+        run: |
+          git diff --exit-code -- pipeline movie2scene art_director_harness.py
+          test -z "$(find workspace/city10-preview -type f \( -name '*.mp4' -o -name '*.gif' -o -name '*.webm' \) -print)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: Image2Scene-CITY10-${{ github.run_id }}
-          path: |
-            workspace/city10/*.mp4
-            workspace/city10/*.html
-            workspace/city10/*.json
-            workspace/city10/evidence/
-            experiments/anime_city10/
+          name: Image2Scene-CITY10-live-preview-${{ github.run_id }}
+          path: workspace/city10-preview/
           if-no-files-found: warn
           retention-days: 7

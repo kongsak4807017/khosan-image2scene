@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#121019">
+<title>KHOSAN · Image2Scene CITY10 Preview</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+<main>
+<header><div><span class="eyebrow">KHOSAN / IMAGE2SCENE</span><h1>เมืองใต้เงายักษ์ <small>CITY10</small></h1></div><span class="badge">LIVE 3D · 10s</span></header>
+<div id="stage"><iframe id="scene" title="Image2Scene procedural city preview" src="./city10.html?capture=1&amp;clean=1" allow="fullscreen"></iframe><div id="loading" role="status">กำลังสร้างฉาก 3D จากโค้ด…</div></div>
+<section class="controls" aria-label="ควบคุม Preview">
+<div class="transport"><button id="play" disabled>เล่น 10 วินาที</button><button id="restart" disabled aria-label="เริ่มใหม่">เริ่มใหม่</button><output id="time">0.00 / 10.00s</output><button id="fullscreen" aria-label="เต็มหน้าจอ">⛶</button></div>
+<label class="sr-only" for="timeline">เลือกเฟรม 0 ถึง 239</label><input type="range" id="timeline" min="0" max="239" value="0" step="1" disabled>
+<div class="shots"><button data-frame="0" disabled>01 · Skyline</button><button data-frame="72" disabled>02 · Wire pass</button><button data-frame="168" disabled>03 · Armor</button></div>
+<div class="settings"><label for="look">ภาพ <select id="look" disabled><option value="cel">Cel ทดลอง</option><option value="pbr">PBR เดิม</option></select></label><label for="quality">ขนาด <select id="quality"><option value="360">360 × 640</option><option value="540">540 × 960</option><option value="720">720 × 1280</option></select></label></div>
+<p id="status" role="status">กำลังโหลด renderer ของ Image2Scene</p>
+</section>
+<footer>Preview จาก geometry + WebGL2 จริง · ไม่ใช้ GIF/วิดีโอ/ภาพแปะ<br>กล้องเคลื่อน 3 ช็อต หุ่นคงท่า · cel_only_v0 ยังไม่ใช่ Anime Profile V1 เต็มระบบ<br><a href="https://github.com/kongsak4807017/khosan-image2scene/pull/3" target="_blank" rel="noopener noreferrer">ดูโค้ดและผลตรวจใน GitHub ↗</a></footer>
+</main>
+<script type="module" src="./preview.mjs"></script>
+</body>
+</html>
