@@ -18,7 +18,7 @@ function cityHull(b, rings, mat) {
   const rr=rings.map(([x,y,z,w,d])=>contour.map(([u,v])=>[x+u*w,y,z+v*d]));
   for(let k=0;k<rr.length-1;k++)for(let i=0;i<8;i++)
     b.addQuad(rr[k][i],rr[k+1][i],rr[k+1][(i+1)%8],rr[k][(i+1)%8],mat,0,0,0,0,.96,.2);
-  for(const [k,rev] of [[0,true],[rr.length-1,false]]) {
+  for(const [k,rev] of [[0,false],[rr.length-1,true]]) {
     const p=rings[k].slice(0,3);
     for(let i=0;i<8;i++) {
       const a=rr[k][i],c=rr[k][(i+1)%8];
