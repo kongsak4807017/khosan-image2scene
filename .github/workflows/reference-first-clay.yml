@@ -1,0 +1,45 @@
+name: Reference-first RF01 clay preview
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/reference_first/**'
+      - '.github/workflows/reference-first-clay.yml'
+permissions:
+  contents: read
+jobs:
+  cpu-clay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install isolated CPU review dependencies
+        run: |
+          python -m pip install -r requirements.txt numba
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Tests and renderer build
+        run: |
+          python -B -m unittest discover -s tests -q
+          python -B -m unittest discover -s movie2scene/tests -q
+          python -m unittest discover -s experiments/reference_first -p 'test_*.py' -v
+          python experiments/reference_first/build_reference_first.py
+          python experiments/reference_first/export_geometry.py
+      - name: Render actual 240-frame CPU geometry preview
+        run: |
+          python experiments/reference_first/render_cpu.py --movie
+          git rev-parse HEAD > experiments/reference_first/qa/ci_commit.txt
+          python -m pip freeze > experiments/reference_first/qa/ci_packages.txt
+          node --version > experiments/reference_first/qa/ci_node.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rf01-cpu-clay-${{ github.run_id }}
+          path: |
+            experiments/reference_first/output/reference_first_clay_10s.mp4
+            experiments/reference_first/output/reference_first.html
+            experiments/reference_first/qa/
+            experiments/reference_first/reference_scene.json
+          retention-days: 7
