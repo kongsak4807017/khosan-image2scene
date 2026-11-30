@@ -1,0 +1,115 @@
+{
+  "schema": "khosan.harness-review-cases/1",
+  "fixture_only": true,
+  "production_release_allowed": false,
+  "visual_quality_verified": false,
+  "controls": [
+    {
+      "id": "C01",
+      "name": "Nominal metadata fixture",
+      "actual": {
+        "schema": "khosan.shadow-assessment/0.1-draft",
+        "status": "READY_FOR_HOST_REVIEW",
+        "reasons": [],
+        "checks": [
+          "framing/detail receipts cover frame 0",
+          "all seven legacy gate statuses retained; canonical wrapper needs a trusted native importer",
+          "declared separate visual review bound to the current capture and required evidence"
+        ],
+        "release_allowed": false,
+        "visual_quality_verified": false,
+        "boundary": "Metadata/evidence-consistency checks only. Trusted native capture, authenticated review and production integration remain external."
+      },
+      "matched": true
+    },
+    {
+      "id": "C02",
+      "name": "Stale outer identity",
+      "actual": {
+        "schema": "khosan.shadow-assessment/0.1-draft",
+        "status": "STALE",
+        "reasons": [
+          "CONTRACT_OR_BUILD_FINGERPRINT_CHANGED"
+        ],
+        "checks": [],
+        "release_allowed": false,
+        "visual_quality_verified": false,
+        "boundary": "Metadata/evidence-consistency checks only. Trusted native capture, authenticated review and production integration remain external."
+      },
+      "matched": true
+    },
+    {
+      "id": "C03",
+      "name": "Explicit fixture rejected",
+      "actual": {
+        "schema": "khosan.shadow-assessment/0.1-draft",
+        "status": "BLOCKED",
+        "reasons": [
+          "FIXTURE_OR_NON_NATIVE_EVIDENCE"
+        ],
+        "checks": [],
+        "release_allowed": false,
+        "visual_quality_verified": false,
+        "boundary": "Metadata/evidence-consistency checks only. Trusted native capture, authenticated review and production integration remain external."
+      },
+      "matched": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "HN-R01",
+      "priority": "P1",
+      "name": "Probe job binding is not enforced",
+      "expected": "Reject contradictory or absent per-probe job/frame binding before host readiness",
+      "actual": {
+        "schema": "khosan.shadow-assessment/0.1-draft",
+        "status": "READY_FOR_HOST_REVIEW",
+        "reasons": [],
+        "checks": [
+          "framing/detail receipts cover frame 0",
+          "all seven legacy gate statuses retained; canonical wrapper needs a trusted native importer",
+          "declared separate visual review bound to the current capture and required evidence"
+        ],
+        "release_allowed": false,
+        "visual_quality_verified": false,
+        "boundary": "Metadata/evidence-consistency checks only. Trusted native capture, authenticated review and production integration remain external."
+      },
+      "safety_expectation_met": false,
+      "qualification": "job_key is a proposed field ignored by v0.1; this is a missing binding contract, not a broken implementation of an existing field"
+    },
+    {
+      "id": "HN-R02",
+      "priority": "P1",
+      "name": "Retest job need not exist",
+      "expected": "Return allowed=false when a retest job is not in the trusted affected-job plan",
+      "actual": {
+        "allowed": true,
+        "reasons": []
+      },
+      "safety_expectation_met": false
+    },
+    {
+      "id": "HN-R03",
+      "priority": "P1",
+      "name": "Override target can leave authorized scope",
+      "expected": "Return allowed=false for an override target outside allowed_targets without a host-verified exception",
+      "actual": {
+        "allowed": true,
+        "reasons": []
+      },
+      "safety_expectation_met": false
+    },
+    {
+      "id": "HN-R04",
+      "priority": "P2",
+      "name": "Malformed list throws instead of returning a denial",
+      "expected": "Return allowed=false with reasons for invalid list input, without throwing",
+      "actual": {
+        "threw": true,
+        "error_name": "TypeError",
+        "error_message": "p?.files?.some is not a function"
+      },
+      "safety_expectation_met": false
+    }
+  ]
+}

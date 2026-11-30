@@ -1,0 +1,59 @@
+{
+  "schema": "khosan.review-source-manifest/1",
+  "review_date": "2026-11-30",
+  "archive_name": "KHOSAN_Harness_Next_Draft_2026-11-30.zip",
+  "archive_sha256": "cd2b4c6b93d10eb1339f66dfdbfafe7a958e2292d6377e41fc7f0aa465f09876",
+  "destination_repository": "kongsak4807017/khosan-image2scene",
+  "repository_base_commit": "24056760315c87ee69828550ca5e9d95137caad1",
+  "reviewer_kind": "AI self-review; not an independent reviewer or human approval",
+  "runtime": {
+    "node": "v22.16.0",
+    "platform": "Linux"
+  },
+  "baseline": {
+    "exit_code": 0,
+    "test_count": 75,
+    "passed": 75,
+    "failed": 0,
+    "log": "verification/baseline-tests.tap.gz",
+    "scope": "Full 44-file attached draft, extracted unchanged; full original tests are in that archive, not in this focused source snapshot."
+  },
+  "snapshot": [
+    {
+      "path": "source/agent-policy.mjs",
+      "original_path": "src/agent-policy.mjs",
+      "sha256": "8553d15c5ee972f937c666ea452b0a78cf3b05f7ef8adc33499a90644e2b6dc6"
+    },
+    {
+      "path": "source/contract.mjs",
+      "original_path": "src/contract.mjs",
+      "sha256": "cea2e525605015b6674093c44aa29e8ebf8c7b98e3e69eb39d454ddf9a21e223"
+    },
+    {
+      "path": "source/evidence.mjs",
+      "original_path": "src/evidence.mjs",
+      "sha256": "77db8736857a7911800726b1040596e93b6d1261859f4385ca543c686ce5a3ec"
+    },
+    {
+      "path": "source/framing.mjs",
+      "original_path": "src/framing.mjs",
+      "sha256": "994d3381730c5bffada97ca9ac3022901f0df182f25d117c4b78144a40a756bc"
+    },
+    {
+      "path": "source/gates.mjs",
+      "original_path": "src/gates.mjs",
+      "sha256": "1c30825caea17b35d97d10a18275d987d7a2cd00c4fad0c8699d345cab9f722d"
+    },
+    {
+      "path": "source/hash.mjs",
+      "original_path": "src/hash.mjs",
+      "sha256": "d31bc9a32ca2d31c482efe42b9a46a07c736a5d78a6dc2bd6f9f4a7be8cdcb80"
+    },
+    {
+      "path": "source/look.mjs",
+      "original_path": "src/look.mjs",
+      "sha256": "4ecb2611beb4bb97d62aaf925840b0864bf98399f61234ed55efa69f2cb6fec3"
+    }
+  ],
+  "original_archive_file_count": 44
+}
