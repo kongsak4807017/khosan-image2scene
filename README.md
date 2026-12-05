@@ -1,5 +1,7 @@
 # KHOSAN Image2Scene
 
+[ทักษะรับทรงจาก image-to-sculpt](.agents/skills/image-to-sculpt-bridge/SKILL.md) · [ความสามารถ วิธีใช้ และสถานะ Image2Scene](docs/IMAGE2SCENE_CAPABILITIES_TH.md)
+
 ชุดตั้งต้นสำหรับสร้าง location แบบ **Procedural 3D จาก Oriverse Weave** บนเครื่องใหม่ เริ่มจากฉากตัวอย่างที่ระบุมิติไว้ใน object plan แล้ว build เป็น `.weave.json`, `.weave` และ WebGL2 preview ที่ใช้ geometry เดียวกัน
 
 [แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
