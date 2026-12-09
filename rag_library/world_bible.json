@@ -1,0 +1,231 @@
+{
+  "schema": "image2scene.world-bible/1",
+  "authority": "designed starting archetypes",
+  "biomes": {
+    "MontaneWoodland": {
+      "terrain": [
+        "Slope",
+        "Ridge",
+        "Valley"
+      ],
+      "seasons": {
+        "Wet": [
+          "Overcast",
+          "Rain",
+          "Storm"
+        ],
+        "Dry": [
+          "Clear",
+          "Overcast"
+        ]
+      },
+      "site_checks": [
+        "Keep the shelter foundation on a stable contour.",
+        "Trace roof runoff away from the walking surface.",
+        "Reserve taller windbreaks outside camera and actor paths."
+      ],
+      "recipe_hints": [
+        "site.contoured_terrain",
+        "biome.clustered_pines",
+        "site.flagstone_walk"
+      ]
+    },
+    "RiverLowland": {
+      "terrain": [
+        "Floodplain",
+        "Terrace",
+        "Bank"
+      ],
+      "seasons": {
+        "Wet": [
+          "Overcast",
+          "Rain",
+          "Storm"
+        ],
+        "Dry": [
+          "Clear",
+          "Overcast"
+        ]
+      },
+      "site_checks": [
+        "Put the low water and flood levels in the blueprint.",
+        "Place roots and sediment with water level and flow.",
+        "Keep footings above the designed drainage line."
+      ],
+      "recipe_hints": [
+        "site.contoured_terrain",
+        "prop.stone_basin"
+      ]
+    },
+    "DryPlateau": {
+      "terrain": [
+        "Plateau",
+        "Ridge",
+        "Gully"
+      ],
+      "seasons": {
+        "Dry": [
+          "Clear",
+          "Overcast"
+        ],
+        "Wet": [
+          "Overcast",
+          "Rain",
+          "Storm"
+        ]
+      },
+      "site_checks": [
+        "Expose rock strata and eroded drainage channels.",
+        "Concentrate vegetation where designed soil and retained water can support it.",
+        "Reserve dust under dry conditions and track when it becomes damp."
+      ],
+      "recipe_hints": [
+        "site.contoured_terrain",
+        "arch.stone_arcade"
+      ]
+    }
+  },
+  "materials": {
+    "WeatheredTimber": {
+      "optical_model": "opaque_dielectric",
+      "roughness_range": [
+        0.35,
+        0.92
+      ],
+      "ior": 1.47,
+      "transmission": 0,
+      "context_fields": [
+        "albedo_linear",
+        "roughness",
+        "metallic"
+      ],
+      "target_support": "webgl2_opaque",
+      "surface_rules": [
+        "Use different along-grain and cross-grain scales.",
+        "Darken exposed areas with wetting and retain roughness variation."
+      ],
+      "physical_roles": [
+        "rigid",
+        "grain_direction",
+        "wet_response"
+      ]
+    },
+    "MineralStone": {
+      "optical_model": "opaque_dielectric",
+      "roughness_range": [
+        0.38,
+        0.95
+      ],
+      "ior": 1.51,
+      "transmission": 0,
+      "context_fields": [
+        "albedo_linear",
+        "roughness",
+        "metallic"
+      ],
+      "target_support": "webgl2_opaque",
+      "surface_rules": [
+        "Choose polished faces and worn joints by location.",
+        "Let water follow channels and pockets described by the shape."
+      ],
+      "physical_roles": [
+        "rigid",
+        "erosion",
+        "wet_response"
+      ]
+    },
+    "CeramicGlaze": {
+      "optical_model": "coated_dielectric",
+      "roughness_range": [
+        0.13,
+        0.5
+      ],
+      "ior": 1.5,
+      "transmission": 0,
+      "context_fields": [
+        "albedo_linear",
+        "roughness",
+        "metallic"
+      ],
+      "target_support": "webgl2_opaque",
+      "surface_rules": [
+        "Use a distinct glaze and clay body in the recipe.",
+        "Measure specular width separately from diffuse color."
+      ],
+      "physical_roles": [
+        "rigid",
+        "contact_sound"
+      ]
+    },
+    "SurfaceWater": {
+      "optical_model": "dielectric_transmission",
+      "roughness_range": [
+        0.01,
+        0.15
+      ],
+      "ior": 1.333,
+      "transmission": 1,
+      "context_fields": [
+        "albedo_linear",
+        "roughness",
+        "metallic"
+      ],
+      "target_support": "webgl2_planar_reflection_and_ripple",
+      "surface_rules": [
+        "Set the surface height in Weave and derive impact points from it.",
+        "Use the project water recipe to tie reflections and ripples to the same surface."
+      ],
+      "physical_roles": [
+        "reflection",
+        "ripple",
+        "water_level"
+      ]
+    },
+    "ClearGlass": {
+      "optical_model": "dielectric_transmission",
+      "roughness_range": [
+        0.01,
+        0.25
+      ],
+      "ior": 1.5,
+      "transmission": 1,
+      "context_fields": [],
+      "target_support": "reference_and_recipe_design",
+      "surface_rules": [
+        "Record thickness, IOR, roughness and absorption.",
+        "Use alpha coverage only for actual cutouts."
+      ],
+      "physical_roles": [
+        "refraction",
+        "reflection",
+        "rigid"
+      ]
+    },
+    "TranslucentFabric": {
+      "optical_model": "diffuse_transmission",
+      "roughness_range": [
+        0.42,
+        0.96
+      ],
+      "ior": 1.47,
+      "transmission": 0.25,
+      "context_fields": [],
+      "target_support": "reference_and_recipe_design",
+      "surface_rules": [
+        "Record weave direction, thickness, layers and attachment sockets.",
+        "Test light passing through the fabric and deformation under motion separately."
+      ],
+      "physical_roles": [
+        "diffuse_scatter",
+        "drape",
+        "wind"
+      ]
+    }
+  },
+  "weather_rules": [
+    "Author the prevailing wind in m/s and the shelter volume in Weave cm.",
+    "Link fog, wetness and rain particles to the same scene revision and timeline.",
+    "For distant sheet lightning calculate the delayed thunder from the emitter and listener positions.",
+    "Inspect tree sway, skylight, water reflections and sound at contrasting times with the same camera."
+  ]
+}

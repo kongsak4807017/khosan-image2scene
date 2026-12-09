@@ -133,33 +133,39 @@
       ]
     },
     {
+      "id": "blueprint",
+      "owner": "production_designer",
+      "scope": "set",
+      "requires": [
+        "story_bible"
+      ],
+      "produces": [
+        "blueprint"
+      ]
+    },
+    {
+      "id": "structure",
+      "owner": "camera_previs",
+      "scope": "set",
+      "requires": [
+        "blueprint"
+      ],
+      "produces": [
+        "structure_package"
+      ]
+    },
+    {
       "id": "reference",
       "owner": "reference_artist",
       "scope": "set",
       "requires": [
         "production_manifest",
-        "story_bible"
-      ],
-      "produces": [
-        "reference_pack"
-      ],
-      "optional_inputs": [
-        {
-          "artifact_id": "blueprint",
-          "revision": "previous"
-        }
-      ]
-    },
-    {
-      "id": "blueprint",
-      "owner": "production_designer",
-      "scope": "set",
-      "requires": [
         "story_bible",
-        "reference_pack"
+        "blueprint",
+        "structure_package"
       ],
       "produces": [
-        "blueprint"
+        "reference_pack"
       ]
     },
     {

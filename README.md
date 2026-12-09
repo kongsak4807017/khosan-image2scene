@@ -1,62 +1,88 @@
 # KHOSAN Image2Scene
 
-[ทักษะรับทรงจาก image-to-sculpt](.agents/skills/image-to-sculpt-bridge/SKILL.md) · [ความสามารถ วิธีใช้ และสถานะ Image2Scene](docs/IMAGE2SCENE_CAPABILITIES_TH.md)
+**Portable procedural scene authoring, evidence-bound production, and AI-agent skills.**
 
-ชุดตั้งต้นสำหรับสร้าง location แบบ **Procedural 3D จาก Oriverse Weave** บนเครื่องใหม่ เริ่มจากฉากตัวอย่างที่ระบุมิติไว้ใน object plan แล้ว build เป็น `.weave.json`, `.weave` และ WebGL2 preview ที่ใช้ geometry เดียวกัน
+This checkout combines the portable Image2Scene core with the previously separate `production/image-assist-world` pipeline. It keeps the newer image-to-sculpt bridge and capability documentation. It is not a promise that a single photograph reveals hidden geometry, that an AI-generated reference is measured ground truth, or that every GPU and external model is already supported.
 
-[แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
+ภาษาไทย: [ติดตั้งบนเครื่องใหม่](docs/PORTABLE_SETUP_TH.md) · [ความสามารถโดยละเอียด](docs/IMAGE2SCENE_CAPABILITIES_TH.md) · [ดัชนีงานพัฒนาและข้อจำกัด](docs/DEVELOPMENT_INDEX.md)
 
-## เริ่มบนเครื่องใหม่
+## Start on a new machine
 
-ใช้ Git, Python 3.12 และ Chrome หรือ Edge ที่เปิด WebGL2 ได้ ผลทดสอบของชุดตั้งต้นใช้ Python 3.12.10 บน Windows และ Chrome คำสั่งด้านล่างรันจาก PowerShell
+Prerequisites: Git or an extracted source ZIP, Python 3.10+ (3.12 is the tested reference), and internet for the first package/browser installation. The repository remains private: use your authorized GitHub login. The initial demo needs no API key, external model, font download, TTS, Blender or Oriverse account.
 
-~~~powershell
+```sh
 git clone https://github.com/kongsak4807017/khosan-image2scene.git
-Set-Location khosan-image2scene
-python -m venv .venv
-$py = '.\.venv\Scripts\python.exe'
-& $py -m pip install -r requirements.txt
-& $py -B -m unittest discover -s movie2scene/tests -q
-& $py -B -m unittest discover -s tests -q
-& $py -B -m movie2scene.weave_facade --object-plan movie2scene/examples/training_lodge.object-plan.json --out-dir workspace/runs/training_lodge
-& $py -B -m movie2scene.verify_weave_facade workspace/runs/training_lodge --browser-channel chrome
-~~~
+cd khosan-image2scene
+python bootstrap.py --install --browser chromium
+python bootstrap.py --demo --serve
+```
 
-ใช้ `--browser-channel msedge` กับ Edge ที่ติดตั้งแล้ว บน macOS/Linux ใช้ `.venv/bin/python` จาก shell ของเครื่องและเลือก browser channel ที่มี บันทึกผลทดสอบของเครื่องก่อนเปิดงานจริง วิธีเลือก channel อ้างตาม [เอกสาร Playwright](https://playwright.dev/python/docs/browsers#google-chrome--microsoft-edge)
+On systems where Python is named `python3`, use that command. Windows users may run `START_IMAGE2SCENE.bat`; macOS/Linux users may run `./start-image2scene.sh`. These launchers install the declared dependencies and start the authored demo. Installation is explicit and can download packages and Chromium. `--dry-run` prints commands without executing them.
 
-เปิด `workspace/runs/training_lodge/facade.html` แล้วใช้ปุ่ม 1–6 เพื่อดูหลายมุมหรือ F เพื่อหมุนสำรวจ ผล `qa/verification.json` ระบุ hash, จุดรับน้ำหนัก, จุดที่เปลี่ยนหลังแก้พารามิเตอร์ และเวลาเฟรมจริง `qa/facade_uhd.jpg` คือภาพตัวอย่าง 3840×2160 จาก scene build นี้ การใช้ native Oriverse ให้เปิด `facade.weave` แล้วตรวจ compile, playtest และภาพจริงจาก editor ตาม [คู่มือ Weave bridge](.agents/skills/art-director-harness/references/oriverse_weave_bridge.md)
+The preview binds only to `127.0.0.1`; stop it with Ctrl+C. Each demo creates a new timestamped output, not an overwrite of a prior master.
 
-ลองแก้ `objects.EntryStair.params.steps` จาก 7 เป็น 8 ในสำเนา `facade.weave.json` แล้ว build ไปอีก run directory ด้วย `--weave-source` เปรียบเทียบ `facade_build.json` ของสองรุ่น หลังแก้รูปขั้นและ collision ของบันไดฉากต้องยังขึ้นถึงระดับชานเดิม
+```sh
+python bootstrap.py --check
+python bootstrap.py --install --browser msedge
+```
 
-## เปิดโปรเจกต์จริง
+`msedge`/`chrome` use a separately installed browser. For an installed-environment diagnostic use `.venv/Scripts/python.exe bootstrap.py --check` on Windows or `.venv/bin/python bootstrap.py --check` on macOS/Linux. A successful diagnostic is not a GPU or human-art approval.
 
-1. อ่าน `AGENTS.md` และทำสำเนา [แบบฟอร์มเปิดกอง](projects/_template/project_brief.md) ไปที่ `projects/<project_id>/project_brief.md` กำหนดเรื่อง สถานที่ รูปแบบภาพ และฉากนำร่อง
-2. ให้ฝ่ายภาพอ้างอิงและเขียนแบบลง `source_id`, hash, สิทธิ์ สเกล และส่วนที่ออกแบบ ตาม [การรับหลักฐานจากวิดีโอ](docs/production/VIDEO_EVIDENCE_TH.md) วิดีโอและเสียงจริงเก็บใน `workspace/inputs/` หรือพื้นที่เก็บสื่อของโปรเจกต์ และใช้ manifest ชี้กลับถึงไฟล์
-3. ทำ blueprint, shot plan และ object plan ให้มี `set_id`, `object_id` และ `shot_id` ที่เชื่อมกัน ใช้ `training_lodge.object-plan.json` ดูรูปแบบสำหรับ recipe อาคาร 6 ประเภทที่ compiler ตัวนี้รองรับ
-4. ให้แต่ละฝ่ายส่ง build และหลักฐานตามสัญญา Harness ไฟล์ JSON เป็นข้อกำหนดลำดับงานและใบส่งต่อ สถานะอัตโนมัติข้ามทั้งกองเป็นงานในแผนพัฒนา
-5. ใช้ภาพจริงจาก target renderer ประกอบการรับงาน โดยเก็บผลคุณภาพ 4K และสมรรถนะ preview แยกตามเครื่องและ profile
+## AI agents: read this first
 
-## สิ่งที่เก็บใน GitHub
+Read [`AGENTS.md`](AGENTS.md), then [the portable router skill](.agents/skills/khosan-image2scene/SKILL.md). Specialist skills include [Art Director Harness](.agents/skills/art-director-harness/SKILL.md) and [Image-to-Sculpt Bridge](.agents/skills/image-to-sculpt-bridge/SKILL.md). `CLAUDE.md` and `GEMINI.md` point to the same repository contract. These are local instructions, not an automatically installed ChatGPT cloud skill or a live MCP connection.
 
-| ส่วน | งานที่ใช้ต่อ |
-|---|---|
-| `AGENTS.md`, `docs/production/` และ `projects/_template/` | เปิดกอง แบ่งความรับผิดชอบ และประเมินคุณภาพซ้ำได้ |
-| `movie2scene/` และ `pipeline/` | สร้าง Weave façade, สำรวจเฟรมต้นทาง, ประเมิน camera/multi-view และสร้างรายงานร่วมกับ Harness |
-| `rag_library/` และ `.agents/skills/art-director-harness/` | สูตร PBR, structure grammar, Weave schema และบทเรียนจากการตรวจ |
-| `tests/`, `movie2scene/tests/` และ object plan ตัวอย่าง | ตรวจ geometry, collider, หน่วย, หลักฐาน, และ regression บนเครื่องใหม่ |
-| `requirements.txt`, `requirements-tested-win-py312.txt` และ `.gitignore` | ติดตั้งซ้ำ อ้างรุ่น dependency และจำกัดไฟล์ที่เข้า Git |
+A useful first instruction to an agent:
 
-เก็บไฟล์ต้นฉบับของแต่ละงาน รวมถึงเสียง มาสเตอร์ แคช ผล MVS และภาพตรวจฉบับเต็มในพื้นที่สื่อของโครงการ แล้ว Commit ซอร์ส พารามิเตอร์ และไฟล์กำกับที่อ้าง hash ของหลักฐานที่จำเป็น
+> Read AGENTS.md and the khosan-image2scene skill. Inspect this checkout and run the environment check. Set up its isolated environment, build Training Lodge without cloud APIs, run CPU tests and the six-view browser verifier, and report exact output paths and failed gates. Preserve original assets and do not grant human approval or publish media.
 
-## Anime Scene Profile V1 — แผนพัฒนาและโค้ดอ้างอิง
+## What is in the canonical package
 
-[เปิดชุดเอกสารฉบับเต็ม](docs/production/anime/README_TH.md) · [แผนลงมือ ANM-00–ANM-12](docs/superpowers/plans/2026-11-27-anime-scene-profile.md) · [คำสั่งรับช่วงสำหรับ AI Agent](docs/production/anime/07_AGENT_HANDOFF_TH.md) · [ผลตรวจ reference](docs/production/anime/VALIDATION.json)
+| Area | Entry point | Actual scope |
+|---|---|---|
+| Procedural scene generation | `pipeline/map_scene_builder.py` | Weave-compatible scene data and editable WebGL2 geometry/materials |
+| Architectural fixture | `movie2scene.weave_facade` | Six objects, six cameras, object/part IDs, support rays and localized parameter edits |
+| Multi-view quality | `art_director_harness.py`, `multi_angle_critic.py` | Source/revision checks, rendered evidence and seven independent gates |
+| Material authoring | `pipeline/material_ir.py`, `material_rag.py` | Portable material descriptions and target-specific emitters; target parity must be tested |
+| Reference-first production | `production/reference_first.py` | Reference bundles bound to fixed source, cameras and geometry |
+| Image Assist/material review | `production/image_assist.py`, `material_review.py` | Review plans, bounded patches, holdout views and scope checks |
+| Asset/RAG/world | `production/asset_library.py`, `world.py` | Provenance, rig/bind contracts, deterministic environment and reusable descriptors |
+| Timeline and output | `production/timeline.py`, `master.py`, `qa.py` | Deterministic shot/action timing, review cuts, picture-lock and media checks |
+| Sculpt intake | `.agents/skills/image-to-sculpt-bridge` | `field.npz` to PLY with explicit axis/scale; not automatic image-fitting proof |
+| Gaussian/SfM preparation | `movie2scene/gaussian_bridge` | Capture/schema/pose/provenance checks and bounded COLMAP planning; not a completed 3DGS training service |
 
-ชุดวันที่ 27 พฤศจิกายน 2026 ครอบคลุม source audit, architecture, schema/API, raw-WebGL2 render graph, G-buffer/GLSL recipes, deterministic timeline, camera/motion/contact, QA และ pilot storyboard มี CPU reference code พร้อม tests รันได้โดยไม่ติดตั้ง npm dependencies:
+## Reproducible examples
 
-~~~bash
-node --test docs/production/anime/reference/contract.test.mjs
-node docs/production/anime/reference/validate.mjs
-~~~
+Activate `.venv` or invoke its Python explicitly for these commands.
 
-**สถานะ: เอกสาร + tested CPU reference; ยังไม่ได้เปิดใช้ anime renderer ใน production หรือยืนยัน GPU/Native/Visual parity** โหมด realistic และ runtime เดิมไม่ถูกเปลี่ยนจากชุดนี้ เริ่มทำจริงที่ ANM-00 ตามแผน ไม่ถือว่าการมี shader specification เท่ากับ renderer ผ่านตรวจแล้ว
+### Training Lodge: offline geometry and six-view QA
+```sh
+python -B -m movie2scene.weave_facade --object-plan movie2scene/examples/training_lodge.object-plan.json --out-dir workspace/runs/training_lodge
+python -B -m movie2scene.verify_weave_facade workspace/runs/training_lodge --browser-channel chromium
+```
+Outputs include `facade.html`, `facade.weave.json`, `facade_build.json`, `qa/six_views.jpg`, object/part-ID images, `qa/facade_uhd.jpg`, and `qa/verification.json`. The QA report deliberately leaves art review open.
+
+### Rain Porch and Sandstone Archive: authored production pilots
+```sh
+python -B -m production plan projects/pilots/rain_porch/project.weave.json
+python -B -m production build projects/pilots/rain_porch/project.weave.json workspace/runs/rain_porch
+python -B -m production build projects/pilots/sandstone_archive/project.weave.json workspace/runs/sandstone_archive
+python -B -m production review workspace/runs/rain_porch --browser-channel chromium
+```
+Read [executable pilot instructions](docs/production/EXECUTABLE_PILOTS_TH.md), [reference-first workflow](docs/production/REFERENCE_FIRST_TH.md), and [Image Assist/world guide](docs/production/IMAGE_ASSIST_WORLD_TH.md). Master rendering requires FFmpeg and the actual picture-lock/review conditions. Neither cloning nor running tests approves a final film.
+
+## Verification
+```sh
+python -B -m unittest discover -s tests -v
+python -B -m unittest discover -s movie2scene/tests -v
+python -B -m unittest discover -s .agents/skills/image-to-sculpt-bridge/tests -v
+```
+[Portable CI](.github/workflows/portable-build.yml) defines Windows/Linux/macOS CPU builds and a Chromium smoke job. A configured matrix is not a passed matrix: inspect the actual Actions run for the commit you use.
+
+[Local verification receipt](docs/releases/2026-12-09-portable-verification.json) records the new Windows checks: 32 core tests, 40 Movie2Scene tests, and a real six-view Edge/WebGL2 run from an isolated source copy. It is not a clean-OS installation test. Historical pilot results remain explicitly historical in their own documents.
+
+## Boundaries
+
+No credentials, original reference photographs, proprietary font files, model weights, Character Studio presets, commercial media or approved episode masters are bundled by default. The original machine's local-only extensions and optional research paths must not be assumed to be canonical; consult the development index. Preserve upstream/per-file licenses. This consolidation does not create a blanket license for third-party content or change repository visibility.
+
+Pure 3D geometry, source identity, rendered appearance, physical motion, audio accuracy and independent human approval are separate requirements. Report them separately.

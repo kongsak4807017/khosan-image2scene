@@ -1,24 +1,33 @@
-# Image2Scene & Oriverse Weave Engineering Rules
+# KHOSAN Image2Scene — repository contract
 
-Strict invariants discovered across `Image2Scene` WebGL2 development, Eric Heitz / CVPR 2025 research integration, and the KHOSAN Oriverse Weave guide (`ORIVERSE_WEAVE_COMMUNICATION_MODELING_GUIDE_TH_20261111.md`).
+Start with `.agents/skills/khosan-image2scene/SKILL.md`, `README.md`, `docs/PORTABLE_SETUP_TH.md`, and `docs/DEVELOPMENT_INDEX.md`. Read the actual files and source-specific instructions before edits. The portable checkout is not the user's Character Studio, Oriverse editor, or KHOSAN channel workspace.
 
-## 1. Pure 3D Rendering & Geometry Guardrails (Zero 2D Fakes)
-- **Zero 2D Photo Overlays**: NEVER embed reference images (`REF_DATA_URIS`, `deltaTex`, residual screen-space photo blending) inside 3D scenes. Scenes must remain 100% continuous when orbiting or flying the camera freely (`camera_motion_continuity = true`).
-- **SurfaceNets + Local-Coordinate Shader Separation**: For multi-material organic SDF meshes (characters, terrain), extract smooth topology with `surfaceNets` and classify sub-materials (hair, skin, clothing zones, ikat hem) inside the fragment shader using smooth **local coordinates (`v_op`)** rather than jagged per-vertex material boundaries.
-- **No Raw Primitive Assemblies**: Use `Mesh.bevelBox` (`min_bevel_radius_cm >= 0.12`), `sweep`, `tube`, `meshLathe`, and GPU-instanced curved geometry (`VS_LEAF` ribbons, `Heitz` square-to-triangle stone scatter) over un-beveled flat boxes.
-- **Eric Heitz PBR & Lighting Stack**: Preserve variance during multi-scale blending (`heitzVP`), separate materials with true albedo/roughness/specular masks, and pair high-res shadows (`tSh`) with volumetric sky occlusion (`tVol`).
+## Source and preservation
+- Preserve approved masters, original narration, character identity, source images and existing runtimes. Work in new output/revision directories.
+- Never assume a local `C:/KHOSAN` installation exists. Derive paths from this checkout and require explicit optional assets.
+- Development branches and historical receipts are not proof that a feature passed on the current machine. Report tested scope and current source fingerprints.
+- No automatic publishing, credential installation, paid API call, model download or replacement of TTS. The owner authorizes each such action separately. `bootstrap --install` is explicit package/browser installation, not permission for other services.
 
-## 2. Oriverse Weave (`.weave` & Mesh DSL) Contract
-- **Do Not Confuse Coordinates/Units**:
-  - **Oriverse Weave / Mesh DSL**: Units in **centimeters (cm)**, **Z-up** (ground on XY), character facing **`+X`**, left **`+Y`**, pivot **`bottom_center`** (`position = (0,0,0)` rests on `Z = 0`), Mesh DSL uses finite `f32`, runtime uses `48.16` fixed-point (no arbitrary recursion).
-  - **WebGL2 (`abyssal-garden` stack)**: Units in **meters (m)**, **Y-up**, ground on XZ. Always apply explicit scale (`× 0.01`) and axis mapping `(x_gl, y_gl, z_gl) = (x_cm * 0.01, z_cm * 0.01, -y_cm * 0.01)` when bridging schemas.
-- **Authoring & State Discipline**:
-  - Separate `DevSpace` (`workspaceId`) from `Oriverse` (`agent` from `list_editors`); writing local files never updates the editor until pushed through approved patch/stage paths and verified against the latest draft/revision.
-  - Syntax of `#mesh` / Mesh DSL (`let`, `var`, `size:`, `;`) is distinct from `#class` event runtime code; call `read_skill(name="weave_coding" | "mesh_dsl")` before guessing undocumented syntax.
-  - **Animation Is Display-Only**: `#clip` / bone retargeting / `SetGroundConform` move visuals only—colliders (`sim_box` / `collision = mesh`) do NOT automatically track bone animation. Verify visual contact separately from physical collision.
-  - **`param` Is Per-Definition**: Changing `#mesh` `param` affects all instances referencing that definition; create distinct `#meshpart` or variant definitions when instances need different sizes simultaneously.
+## Geometry and coordinate invariants
+- Reference photos must not be hidden inside the 3D scene as billboards/residual photo overlays and presented as reconstructed geometry. Require continuous camera travel and multi-view inspection.
+- For organic SDF surfaces, preserve the separation between extracted topology and local-coordinate material classification. Prefer authored bevel/sweep/tube/lathe/curved geometry over a raw primitive proxy for final output.
+- Preserve the existing material, shadow and volumetric paths unless an actual parity comparison justifies a change; never label an unexecuted shader as integrated.
+- Weave/mesh authoring: centimetres, Z-up, XY ground, +X forward, +Y left, bottom-centre pivot. WebGL2: metres, Y-up, XZ ground. Convert once: `(x,y,z) -> (x,z,-y) * 0.01`.
+- Local files are not a live Oriverse edit. A native editor requires its separate connection and supported patch/stage tools.
+- Mesh parameters are per definition; create variants when instances need independent dimensions. Visual bone animation does not prove collider motion or physical contact.
 
-## 3. Verification & Visual Critic Policy
-- **Persistent Art Director Memory**: Load `.agents/skills/art-director-harness/references/LEARNED_PATTERNS_LEDGER.json` before starting new scenes and update verified patterns after completion.
-- **Multi-Metric Pure-3D Fidelity**: Never judge procedural geometry by naive pixel MSE alone; evaluate with **Zero-Padded Multi-Scale LOI Regional CDF** + **Regional Sliced Wasserstein Distance (CVPR 2021)** + **Structural Coherence**, targeting `>= 95–98%` across all viewpoints with `0` JS/WebGL errors.
-- **7-Gate QA Sign-off & Zero Unseen Approval**: Evaluate `Source`, `Shape`, `Surface`, `Motion`, `Interaction`, `Performance`, and `Revision` gates (`Motion` and `Interaction` report `N/A - Static Scene` when no `#clip` or dynamic `physics` exist, and enforce time-strip/collider verification when rigged). `compile` or text-only `playtest` state does NOT verify visual quality without rendered multi-view screenshots.
+## Evidence and approval
+Read `.agents/skills/art-director-harness/references/LEARNED_PATTERNS_LEDGER.json`; append only scoped, verified lessons. Older numerical fidelity targets are goals, not attained benchmark results. A scalar image metric cannot establish perceptual quality or recover unseen geometry.
+
+Keep seven independent gates: Source, Shape, Surface, Motion, Interaction, Performance, Revision. Static Motion/Interaction N/A must be revisited when actors, animation or physics are introduced. A successful compile, unit test, source hash, exported mesh or screenshot is not independent human approval.
+
+Report SOURCE_AVAILABLE, CPU_TESTED, BROWSER_RENDERED, GPU_MEASURED, HUMAN_APPROVED and RELEASE_READY separately. Every GPU/visual claim needs actual rendered evidence at the relevant resolution and revision. Fail closed on missing rights, source, timing, dependency or approval evidence.
+
+## Verification commands
+Use the virtual-environment interpreter after setup:
+```
+python -B -m unittest discover -s tests -v
+python -B -m unittest discover -s movie2scene/tests -v
+python -B -m unittest discover -s .agents/skills/image-to-sculpt-bridge/tests -v
+```
+Run the Training Lodge multi-view browser check and production-specific tests for changed render paths. Do not treat these suites as tests of all external models, Blender rigs or experimental branches.

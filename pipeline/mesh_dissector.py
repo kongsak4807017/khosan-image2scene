@@ -136,24 +136,46 @@ def _compute_vertex_normals(verts: np.ndarray, faces: np.ndarray) -> np.ndarray:
     return norms.astype(np.float32)
 
 
-def load_glb_arrays(path: Path) -> List[SubMesh]:
+def read_gltf_source(path: Path) -> Tuple[Dict[str, Any], bytes, List[Path]]:
+    """Read a binary GLB or locally downloaded glTF with a single geometry buffer."""
     raw = path.read_bytes()
-    if len(raw) < 20 or raw[:4] != b"glTF":
+    if path.suffix.lower()==".gltf":
+        gltf_json = json.loads(raw.decode("utf-8-sig"))
+        buffers = gltf_json.get("buffers",[])
+        if len(buffers)!=1:
+            raise ValueError("External glTF requires one local geometry buffer")
+        uri = Path(buffers[0]["uri"])
+        root = path.resolve().parent
+        buffer = (root/uri).resolve()
+        if uri.is_absolute() or ":" in str(uri) or not buffer.is_relative_to(root):
+            raise ValueError("glTF geometry must be a local relative file")
+        data = buffer.read_bytes()
+        if len(data)!=buffers[0]["byteLength"]:
+            raise ValueError("glTF geometry buffer length differs from the declaration")
+        return gltf_json,data,[buffer]
+    if len(raw)<20 or struct.unpack_from("<4sII",raw)!=(b"glTF",2,len(raw)):
         raise ValueError(f"Not a valid binary GLB 2.0 file: {path}")
     pos = 12
     gltf_json: Optional[Dict[str, Any]] = None
     bin_blob = b""
-    while pos + 8 <= len(raw):
-        chunk_len, chunk_type = struct.unpack_from("<II", raw, pos)
+    while pos+8<=len(raw):
+        chunk_len, chunk_type = struct.unpack_from("<II",raw,pos)
         pos += 8
-        chunk_data = raw[pos : pos + chunk_len]
+        if pos+chunk_len>len(raw):
+            raise ValueError("Truncated GLB chunk")
+        chunk_data = raw[pos:pos+chunk_len]
         pos += chunk_len
-        if chunk_type == 0x4E4F534A:
+        if chunk_type==0x4E4F534A:
             gltf_json = json.loads(chunk_data.decode("utf-8"))
-        elif chunk_type == 0x004E4942:
+        elif chunk_type==0x004E4942:
             bin_blob = chunk_data
-    if gltf_json is None:
-        raise ValueError(f"Missing JSON chunk in GLB: {path}")
+    if gltf_json is None or pos!=len(raw):
+        raise ValueError(f"Missing JSON chunk or invalid GLB length: {path}")
+    return gltf_json,bin_blob,[]
+
+
+def load_glb_arrays(path: Path) -> List[SubMesh]:
+    gltf_json, bin_blob, _ = read_gltf_source(path)
 
     nodes = gltf_json.get("nodes", [])
     meshes = gltf_json.get("meshes", [])
@@ -442,13 +464,13 @@ def load_ply_arrays(path: Path) -> List[SubMesh]:
 
 def load_mesh_arrays(path: Path) -> List[SubMesh]:
     suf = path.suffix.lower()
-    if suf == ".glb":
+    if suf in {".glb",".gltf"}:
         return load_glb_arrays(path)
     if suf == ".obj":
         return load_obj_arrays(path)
     if suf == ".ply":
         return load_ply_arrays(path)
-    raise ValueError(f"Unsupported mesh extension '{path.suffix}' (expected .glb, .obj, or .ply)")
+    raise ValueError(f"Unsupported mesh extension '{path.suffix}' (expected .glb, .gltf, .obj, or .ply)")
 
 
 def _detect_repeating_clusters(verts: np.ndarray, faces: np.ndarray, max_check_verts: int = 12000) -> Dict[str, Any]:

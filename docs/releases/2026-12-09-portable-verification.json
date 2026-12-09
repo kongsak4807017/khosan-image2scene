@@ -1,0 +1,66 @@
+{
+  "schema": "image2scene.portable-verification/1",
+  "date": "2026-12-09",
+  "execution_surface": "DevSpace Windows workspace",
+  "source_baselines": {
+    "main": "eb4326b6efb7f45ee027102e43ef9acf19352bae",
+    "production": "0a87da8f9c8afc0eab2660c8281ae01a35d31a7e"
+  },
+  "new_file_git_blobs": {
+    "bootstrap.py": "a8201831c76826237e06e3acbb47ab9fe063a2e0",
+    "tests/test_portable_bootstrap.py": "ef117123cbdca4ed79dafd288d398d2c63fc72e4",
+    ".agents/skills/khosan-image2scene/SKILL.md": "cd4e8a69e58ce517774d7c3129859ee68d89db1e"
+  },
+  "tests": {
+    "bootstrap_red": {"failures": 10, "reason": "entry point absent before implementation"},
+    "bootstrap_green": {"passed": 10, "failed": 0},
+    "canonical_root": {"passed": 32, "failed": 0},
+    "movie2scene": {"passed": 40, "failed": 0},
+    "isolated_source_copy_root": {"passed": 32, "failed": 0},
+    "isolated_source_copy_movie2scene": {"passed": 40, "failed": 0}
+  },
+  "isolated_copy": {
+    "path_contains_spaces": true,
+    "original_workspace_copied": false,
+    "pythonpath_removed": true,
+    "fresh_operating_system": false,
+    "fresh_dependency_install": false,
+    "python": "3.12.10",
+    "os": "Windows 11",
+    "temporary_proof_directory": "Image2Scene portable proof qhth42qg/demo",
+    "initial_failure": "Two contract tests failed because the isolation copy omitted docs/production; the declared contract directory was added and all 72 tests rerun successfully."
+  },
+  "training_lodge_browser": {
+    "source_sha256": "5bd8c3fcd570a17fd43fb817eba5ee262e45f03d4be6f607006289ab96b26a7f",
+    "verification_json_sha256": "ffc8227215e0fff7b572e52800169a5e4f771b35d343855ee8657e6dab2513f6",
+    "browser": "Microsoft Edge 158.0.4370.61",
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007DD1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "views": 6,
+    "objects": 6,
+    "static_support_probes": 27,
+    "localized_edit_cases": 2,
+    "triangles": 40164,
+    "runtime_errors": 0,
+    "webgl_error": 0,
+    "drawing_buffer": [3840, 2160],
+    "timing_samples": 120,
+    "target_fps": 24,
+    "p95_frame_ms": 34.7,
+    "p95_render_ms": 0.4,
+    "late_interval_ratio": 0.008333333333333333,
+    "uhd_jpeg_sha256": "32ad18312059d0ef3d0c80fee4f4763a9ee4edcfd9b9fa8464045c9ad90b02b0",
+    "performance_gate": "VERIFIED_FOR_THIS_STATIC_POSE_AND_MACHINE",
+    "shape_gate": "REVIEW_REQUIRED",
+    "surface_gate": "REVIEW_REQUIRED",
+    "motion_gate": "N/A_STATIC_SCENE",
+    "interaction_gate": "N/A_STATIC_SCENE_WITH_STATIC_SUPPORT_TESTS"
+  },
+  "limits": [
+    "This summarized receipt is not the raw image bundle and does not grant human visual approval.",
+    "Windows hardware timing does not certify other GPUs or cloud software rendering.",
+    "CI configuration is not CI success; inspect the actual run for the final commit.",
+    "No new full film, TTS, trained model, native Oriverse deployment or approved master is claimed."
+  ],
+  "human_approval": false,
+  "release_ready_media": false
+}

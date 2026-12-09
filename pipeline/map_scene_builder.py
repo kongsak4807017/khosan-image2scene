@@ -1037,6 +1037,12 @@ def emit_standalone_webgl2_html(
         scene_data["weaveFacade"] = weave_facade
         runtime_path = Path(__file__).resolve().parents[1] / "movie2scene" / "_weave_facade_renderer.js"
         facade_runtime = runtime_path.read_text(encoding="utf-8")
+        if weave_facade.get("cinema"):
+            cinematic = runtime_path.parents[1] / "production/_cinematic_runtime.js"
+            facade_runtime += "\n" + cinematic.read_text(encoding="utf-8")
+            if weave_facade["cinema"].get("look_fx"):
+                optical = cinematic.with_name("_reference_look_runtime.js")
+                facade_runtime += "\n" + optical.read_text(encoding="utf-8")
     scene_json = json.dumps(scene_data, separators=(",", ":")).replace("</", "<\\/")
 
     cams = layout.get("cameras", [])

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="570" viewBox="0 0 1040 570">
+<rect width="1040" height="570" fill="#102039"/>
+<g stroke="#89cfe3" fill="none" stroke-width="2">
+<path d="M100 96H530V476H100Z M113 109H502V463H113Z" stroke-width="4"/>
+<path d="M113 109V260 M113 342V463 M135 113H360 M135 459H360"/>
+<path d="M530 230H669V351H530" stroke-dasharray="11 5"/>
+<path d="M418 174H502V277H418Z M440 217A14 14 0 1 0 468 217A14 14 0 1 0 440 217Z M456 255A16 16 0 1 0 488 255A16 16 0 1 0 456 255Z"/>
+<path d="M115 497H503 M115 488V507 M503 488V507" />
+<path d="M716 473V252L984 311V473Z M772 431H943 M735 462H989" />
+<path d="M787 421V473 M866 421V473 M776 427H879 M891 323V424" stroke-dasharray="8 6"/>
+</g><g fill="#dfeefa" font-family="monospace" font-size="16">
+<text x="55" y="51" font-size="26">RAIN PORCH / PLAN + SECTION / CM Z-UP</text>
+<text x="162" y="179">Shelter and open front</text><text x="226" y="521">650 cm deck</text>
+<text x="128" y="310">131 cm passage</text><text x="398" y="156">Worktable</text>
+<text x="547" y="214">+X approach</text><text x="727" y="232">Shed rise 80 cm</text>
+<text x="720" y="510">Deck +18 / table +104</text><text x="828" y="395">drip</text>
+</g></svg>

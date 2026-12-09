@@ -1,0 +1,59 @@
+{
+  "coordinate_system": {
+    "unit": "cm",
+    "up": "+Z",
+    "forward": "+X",
+    "left": "+Y",
+    "pivot": "bottom_center"
+  },
+  "observations": [
+    {
+      "id": "PlanBowl",
+      "source_id": "DesignPlan",
+      "frame": 50,
+      "category": "vessel",
+      "landmark_cm": [
+        102,
+        -110,
+        104
+      ],
+      "uncertainty_cm": 3
+    },
+    {
+      "id": "PlanTable",
+      "source_id": "DesignPlan",
+      "frame": 50,
+      "category": "furniture",
+      "landmark_cm": [
+        88,
+        -76,
+        18
+      ],
+      "uncertainty_cm": 3
+    },
+    {
+      "id": "PlanBasin",
+      "source_id": "DesignPlan",
+      "frame": 92,
+      "category": "vessel",
+      "landmark_cm": [
+        140,
+        -28,
+        104
+      ],
+      "uncertainty_cm": 3
+    },
+    {
+      "id": "PlanUnresolved",
+      "source_id": "DesignPlan",
+      "frame": 92,
+      "category": "vessel",
+      "landmark_cm": [
+        140,
+        120,
+        104
+      ],
+      "uncertainty_cm": 3
+    }
+  ]
+}

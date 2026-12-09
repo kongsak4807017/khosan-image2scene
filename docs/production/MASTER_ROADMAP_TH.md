@@ -4,7 +4,7 @@
 
 **สถาปัตยกรรม** อำนาจเรื่องมิติและตำแหน่งอยู่ใน blueprint และ Weave context อำนาจเรื่องภาพอยู่ใน reference ที่ลงทะเบียน อำนาจเรื่องการแสดงและเวลามาจากบท แผนช็อต และเสียงที่ล็อกแล้ว Scene Master จัดเก็บโลกฐานที่ใช้ซ้ำ แล้วเพิ่ม state ของช็อตเพื่อการจัดแสง การแสดง และ FX
 
-**แผนคุมงาน** ใช้คู่มือกองถ่ายและ Harness 16 ขั้นกำกับอินพุต ผู้รับผิดชอบ ผลส่งต่อ และหลักฐานผ่านงาน [คู่มือกองถ่าย](PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](PRODUCTION_AGENT_DIRECTIONS_TH.md) · [สัญญา Harness](production_harness.contract.json)
+**แผนคุมงาน** ใช้คู่มือกองถ่ายและ Harness 17 ขั้นกำกับอินพุต ผู้รับผิดชอบ ผลส่งต่อ และหลักฐานผ่านงาน [คู่มือกองถ่าย](PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](PRODUCTION_AGENT_DIRECTIONS_TH.md) · [สัญญา Harness](production_harness.contract.json)
 
 ## ระยะ 0 · ย้ายระบบไปเครื่องใหม่
 
@@ -14,6 +14,7 @@
 
 ## ระยะ 1 · ล็อกบริบทและทำตัวรัน Harness
 
+- งานออกแบบสถานที่ใหม่เดินจาก blueprint และกล้องไปสู่ clay view, prompt, ภาพอ้างอิง และการตรวจแสง/ผิวจากเรนเดอร์จริง เมื่อเปลี่ยนมิติหลักหรือกล้องให้ผูก look pack กับแบบรุ่นใหม่ [ขั้นตอนแบบสถาปัตยกรรมก่อน](REFERENCE_FIRST_TH.md)
 - สร้าง `production_manifest`, `reference_pack`, `blueprint`, `shot_plan` และ `object_plan` แบบตรวจชนิดข้อมูลได้ กำหนด ID ต่อสถานที่/วัตถุ/ชิ้นส่วน/ช็อต ให้มิติเป็น cm, Z-up, +X forward, +Y left, bottom_center ตาม Weave และระบุว่าแต่ละค่ามาจากการสังเกต การวัด หรือการออกแบบ
 - พัฒนาตัวรับใบงานจาก [สัญญา Harness](production_harness.contract.json) ให้ตรวจ dependency/hash ก่อนเริ่ม ใช้ job key ระบุ scope, รุ่น input, recipe, tool และ seed เก็บใบตรวจเมื่อ job ทำซ้ำ และแจ้งผลล้าสมัยเฉพาะช็อตหรือวัตถุที่ใช้ข้อมูลเปลี่ยน
 - **เงื่อนไขผ่าน** ใส่ ref hash ผิดหรือเอาแบบคนละรุ่นมาประกอบแล้วระบบหยุดงานส่วนนั้น แก้ช่องประตูหรือเปลี่ยนกล้องหนึ่งช็อตแล้วระบุ downstream ที่ต้องตรวจซ้ำได้ ทีมกำกับอ่าน cut จาก blockout และล็อก style keyframe ก่อนเพิ่มรายละเอียด

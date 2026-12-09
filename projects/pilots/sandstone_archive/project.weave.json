@@ -1,0 +1,827 @@
+{
+  "schema": "image2scene.cinematic-weave/1",
+  "coordinates": {
+    "unit": "cm",
+    "up": "+Z",
+    "forward": "+X",
+    "left": "+Y",
+    "pivot": "bottom_center"
+  },
+  "project_id": "ArchivePilot",
+  "set_id": "SandstoneArchive",
+  "revision": "R03",
+  "seed": 72117,
+  "profile": {
+    "size": [
+      3840,
+      2160
+    ],
+    "preview_size": [
+      1280,
+      720
+    ],
+    "fps": 24,
+    "color": "bt709_sdr"
+  },
+  "sources": {
+    "DesignPlan": {
+      "authority": "designed",
+      "permission": "OWNED",
+      "path": "blueprint.svg",
+      "sha256": "e336d548b4de45a23098881b6ee4ee346ee52eb8b524c1259ac7d31b6883a91d",
+      "note": "Designed metric blueprint and camera blocking"
+    },
+    "LookBrief": {
+      "authority": "designed",
+      "permission": "OWNED",
+      "path": "look.md",
+      "sha256": "c1b4ebe6140cf08880570fcab5ae7ad5e46bdfc709eee464879aa01d17e0143e",
+      "note": "Authored reference direction and surface constraints"
+    }
+  },
+  "story": {
+    "look": "Daybreak over a warm sandstone terrace. A stepped threshold leads through a voussoir arch to a small archive bench with a glazed turquoise bowl.",
+    "beats": {
+      "Gateway": "Reveal the sandstone voussoirs and the raised archive threshold.",
+      "Keepsake": "Cross the portal to a turquoise ceramic bowl and aged brass lantern in the alcove."
+    }
+  },
+  "blueprint": {
+    "anchors": {
+      "Terrain": [
+        0,
+        0,
+        0
+      ],
+      "Deck": [
+        -150,
+        0,
+        0
+      ],
+      "Room": [
+        -110,
+        0,
+        31
+      ],
+      "Roof": [
+        -120,
+        0,
+        334
+      ],
+      "Gate": [
+        160,
+        14,
+        31
+      ],
+      "Walk": [
+        209,
+        0,
+        0
+      ],
+      "Table": [
+        -154,
+        -129,
+        31
+      ],
+      "Bowl": [
+        -144,
+        -138,
+        98
+      ],
+      "Lantern": [
+        -189,
+        -117,
+        98
+      ],
+      "FarPines": [
+        -915,
+        83,
+        0
+      ]
+    },
+    "evidence": {
+      "Terrain": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Deck": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Room": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Roof": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Gate": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Walk": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Table": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Bowl": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "Lantern": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      },
+      "FarPines": {
+        "authority": "designed",
+        "source_id": "DesignPlan"
+      }
+    },
+    "extent_cm": [
+      3500,
+      2800,
+      850
+    ],
+    "rooms": {
+      "Shelter": [
+        "Deck",
+        "Room",
+        "Roof",
+        "Table"
+      ],
+      "Approach": [
+        "Terrain",
+        "Walk",
+        "Gate"
+      ]
+    }
+  },
+  "materials": {
+    "Soil": {
+      "slot": 0,
+      "albedo_linear": [
+        0.275,
+        0.16,
+        0.071
+      ],
+      "roughness": 0.96,
+      "metallic": 0
+    },
+    "Wood": {
+      "slot": 1,
+      "albedo_linear": [
+        0.265,
+        0.125,
+        0.064
+      ],
+      "roughness": 0.53,
+      "metallic": 0,
+      "material_uid": "wood.thai_hardwood.weathered",
+      "category": "Timber/Wood"
+    },
+    "Wall": {
+      "slot": 2,
+      "albedo_linear": [
+        0.275,
+        0.173,
+        0.089
+      ],
+      "roughness": 0.86,
+      "metallic": 0
+    },
+    "RoofMetal": {
+      "slot": 4,
+      "albedo_linear": [
+        0.18,
+        0.083,
+        0.052
+      ],
+      "roughness": 0.66,
+      "metallic": 0.06
+    },
+    "DarkTrim": {
+      "slot": 5,
+      "albedo_linear": [
+        0.036,
+        0.052,
+        0.052
+      ],
+      "roughness": 0.38,
+      "metallic": 0.42
+    },
+    "Stone": {
+      "slot": 6,
+      "albedo_linear": [
+        0.48,
+        0.29,
+        0.137
+      ],
+      "roughness": 0.84,
+      "metallic": 0
+    },
+    "Foot": {
+      "slot": 7,
+      "albedo_linear": [
+        0.63,
+        0.44,
+        0.237
+      ],
+      "roughness": 0.77,
+      "metallic": 0
+    },
+    "TableTop": {
+      "slot": 8,
+      "albedo_linear": [
+        0.31,
+        0.154,
+        0.068
+      ],
+      "roughness": 0.43,
+      "metallic": 0
+    },
+    "Bark": {
+      "slot": 9,
+      "albedo_linear": [
+        0.082,
+        0.051,
+        0.03
+      ],
+      "roughness": 0.89,
+      "metallic": 0
+    },
+    "Bronze": {
+      "slot": 10,
+      "albedo_linear": [
+        0.158,
+        0.085,
+        0.036
+      ],
+      "roughness": 0.33,
+      "metallic": 0.74
+    },
+    "BowlClay": {
+      "slot": 11,
+      "albedo_linear": [
+        0.21,
+        0.37,
+        0.356
+      ],
+      "roughness": 0.33,
+      "metallic": 0
+    },
+    "BowlRim": {
+      "slot": 12,
+      "albedo_linear": [
+        0.079,
+        0.151,
+        0.147
+      ],
+      "roughness": 0.26,
+      "metallic": 0
+    },
+    "Pine": {
+      "slot": 15,
+      "albedo_linear": [
+        0.136,
+        0.192,
+        0.112
+      ],
+      "roughness": 0.88,
+      "metallic": 0
+    },
+    "PineYoung": {
+      "slot": 16,
+      "albedo_linear": [
+        0.22,
+        0.233,
+        0.1
+      ],
+      "roughness": 0.88,
+      "metallic": 0
+    },
+    "LampGlass": {
+      "slot": 18,
+      "albedo_linear": [
+        0.94,
+        0.49,
+        0.13
+      ],
+      "roughness": 0.26,
+      "metallic": 0
+    },
+    "RockRidge": {
+      "slot": 20,
+      "albedo_linear": [
+        0.357,
+        0.239,
+        0.127
+      ],
+      "roughness": 0.87,
+      "metallic": 0
+    },
+    "DeckTrim": {
+      "slot": 22,
+      "albedo_linear": [
+        0.22,
+        0.119,
+        0.055
+      ],
+      "roughness": 0.78,
+      "metallic": 0
+    }
+  },
+  "objects": {
+    "Terrain": {
+      "anchor_id": "Terrain",
+      "recipe_id": "site.contoured_terrain",
+      "category": "terrain",
+      "params": {
+        "width": 3500,
+        "depth": 2800,
+        "relief": 310
+      },
+      "materials": {
+        "soil": "Soil",
+        "ridge": "RockRidge"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Deck": {
+      "anchor_id": "Deck",
+      "recipe_id": "arch.plank_deck",
+      "category": "structure",
+      "params": {
+        "width": 670,
+        "depth": 620,
+        "height": 31,
+        "entry_width": 248
+      },
+      "materials": {
+        "foot": "Foot",
+        "board": "Stone",
+        "trim": "DeckTrim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Room": {
+      "anchor_id": "Room",
+      "recipe_id": "arch.framed_room",
+      "category": "structure",
+      "params": {
+        "depth": 570,
+        "width": 540,
+        "front_height": 255,
+        "rear_height": 327,
+        "doorway": 149
+      },
+      "materials": {
+        "foot": "Foot",
+        "beam": "Wood",
+        "trim": "DarkTrim",
+        "wall": "Wall"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Roof": {
+      "anchor_id": "Roof",
+      "recipe_id": "arch.standing_seam_shed",
+      "category": "structure",
+      "params": {
+        "run": 700,
+        "width": 628,
+        "rise": 79
+      },
+      "materials": {
+        "wood": "Wood",
+        "tile": "RoofMetal",
+        "trim": "DarkTrim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Gate": {
+      "anchor_id": "Gate",
+      "recipe_id": "arch.stone_arcade",
+      "category": "structure",
+      "params": {
+        "radius": 102,
+        "spring": 124,
+        "depth": 36,
+        "trim": 28
+      },
+      "materials": {
+        "stone": "Stone",
+        "trim": "Foot"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Walk": {
+      "anchor_id": "Walk",
+      "recipe_id": "site.flagstone_walk",
+      "category": "terrain",
+      "params": {
+        "length": 590,
+        "width": 241,
+        "bend": 83
+      },
+      "materials": {
+        "stone": "Stone",
+        "edge": "Foot"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Table": {
+      "anchor_id": "Table",
+      "recipe_id": "prop.trestle_table",
+      "category": "furniture",
+      "params": {
+        "width": 99,
+        "depth": 135,
+        "height": 67
+      },
+      "materials": {
+        "top": "TableTop",
+        "wood": "Wood",
+        "metal": "Bronze"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Bowl": {
+      "anchor_id": "Bowl",
+      "recipe_id": "prop.ceramic_bowl",
+      "category": "vessel",
+      "params": {
+        "radius": 21,
+        "height": 13
+      },
+      "materials": {
+        "ceramic": "BowlClay",
+        "rim": "BowlRim"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "Lantern": {
+      "anchor_id": "Lantern",
+      "recipe_id": "prop.caged_lantern",
+      "category": "fixture",
+      "params": {
+        "radius": 10,
+        "height": 37
+      },
+      "materials": {
+        "metal": "Bronze",
+        "light": "LampGlass"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    },
+    "FarPines": {
+      "anchor_id": "FarPines",
+      "recipe_id": "biome.clustered_pines",
+      "category": "vegetation",
+      "params": {
+        "count": 14,
+        "area_x": 235,
+        "area_y": 2450,
+        "height": 388
+      },
+      "materials": {
+        "bark": "Bark",
+        "leaf": "Pine",
+        "young": "PineYoung"
+      },
+      "evidence": {
+        "identity": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "geometry": {
+          "authority": "designed",
+          "source_id": "DesignPlan"
+        },
+        "material": {
+          "authority": "designed",
+          "source_id": "LookBrief"
+        }
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "S010",
+      "beat_id": "Gateway",
+      "start_frame": 0,
+      "frame_count": 36,
+      "eye_from_cm": [
+        818,
+        537,
+        282
+      ],
+      "eye_to_cm": [
+        682,
+        395,
+        248
+      ],
+      "look_from_cm": [
+        -75,
+        -3,
+        151
+      ],
+      "look_to_cm": [
+        -61,
+        -5,
+        143
+      ],
+      "fov_deg": 42,
+      "objects": [
+        "Terrain",
+        "Deck",
+        "Room",
+        "Roof",
+        "Gate",
+        "Walk",
+        "FarPines"
+      ]
+    },
+    {
+      "id": "S020",
+      "beat_id": "Keepsake",
+      "start_frame": 36,
+      "frame_count": 36,
+      "eye_from_cm": [
+        139,
+        -221,
+        196
+      ],
+      "eye_to_cm": [
+        79,
+        -204,
+        157
+      ],
+      "look_from_cm": [
+        -144,
+        -127,
+        120
+      ],
+      "look_to_cm": [
+        -143,
+        -128,
+        116
+      ],
+      "fov_deg": 34,
+      "objects": [
+        "Table",
+        "Room",
+        "Roof",
+        "Bowl",
+        "Lantern",
+        "Gate"
+      ]
+    }
+  ],
+  "review_cameras": {
+    "Gateway": {
+      "eye_cm": [
+        660,
+        460,
+        267
+      ],
+      "look_cm": [
+        -17,
+        12,
+        163
+      ],
+      "fov_deg": 45
+    },
+    "Reverse": {
+      "eye_cm": [
+        -589,
+        -457,
+        247
+      ],
+      "look_cm": [
+        -124,
+        0,
+        152
+      ],
+      "fov_deg": 48
+    },
+    "Threshold": {
+      "eye_cm": [
+        283,
+        44,
+        178
+      ],
+      "look_cm": [
+        -267,
+        3,
+        151
+      ],
+      "fov_deg": 49
+    },
+    "ArchiveTable": {
+      "eye_cm": [
+        111,
+        -226,
+        176
+      ],
+      "look_cm": [
+        -151,
+        -126,
+        117
+      ],
+      "fov_deg": 41
+    }
+  },
+  "lighting": {
+    "sun_azimuth_deg": 39,
+    "sun_elevation_deg": 28,
+    "sun_intensity": 1.04,
+    "sky_top_linear": [
+      0.19,
+      0.34,
+      0.49
+    ],
+    "sky_horizon_linear": [
+      0.62,
+      0.49,
+      0.36
+    ],
+    "fog_density": 0.0085,
+    "exposure": 0.88,
+    "practical": {
+      "object_id": "Lantern",
+      "range_cm": 195,
+      "intensity": 1.55,
+      "color_linear": [
+        1,
+        0.64,
+        0.27
+      ]
+    },
+    "grade": {
+      "exposure": 1.04,
+      "saturation": 0.96,
+      "bloom_strength": 0.065,
+      "vignette_strength": 0.085,
+      "grain_strength": 0.01,
+      "fog_color_linear": [
+        0.44,
+        0.32,
+        0.22
+      ]
+    }
+  },
+  "weather": {
+    "rain_count": 0,
+    "wind_mps": 0,
+    "wetness": 0,
+    "mist": 0.04,
+    "rain_volume_cm": [
+      1680,
+      1600,
+      610
+    ],
+    "rain_center_cm": [
+      0,
+      0,
+      0
+    ],
+    "shelter_box_cm": [
+      [
+        -477,
+        -344,
+        268
+      ],
+      [
+        231,
+        344,
+        376
+      ]
+    ]
+  },
+  "action": {},
+  "sound": {
+    "preset": "dawn",
+    "ambience_gain": 0.23
+  }
+}

@@ -1,0 +1,59 @@
+name: Portable Image2Scene verification
+
+on:
+  push:
+    branches: [main, 'release/**', production/cinematic-pilot, production/reference-first, production/image-assist-world]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install declared dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test portable contracts
+        run: |
+          python -B -m unittest discover -s tests -v
+          python -B -m unittest discover -s movie2scene/tests -v
+          python -B -m unittest discover -s .agents/skills/image-to-sculpt-bridge/tests -v
+      - name: Build offline authored examples
+        run: |
+          python -B -m movie2scene.weave_facade --object-plan movie2scene/examples/training_lodge.object-plan.json --out-dir workspace/ci/training_lodge
+          python -B -m production build projects/pilots/rain_porch/project.weave.json workspace/ci/rain_porch
+          python -B -m production build projects/pilots/sandstone_archive/project.weave.json workspace/ci/sandstone_archive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-build-${{ matrix.os }}
+          path: workspace/ci
+          retention-days: 7
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B -m movie2scene.weave_facade --object-plan movie2scene/examples/training_lodge.object-plan.json --out-dir workspace/ci/training_lodge
+      - run: python -B -m movie2scene.verify_weave_facade workspace/ci/training_lodge --browser-channel chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-smoke-evidence
+          path: workspace/ci/training_lodge
+          retention-days: 7
