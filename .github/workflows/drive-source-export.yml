@@ -1,0 +1,106 @@
+name: Pinned source export for Drive backup
+
+on:
+  push:
+    branches: ['delivery/drive-a0e13d4-20261209']
+    paths: ['.github/workflows/drive-source-export.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drive-source-export-a0e13d4
+  cancel-in-progress: false
+
+jobs:
+  export-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a0e13d4771520b4b14e4bf1d2ad5244660a43776
+          persist-credentials: false
+      - name: Export exact tracked source and verify every blob
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import io
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import zipfile
+
+          revision = 'a0e13d4771520b4b14e4bf1d2ad5244660a43776'
+          expected_tree = '91910c15c800010b7335f937ca3d3d7cdeb63f9c'
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          assert git('rev-parse', 'HEAD').decode().strip() == revision
+          tree = git('rev-parse', 'HEAD^{tree}').decode().strip()
+          assert tree == expected_tree
+          files = {}
+          blocked = []
+          for record in git('ls-tree', '-rz', '--full-tree', 'HEAD').split(b'\0'):
+              if not record:
+                  continue
+              metadata, raw_path = record.split(b'\t', 1)
+              mode, kind, blob = metadata.decode().split()
+              path = raw_path.decode('utf-8')
+              p = pathlib.PurePosixPath(path)
+              if kind != 'blob' or mode not in ('100644', '100755'):
+                  blocked.append(path)
+              if p.suffix.lower() in ('.ttf', '.otf', '.woff', '.woff2', '.ttc', '.pem', '.key', '.p12', '.pfx', '.safetensors', '.ckpt', '.pt', '.pth'):
+                  blocked.append(path)
+              if p.name.lower() in ('.env', 'credentials.json', 'service-account.json') or any(x in p.parts for x in ('.venv', 'node_modules', '__pycache__')):
+                  blocked.append(path)
+              if p.is_absolute() or '..' in p.parts:
+                  blocked.append(path)
+              files[path] = {'git_blob_sha1': blob, 'git_mode': mode}
+          if blocked:
+              raise SystemExit('Source export requires review of excluded paths: ' + ', '.join(sorted(set(blocked))))
+          archive = git('archive', '--format=zip', '--prefix=khosan-image2scene/', 'HEAD')
+          with zipfile.ZipFile(io.BytesIO(archive)) as z:
+              assert z.testzip() is None, 'ZIP CRC validation failed'
+              members = {i.filename[len('khosan-image2scene/'):] for i in z.infolist() if not i.is_dir()}
+              assert members == set(files), 'Archive differs from tracked source tree'
+              for path, entry in files.items():
+                  data = z.read('khosan-image2scene/' + path)
+                  blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+                  assert blob == entry['git_blob_sha1'], path
+                  entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'drive-source-export'
+          out.mkdir()
+          archive_name = 'KHOSAN_Image2Scene_Portable_2026-12-09_a0e13d4.zip'
+          (out / archive_name).write_bytes(archive)
+          digest = hashlib.sha256(archive).hexdigest()
+          manifest = {
+              'schema': 'khosan-source-export/v1',
+              'purpose': 'User-requested private Google Drive backup; source export only',
+              'repository': 'kongsak4807017/khosan-image2scene',
+              'source_commit': revision,
+              'source_tree': tree,
+              'export_workflow_commit': os.environ['GITHUB_SHA'],
+              'workflow_run_id': os.environ['GITHUB_RUN_ID'],
+              'exported_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'archive': {'name': archive_name, 'bytes': len(archive), 'sha256': digest},
+              'verified_tracked_files': len(files),
+              'zip_crc_valid': True,
+              'all_git_blob_hashes_match': True,
+              'runtime_tests_executed_by_this_export': 0,
+              'human_approval_created': False,
+              'limitations': ['Exact canonical commit snapshot only; not all local-only extensions or research branches.', 'Export and byte checks are not software, visual, license or human-approval verification.', 'No dependencies, model weights, fonts, private credentials or episode masters are intentionally added.'],
+              'files': files,
+          }
+          (out / 'SOURCE_EXPORT.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          (out / 'SHA256SUMS.txt').write_text(digest + '  ' + archive_name + '\n', encoding='utf-8')
+          print(json.dumps({'source_commit': revision, 'source_tree': tree, 'verified_files': len(files), 'archive_bytes': len(archive), 'archive_sha256': digest, 'runtime_tests': 0}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-source-a0e13d4-drive
+          path: ${{ runner.temp }}/drive-source-export
+          if-no-files-found: error
+          retention-days: 7
