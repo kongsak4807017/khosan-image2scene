@@ -1,0 +1,52 @@
+{
+  "schema": "image2scene.tb.verification/1",
+  "date": "2026-11-27",
+  "base_commit": "9c9ebf7a805240c4f683c3c911efdd596e123d4a",
+  "status": "CPU_FOUNDATION_VERIFIED_GPU_PENDING",
+  "environment": {
+    "location": "ChatGPT isolated Linux execution sandbox; NOT user Windows or GitHub Actions",
+    "node": "v22.16.0",
+    "platform": "Linux"
+  },
+  "tests": {
+    "command": "node --test experiments/texture_batching/tests/tb_core.test.mjs",
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "syntax_check": "node --check experiments/texture_batching/tb_core.mjs: PASS"
+  },
+  "red_green_evidence": [
+    "Initial import failed with ERR_MODULE_NOT_FOUND before implementation.",
+    "Fresh sparse-array regressions: 24 pass / 2 fail; vector validation fixed; 26/26 pass."
+  ],
+  "checked_scope": [
+    "profile-log validation/aggregation",
+    "CPU triangle and centered blend math",
+    "static GLSL source contract",
+    "default-off configuration"
+  ],
+  "not_verified": [
+    "GPU shader compile/link",
+    "native renderer integration",
+    "visual before/after acceptance",
+    "target-device FPS",
+    "full repository regression",
+    "Windows unpushed source parity",
+    "independent code review"
+  ],
+  "sha256": {
+    "experiments/texture_batching/README_TH.md": "c5a2f592e6010f4166ebe6f5e56525164c7d497a344cceab3852085e91c69760",
+    "experiments/texture_batching/stochastic_albedo.glsl": "3d3d15d4c688692615b658e95289c2cf648f129b0ad612cd39c7d055b8566348",
+    "experiments/texture_batching/tb_core.mjs": "e50bd3e7a826c3c33574a85273cffb87245d5723810c3ca8794e1d73a13a418d",
+    "experiments/texture_batching/tb_plan.json": "91b782b2265c838f8af9a7ca6b58888734830fa1ac51039f58d41b44510ded7e",
+    "experiments/texture_batching/tests/tb_core.test.mjs": "e74829843e4c226c28576eb547a1cf97cfcad311b99e93c6d5687d053d794a31"
+  },
+  "safety": {
+    "main_modified": false,
+    "p1_p6_modified": false,
+    "production_renderer_modified": false,
+    "media_uploaded": false,
+    "new_schedule": false,
+    "auto_merge": false
+  }
+}

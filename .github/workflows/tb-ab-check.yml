@@ -1,0 +1,67 @@
+name: TB experiment checks
+on:
+  pull_request:
+    paths:
+      - 'experiments/texture_batching/**'
+      - '.github/workflows/tb-ab-check.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: CPU and static tests (not GPU visual acceptance)
+        run: |
+          node --version
+          node --test experiments/texture_batching/tests/*.test.mjs
+          python -m unittest discover -s experiments/texture_batching/tests -p 'test_*.py' -v
+      - name: Save source identity for reproducibility (no git credentials)
+        if: always()
+        run: |
+          mkdir -p tb-receipt
+          git rev-parse HEAD > tb-receipt/commit.txt
+          git archive --format=zip HEAD > tb-receipt/reviewed-source.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tb-source-${{ github.event.pull_request.head.sha }}
+          path: tb-receipt/
+          retention-days: 3
+  native-render-smoke:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install isolated test dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          mkdir -p workspace/tb-ci
+          python -m pip freeze > workspace/tb-ci/python-packages.txt
+      - name: Existing repository regression suites
+        run: |
+          python -B -m unittest discover -s tests -q
+          python -B -m unittest discover -s movie2scene/tests -q
+      - name: Build existing authored Training Lodge (not Joni footage)
+        run: python -B -m movie2scene.weave_facade --object-plan movie2scene/examples/training_lodge.object-plan.json --out-dir workspace/tb-ci/native
+      - name: Native 360px six-view and 720px A/B smoke
+        run: |
+          python experiments/texture_batching/prepare_ab.py --scene workspace/tb-ci/native/facade.html --out-dir workspace/tb-ci/bundle360 --width 360 --height 640
+          python experiments/texture_batching/run_ab.py --directory workspace/tb-ci/bundle360 --out-dir workspace/tb-ci/evidence360 --poses 0,1,2,3,4,5 --samples 12 --warmup 3 --software-renderer
+          python experiments/texture_batching/prepare_ab.py --scene workspace/tb-ci/native/facade.html --out-dir workspace/tb-ci/bundle720 --width 720 --height 1280
+          python experiments/texture_batching/run_ab.py --directory workspace/tb-ci/bundle720 --out-dir workspace/tb-ci/evidence720 --poses 0,1 --samples 12 --warmup 3 --software-renderer
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tb-native-smoke-${{ github.event.pull_request.head.sha }}
+          path: workspace/tb-ci/
+          retention-days: 7
