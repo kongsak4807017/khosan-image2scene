@@ -1,0 +1,64 @@
+name: Anime reference intake (o6wtDPVkKqI)
+on:
+  pull_request:
+    paths:
+      - 'experiments/anime_reference_o6wtDPVkKqI/**'
+      - '.github/workflows/anime-reference-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: anime-reference-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify available tools
+        run: |
+          python --version
+          node --version
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Offline tests (synthetic video, not the reference)
+        run: python -B -m unittest discover -s experiments/anime_reference_o6wtDPVkKqI -p 'test_*.py' -v
+      - name: Fetch pinned official downloader and verify checksum
+        run: |
+          curl --fail --location --max-time 40 --retry 0 https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp -o "$RUNNER_TEMP/yt-dlp"
+          echo "e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256  $RUNNER_TEMP/yt-dlp" | sha256sum --check
+          python "$RUNNER_TEMP/yt-dlp" --version
+      - name: Try exact source without login or bypass; sample first 10 seconds
+        env:
+          SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python experiments/anime_reference_o6wtDPVkKqI/probe.py --yt-dlp "$RUNNER_TEMP/yt-dlp" --output workspace/reference-o6wtDPVkKqI
+      - name: Summarize factual result, never infer visual approval
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path=Path('workspace/reference-o6wtDPVkKqI/report.json')
+          if path.exists():
+              data=json.loads(path.read_text())
+              summary={k:data[k] for k in ('status','video_id','source_frames_available','visual_reviewed','anime_rendered','production_ready','errors')}
+          else:
+              summary={'status':'SETUP_OR_TEST_FAILED','source_frames_available':False,'anime_rendered':False}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Reference intake only — not a rendered anime clip\n\n')
+              f.write('```json\n'+json.dumps(summary,ensure_ascii=True,indent=2).replace('`','\\u0060')+'\n```\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reference-o6wtDPVkKqI-${{ github.run_id }}
+          path: workspace/reference-o6wtDPVkKqI/
+          if-no-files-found: warn
+          retention-days: 1

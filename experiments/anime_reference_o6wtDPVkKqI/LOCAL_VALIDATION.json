@@ -1,0 +1,15 @@
+{
+  "scope": "local offline source-intake tests only",
+  "tests": 10,
+  "passed": 10,
+  "failed": 0,
+  "initial_red_observed": true,
+  "synthetic_video_not_reference": true,
+  "source_frames_reviewed": false,
+  "anime_rendered": false,
+  "python": "3.13.5",
+  "sha256": {
+    "experiments/anime_reference_o6wtDPVkKqI/probe.py": "47d05899ae1c9117ddf8b98d29dd4567ae61013a09693f448d78bdff7ff6cf10",
+    "experiments/anime_reference_o6wtDPVkKqI/test_probe.py": "bb6bef393504d50cfa9c998405b00f9d8f4e3a4e99a5bb83fccb70f325239fc7"
+  }
+}
