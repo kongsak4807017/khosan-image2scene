@@ -1,0 +1,18 @@
+{
+  "scope": "new CPU tests only; no full checkout locally",
+  "tests": 13,
+  "passed": 13,
+  "initial_red_observed": true,
+  "renderer_executed_locally": false,
+  "files_sha256": {
+    ".github/workflows/anime-city10.yml": "e4e956ada5cb14c6f68933189dc79020fa520c96d68ee497e17db1ec3a6f4445",
+    "experiments/anime_city10/build.py": "b738438202a3607ac29e0e79aaff1949abc5ae66cd85dc6a6eb6b134468d0630",
+    "experiments/anime_city10/city.js": "4330009d065ef0cca3a53327c704aa6b54b87785bd6cc4b534706e21dbbc4230",
+    "experiments/anime_city10/render.py": "79ab7f93739f958e1bf680726487bd8222f62be09c90ffbfaa66aada04568f3e",
+    "experiments/anime_city10/README_TH.md": "318d8715929792321e17a1bf2c67e43ee0f2e7f37e1b3d12a59b6e640c9e03c3",
+    "experiments/anime_city10/tests/test_render.py": "f35ab0ba5ee70062f54c0184d753ddc2341729f62dc4a6bc770066c97a85cb83",
+    "experiments/anime_city10/tests/clock.test.mjs": "b70f43a998b3ae3dcc6360376c5c46e5fefa2056c347bf0afeb789e2e461703f",
+    "experiments/anime_city10/tests/test_build.py": "099d20438540838ca85cadb7a54d752cb048376512ae9836172a3d14a14f091b"
+  },
+  "cap_normal_red_observed": true
+}

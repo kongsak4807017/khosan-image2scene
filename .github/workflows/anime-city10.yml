@@ -1,0 +1,45 @@
+name: Image2Scene CITY10 live preview only
+on:
+  pull_request:
+    paths:
+      - 'experiments/anime_city10/**'
+      - '.github/workflows/anime-city10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: city10-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Test scene and preview clock
+        run: |
+          python -B -m unittest discover -s experiments/anime_city10/tests -v
+          node --test experiments/anime_city10/tests/*.test.mjs
+      - name: Install isolated browser-check dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Build live preview through actual Image2Scene emitter
+        run: python experiments/anime_city10/build_preview.py --output workspace/city10-preview
+      - name: Check play, pause, seek, three screenshots and same-geometry A-B
+        run: python experiments/anime_city10/preview_smoke.py --directory workspace/city10-preview
+      - name: Verify no production engine changes or video exports
+        if: always()
+        run: |
+          git diff --exit-code -- pipeline movie2scene art_director_harness.py
+          test -z "$(find workspace/city10-preview -type f \( -name '*.mp4' -o -name '*.gif' -o -name '*.webm' \) -print)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Image2Scene-CITY10-live-preview-${{ github.run_id }}
+          path: workspace/city10-preview/
+          if-no-files-found: warn
+          retention-days: 7
