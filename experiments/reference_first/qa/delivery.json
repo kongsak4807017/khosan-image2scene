@@ -1,0 +1,93 @@
+{
+  "target": "CPU_NUMBA_ZBUFFER_CLAY",
+  "native_webgl_verified": false,
+  "reason": "Chromium returned no WebGL2 context; loopback navigation also blocked by administrator. No browser protections disabled.",
+  "source_anchor_s": 120,
+  "source_camera_solved": false,
+  "motion": "AUTHORED_PARALLAX_TEST",
+  "vertices": 26694,
+  "triangles": 48792,
+  "resolution": [1280, 720],
+  "repeat_frame_identical": true,
+  "geometry_before": {
+    "vertices.bin": "e79bb05514bdac2a67772e5c9b51b50dbb4b61a65c8bc1e4ea6bb033aaf6538e",
+    "indices.bin": "455ab9535656d9fb7d3097dbc172c2dc5266841622a6837933f6dc098b23a759"
+  },
+  "all_vertex_values_finite": true,
+  "group_visible_pixels": {
+    "distant_skyline": 151743,
+    "tree_mass_midground": 38433,
+    "ground_below_frame": 7,
+    "left_heavy_chassis": 183482,
+    "left_six_cylinders": 112503,
+    "suspended_equipment_box": 73106,
+    "right_truck_cab": 94715,
+    "right_cargo_and_cover": 154332,
+    "cropped_car_left": 22460,
+    "central_scale_mannequin": 8064
+  },
+  "limitations": [
+    "No native GPU proof",
+    "No shadows/ink/paint/film effects",
+    "Camera and hidden geometry inferred, not physically recovered",
+    "Anonymous silhouette only; no animation or interaction validation",
+    "Near-plane-crossing triangles skipped by CPU diagnostic rasterizer"
+  ],
+  "render_wall_s": 20.994611538999948,
+  "video_sha256": "2ca0d9d12d7216294cb95aa33ee80ba21906dcb1b736e6501a7afd115cd031e3",
+  "geometry_after": {
+    "vertices.bin": "e79bb05514bdac2a67772e5c9b51b50dbb4b61a65c8bc1e4ea6bb033aaf6538e",
+    "indices.bin": "455ab9535656d9fb7d3097dbc172c2dc5266841622a6837933f6dc098b23a759"
+  },
+  "geometry_unchanged": true,
+  "video": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "duration": "10.000000",
+    "nb_frames": "240",
+    "nb_read_frames": "240"
+  },
+  "source": {
+    "drive_id": "1LNxNalcsMtiOS7G_1ZYR9y5LOPXOXqrQ",
+    "sha256": "1540ee85c2fc03b0757ede6286b4bc50bd0e4d2331907930eb54ed724c52d073",
+    "duration_s": 243.8436,
+    "fps": "30000/1001",
+    "anchor": {
+      "request_s": 120,
+      "decoded_frame_index": 3596,
+      "approx_pts_s": 119.98653333333334,
+      "file": "ref_120.0.png",
+      "sha256": "ac46cb8e1033fc9cca1e1ad8d8fe4cf43128a4e397b1a6fc3abc9713c405dac1"
+    }
+  },
+  "review_status": "BLOCKOUT_FOR_REVIEW_NOT_FINAL_ANIME",
+  "shader_blocks_unchanged": 18,
+  "tests": {
+    "new_tests_passed": 8,
+    "root_tests_passed": 10,
+    "movie2scene_discovered": 29,
+    "movie2scene_errors": 1,
+    "blocking_error": "test_gaussian_bridge_r1b: ModuleNotFoundError: av"
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "numpy": "2.3.5",
+    "numba": "0.65.1",
+    "Pillow": "12.3.0",
+    "scipy": "1.17.0",
+    "opencv-python": "4.13.0.92"
+  },
+  "gate_decision": "STOP_BEFORE_ANIME_SHADING: require source-frame composition/geometry review, then material/line/light development.",
+  "visual_review": {
+    "inspected": ["clay_000.png", "clay_119.png", "clay_239.png", "clay_left.png", "clay_right.png"],
+    "findings": [
+      "Major source layout is now present: left cylinders, suspended equipment, right truck, central small figure and cropped car",
+      "Car was initially hidden behind left chassis; depth was corrected and visible pixel coverage measured",
+      "Trees remain simplified mass proxies; vehicle bevels and silhouette refinements still needed",
+      "Projection anchors are fitted constraints, not independent accuracy scores",
+      "No full character reconstruction, effects or source-shot motion recovery claimed"
+    ]
+  }
+}

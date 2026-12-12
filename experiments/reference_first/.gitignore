@@ -1,0 +1,9 @@
+__pycache__/
+output/
+references/
+qa/*.png
+qa/*.jpg
+qa/*.npy
+qa/*.log
+qa/tdd_*.txt
+qa/baseline_*.txt
