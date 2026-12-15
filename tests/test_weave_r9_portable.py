@@ -6,7 +6,8 @@ MSVC/GCC compiler, native GPU, material art quality remain separate gates.
 from __future__ import annotations
 from copy import deepcopy
 from pathlib import Path
-import hashlib,json,unittest
+import hashlib,json,unittest,tempfile
+from unittest.mock import patch
 
 from pipeline.cpp_style_intelligence import CURATED_ROOT,recipe,search
 from pipeline.weave_texture_baker import verify as verify_pbr
@@ -36,6 +37,21 @@ class R9CrossAgentPortableContractTests(unittest.TestCase):
         self.assertEqual(result[0]["number"],627)
         self.assertEqual(result[0]["portable_bounded_index"],True)
         with self.assertRaises(ValueError):recipe(999)
+
+    def test_old_github_material_catalogue_is_explicitly_deferred_not_silently_approved(self):
+        # CI may have an older material RAG index than the original Windows
+        # source. The canonical image-free build still reproduces exact
+        # geometry, but forbids material reauthoring/picture lock.
+        with tempfile.TemporaryDirectory() as temp:
+            target=Path(temp)/"older_index.json"
+            target.write_text('{"materials":{}}',encoding="utf8")
+            with patch("pipeline.weave_portable_source.INDEX_PATH",target):
+                source,proof=load_attested_source()
+            self.assertEqual(source["schema"],"movie2scene.weave-facade/1")
+            self.assertFalse(proof["original_material_catalogue_physically_reverified_here"])
+            self.assertTrue(proof["catalogue_mismatch_blocks_new_material_reauthoring"])
+            self.assertTrue(proof["source_reference_missing_blocks_new_picture_lock"])
+            self.assertFalse(proof["production_master_approved"])
 
     def test_cpp20_precomputed_assets_are_source_bound_without_compiler(self):
         for kind in ("wood","wet_stone","enamel","felt"):
