@@ -1,0 +1,23 @@
+name: Weave R9 fast source guards
+on:
+  pull_request:
+    paths:
+      - "pipeline/weave_curve_uv_r9.py"
+      - "pipeline/weave_r9_cache.py"
+      - "tests/test_weave_r9.py"
+      - "projects/cpp_weave_style_pilot/R9_LIT_FIBRE_DERIVATIVE/r9_fibre_receipt.json"
+      - ".github/workflows/weave-r9-smoke.yml"
+  workflow_dispatch:
+jobs:
+  source-guards:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bounded deterministic source/cache unit tests
+        run: python -B -m unittest discover -s tests -p 'test_weave_r9.py' -v
