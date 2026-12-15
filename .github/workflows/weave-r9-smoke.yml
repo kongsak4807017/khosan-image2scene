@@ -7,6 +7,8 @@ on:
       - "pipeline/weave_r9_cache.py"
       - "qa/weave_r9_release_gate.py"
       - "tests/test_weave_r9*.py"
+      - "tests/test_cpp_style_portable_r9.py"
+      - "research/curated_cpp_styles/**"
       - "qa_runs/CPP_WEAVE_R9_*.json"
       - ".github/workflows/weave-r9-smoke.yml"
   workflow_dispatch:
@@ -25,6 +27,7 @@ jobs:
         run: |
           python -B -m unittest discover -s tests -p 'test_weave_r9.py' -v
           python -B -m unittest discover -s tests -p 'test_weave_r9_release_gate.py' -v
+          python -B -m unittest discover -s tests -p 'test_cpp_style_portable_r9.py' -v
       - name: Machine-readable preproduction gate (must stay DENIED)
         run: |
           python -B -m qa.weave_r9_release_gate > "$RUNNER_TEMP/r9_preproduction_gate.json"
