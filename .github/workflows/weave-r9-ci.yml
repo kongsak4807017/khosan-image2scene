@@ -36,6 +36,8 @@ jobs:
         run: python -m pip install "numpy>=1.26" "Pillow>=10.0"
       - name: Bounded source + real Weave + C++ source root verification
         run: python -B -m tools.weave_r9_harness --mode verify
+      - name: Install CPU-only procedural native emitter dependencies for build
+        run: python -m pip install "opencv-python-headless>=4.8" "scipy>=1.11"
       - name: Agent-sourced immutable build without GPU
         run: >
           python -B -m tools.weave_r9_harness --mode build

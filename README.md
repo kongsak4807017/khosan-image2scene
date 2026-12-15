@@ -5,7 +5,7 @@
 Quick start from this branch (Python 3.12, Node >=18):
 
 ~~~sh
-python -m pip install "numpy>=1.26" "Pillow>=10.0"
+python -m pip install "numpy>=1.26" "Pillow>=10.0" "opencv-python-headless>=4.8" "scipy>=1.11"
 python -B -m tools.weave_r9_harness --mode inspect
 python -B -m tools.weave_r9_harness --mode verify
 python -B -m tools.weave_r9_harness --mode build --run-prefix projects/cpp_weave_style_pilot/R9_REVIEW_001
