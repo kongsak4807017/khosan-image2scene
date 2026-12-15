@@ -28,7 +28,7 @@ python -B -m unittest discover -s tests -p test_weave_r9.py -v
 python -B -m unittest discover -s tests -p test_weave_r9_release_gate.py -v
 python -B -m qa.weave_r9_release_gate
 ```
-Tests on source Windows DevSpace: targeted R9 8/8, R9 quality-gate 8/8, **root Python** previously 164/164 before last 8 quality tests (run full suite again for final total). Github PR fast source guards previously passed; Github-hosted Windows compiler workflow is MANUAL ONLY, not executed/verified yet.
+Latest fresh regression on source Windows DevSpace: R9 source/cache **8/8**, R9 quality-gate **8/8**, portable curated index **4/4**; total Image2Scene root Python suite **176/176 PASS**, Movie2Scene full **60/60 PASS (182.4s)**, P3/P6 Node **14/14 PASS**, Portable Production Contracts **8/8 PASS** = **258 distinct tests**. GitHub PR fast source guard CI for all 20 portable tests PASSED at commit 7cacd9e3bb4f1a7d2b05ff2b218a9c9ca9baa26a (run 49563684088). GitHub-hosted Windows C++ compile workflow is still MANUAL ONLY and has NOT been run, so it has no remote compile success claim.
 
 ## Robust AI agent policy and real needs
 - Agents must inspect `AGENTS.md`, `.agents/skills/art-director-harness/SKILL.md`, learned ledger and `.agents/skills/khosan-weave-material-intelligence/SKILL.md`; read current R9 machine-readable gate; never claim a pixel-delta threshold proves aesthetics or a 120-frame gl.finish timer proves film pacing.
