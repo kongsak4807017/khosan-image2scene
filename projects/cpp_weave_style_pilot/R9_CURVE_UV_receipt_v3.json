@@ -1,0 +1,15 @@
+{
+  "schema": "khosan.weave-curve-uv/1",
+  "source_html_sha256": "12d2b83f189c968406cc58127dc1ed11490555ff861d5e4b895b432952451079",
+  "context_sha256": "2ccb758a1f64e49e0c29386bb3c64a845514da87c1f70cc5afecd14a5dcaef20",
+  "result_html_sha256": "11262b790cd56a015b2749cf3ef61f3dcf0c4c7757904225e84bd9cbcdd6989a",
+  "bound_source_materials": 66,
+  "sweep_projection": "SOURCE_ARCLENGTH_AT_GEOMETRY_BUILD_ONCE",
+  "non_sweep_projection": "ORIGINAL_OBJECT_LOCAL_HEURISTIC",
+  "cage_triplanar": "NOT_IMPLEMENTED_IN_THIS_INCREMENT",
+  "colliders_changed": false,
+  "source_weave_changed": false,
+  "native_master_changed": false,
+  "human_art_review": "NOT_REVIEWED",
+  "native_visual_qa": "NOT_YET_VERIFIED"
+}

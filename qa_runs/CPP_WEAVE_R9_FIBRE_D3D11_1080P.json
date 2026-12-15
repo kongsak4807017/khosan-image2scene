@@ -1,0 +1,68 @@
+{
+  "schema": "khosan.weave-r9-fibre-d3d11-1080p/1",
+  "status": "SCOPED_HARDWARE_TEST_RECORDED",
+  "native_shader_sha256": "cc1a55e89983559bbbc6b9666224f5dad06330a3124e76ab33682c181f83698d",
+  "renderer": {
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007DD1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "gl_error": 0
+  },
+  "hardware_identified": true,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "methods": "performance.now source frame update plus gl.finish; NOT VSync paced video",
+  "measurements": {
+    "full": {
+      "count": 120,
+      "p50_ms": 9.300000011920929,
+      "p95_ms": 10.400000035762787,
+      "worst_ms": 12.800000011920929,
+      "gl_error": 0,
+      "status": {
+        "scope": "WEAVE_CONTEXT_ONLY",
+        "sourceRootSHA": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+        "sunLit": true,
+        "shadowCasting": true,
+        "quality": "full",
+        "visibleRoots": 13121,
+        "shadowRoots": 7216,
+        "casterDraws": 130,
+        "shadowErrors": [],
+        "sourceGeometryModified": false,
+        "sourceCollidersModified": false,
+        "productionApproved": false
+      }
+    },
+    "low": {
+      "count": 120,
+      "p50_ms": 9.399999976158142,
+      "p95_ms": 11.199999988079071,
+      "worst_ms": 16.599999964237213,
+      "gl_error": 0,
+      "status": {
+        "scope": "WEAVE_CONTEXT_ONLY",
+        "sourceRootSHA": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+        "sunLit": true,
+        "shadowCasting": true,
+        "quality": "low",
+        "visibleRoots": 3149,
+        "shadowRoots": 1731,
+        "casterDraws": 260,
+        "shadowErrors": [],
+        "sourceGeometryModified": false,
+        "sourceCollidersModified": false,
+        "productionApproved": false
+      }
+    }
+  },
+  "p95_24fps_budget_per_quality": {
+    "full": true,
+    "low": true
+  },
+  "js_errors": [],
+  "full_7_gate_performance": "NOT_APPROVED",
+  "human_art_review": "NOT_REVIEWED"
+}
