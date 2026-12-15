@@ -1,3 +1,20 @@
+# KHOSAN Weave Context R9 — C++20 Materials, Curved UV, Lit Fibres and Low-Compute Agent Harness
+
+**New Dec 15, 2026 source-bound feature:** KHOSAN Movie2Scene **Weave Context only**. No Oriverse Editor/MCP. Real Pure 3D with 66 source-bound material parts, SWEEP/CAGE arc-length UV, 13,121 C++20 grounded fibre instances with sun shadows, deterministic LOD, and an AI-ready single-command workflow. **Technical pilot; owner Art Director 7 Gates and production picture lock pending.**
+
+Quick start from this branch (Python 3.12, Node >=18):
+
+~~~sh
+python -m pip install "numpy>=1.26" "Pillow>=10.0"
+python -B -m tools.weave_r9_harness --mode inspect
+python -B -m tools.weave_r9_harness --mode verify
+python -B -m tools.weave_r9_harness --mode build --run-prefix projects/cpp_weave_style_pilot/R9_REVIEW_001
+~~~
+
+Optional real Edge QA: `python -B -m tools.weave_r9_harness --mode native-qa --run-prefix projects/cpp_weave_style_pilot/R9_REVIEW_001`. See [R9 Agent Protocol](docs/production/WEAVE_R9_AGENT_PROTOCOL_TH.md), [source checkpoint](qa_runs/WEAVE_R9_CHECKPOINT_20261215.json), [agent skill](.agents/skills/khosan-weave-material-intelligence/SKILL.md). Three compact licensed style recipes replace the 1.3GB upstream study library.
+
+---
+
 # KHOSAN Image2Scene
 
 [ทักษะรับทรงจาก image-to-sculpt](.agents/skills/image-to-sculpt-bridge/SKILL.md) · [ความสามารถ วิธีใช้ และสถานะ Image2Scene](docs/IMAGE2SCENE_CAPABILITIES_TH.md)

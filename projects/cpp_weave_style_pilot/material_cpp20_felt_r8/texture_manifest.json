@@ -1,0 +1,56 @@
+{
+  "schema": "khosan.weave-texture-set/1",
+  "kind": "felt",
+  "size": 128,
+  "seed": 419,
+  "span_m": 0.4,
+  "coordinate_space": "OBJECT_LOCAL_METRES",
+  "maps": {
+    "base_color": {
+      "file": "base_color.png",
+      "sha256": "0203ae111abceaabadb9c91282ab3516532f5bbe425346d8dc606aed12109d60",
+      "color_space": "sRGB",
+      "channels": 3
+    },
+    "roughness": {
+      "file": "roughness.png",
+      "sha256": "3fbd2541417a2436f00b97fa0d3128655be29171e146b7e1ba588bd029a4e7aa",
+      "color_space": "linear",
+      "channels": 1
+    },
+    "metallic": {
+      "file": "metallic.png",
+      "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+      "color_space": "linear",
+      "channels": 1
+    },
+    "normal": {
+      "file": "normal.png",
+      "sha256": "4031c17af1be1223a57101e91990b92095c2687a82bc0ae258c8e63944442270",
+      "color_space": "noncolor_opengl_tangent",
+      "channels": 3
+    },
+    "height": {
+      "file": "height.png",
+      "sha256": "85e670d7b53d110a564841dc0b0cf9e62c8c69caf178cf1482bbd5a663ccbdba",
+      "color_space": "linear",
+      "channels": 1
+    }
+  },
+  "style_recipe_id": 419,
+  "style_reference": "ORIGINAL_CPP20_MATERIAL_KERNEL",
+  "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+  "cpp_kernel_verified_on_windows": true,
+  "cpp_compilation": {
+    "compiler": "MSVC_C++20_BUILD_TOOLS",
+    "compiler_binary": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "compiler_sha256": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+    "compile_diagnostics": "bake_material.cpp\n"
+  },
+  "cpp_source_sha256": {
+    "kernel": "9df70a210a95a73867228624aa66365d2022bd746ac63fe802f38bc6dbe00217",
+    "cli": "69f03a3fe200a09fb61c096200fa502d8391d68ec9fb32f483132b2e3573ad32"
+  },
+  "human_art_approval": "NOT_REVIEWED",
+  "pure_3d_photo_overlays": false
+}

@@ -1,0 +1,69 @@
+name: Weave Context R9 — Portable Source, Curves and Materials
+on:
+  push:
+    branches: [main, 'feature/weave-*']
+    paths:
+      - 'runtime/weave/**'
+      - 'cpp_weave_v2/**'
+      - 'pipeline/weave_*'
+      - 'pipeline/cpp_style_intelligence.py'
+      - 'movie2scene/**'
+      - 'research/curated_cpp_styles/**'
+      - 'projects/cpp_weave_style_pilot/material_cpp20_*/**'
+      - 'projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/**'
+      - 'projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/**'
+      - 'tests/test_weave_*'
+      - 'tools/weave_r9_harness.py'
+      - '.github/workflows/weave-r9-ci.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable-contract:
+    name: Source-locked low-cost Weave R9
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: 'pip' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Python/NumPy and Pillow (no Blender or heavy AI models)
+        run: python -m pip install "numpy>=1.26" "Pillow>=10.0"
+      - name: Bounded source + real Weave + C++ source root verification
+        run: python -B -m tools.weave_r9_harness --mode verify
+      - name: Agent-sourced immutable build without GPU
+        run: >
+          python -B -m tools.weave_r9_harness --mode build
+          --run-prefix projects/cpp_weave_style_pilot/R9_CI_PORTABLE
+      - name: Original Weave Facade focused compatibility
+        run: python -B -m unittest movie2scene.tests.test_weave_facade -q
+
+  msbuild-cpp20:
+    name: Windows MSVC C++20 material smoke
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: 'pip' }
+      - name: Install tiny runtime deps
+        run: python -m pip install "numpy>=1.26" "Pillow>=10.0"
+      - name: Compile original C++20 source with real MSVC and bake 5 maps
+        run: >
+          python -B -m pipeline.weave_cpp_backend --material wood
+          --output workspace/runs/r9-windows-cpp20
+          --size 32 --seed 627 --span-m 0.85
+      - name: Verify genuine MSVC receipt and five SHA-bound maps
+        shell: pwsh
+        run: >
+          python -B -c "from pathlib import Path; from pipeline.weave_texture_baker
+          import verify; d=verify(Path('workspace/runs/r9-windows-cpp20'));
+          assert d['producer']=='KHOSAN_CPP20_COMPILED_CPU_REFERENCE';
+          assert d['cpp_kernel_verified_on_windows'] is True;
+          assert len(d['maps'])==5;
+          print('MSVC20_NATIVE_PBR_SOURCE_SHA_VERIFIED')"

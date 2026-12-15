@@ -1,0 +1,2014 @@
+{
+  "Balcony.curved_deck": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.7381842520553619,
+        0.23804932460188866
+      ]
+    },
+    "planner": {
+      "strategy": "CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "cage",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Balcony.fascia_curve": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "offset": [
+        0.5420752079226077,
+        0.12789807096123695
+      ]
+    },
+    "planner": {
+      "strategy": "SWEEP_ENDPOINT_TANGENT_PLANAR_UNREVIEWED",
+      "source_shape_type": "sweep",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Balcony.rail_3": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0.08029223115269596,
+        0.9967713667720005,
+        0.0
+      ],
+      "v": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "offset": [
+        0.44246479985304177,
+        0.9411539372522384
+      ]
+    },
+    "planner": {
+      "strategy": "SWEEP_ENDPOINT_TANGENT_PLANAR_UNREVIEWED",
+      "source_shape_type": "sweep",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.rail_3": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        -0.8944271909999159,
+        0.0,
+        0.4472135954999579
+      ],
+      "v": [
+        0.4472135954999579,
+        0.0,
+        0.894427190999916
+      ],
+      "offset": [
+        0.2013594307936728,
+        0.31675267219543457
+      ]
+    },
+    "planner": {
+      "strategy": "SWEEP_ENDPOINT_TANGENT_PLANAR_UNREVIEWED",
+      "source_shape_type": "sweep",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.riser_01": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.008982919389382005,
+        0.6552270178217441
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        30.2,
+        204,
+        12.6
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.riser_02": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.4230643592309207,
+        0.737917412770912
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        30.2,
+        204,
+        27.6
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.riser_03": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.611388813238591,
+        0.3542739595286548
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        30.2,
+        204,
+        42.6
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.riser_04": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.9670077622868121,
+        0.3934662458486855
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        30.2,
+        204,
+        57.6
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.riser_05": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.6527940800879151,
+        0.6344729182310402
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        30.2,
+        204,
+        72.6
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.riser_06": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.6104251237120479,
+        0.780564634827897
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        30.2,
+        204,
+        87.6
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.riser_07": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.7470349385403097,
+        0.7858905815519392
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        30.2,
+        204,
+        102.6
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.tread_01": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.3765279655344784,
+        0.7353683277033269
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        31.9,
+        207,
+        2.9
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.tread_02": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.36073566507548094,
+        0.48800852871499956
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        31.9,
+        207,
+        2.9
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.tread_03": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.6899575986899436,
+        0.14916223869659007
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        31.9,
+        207,
+        2.9
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.tread_04": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.31724747037515044,
+        0.9494475044775754
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        31.9,
+        207,
+        2.9
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.tread_05": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.047432203544303775,
+        0.8790119788609445
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        31.9,
+        207,
+        2.9
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.tread_06": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.8242799243889749,
+        0.8288847885560244
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        31.9,
+        207,
+        2.9
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "EntryStair.tread_07": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.5693434537388384,
+        0.18055980768986046
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        31.9,
+        207,
+        2.9
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.back_wall_1": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.08642064267769456,
+        0.49378989404067397
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        12,
+        730,
+        241
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.back_wall_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.6780449175275862,
+        0.6739269800018519
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        12,
+        730,
+        249
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.entry_landing": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.2581231207586825,
+        0.14998272573575377
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        124,
+        270,
+        22
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_1_0": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.34556137351319194,
+        0.7242723454255611
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        241
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_1_1": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.3139980095438659,
+        0.2922220069449395
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        241
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_1_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.8673011879436672,
+        0.5268107508309186
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        241
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_1_3": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.332179622258991,
+        0.86701929429546
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        241
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_2_0": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.1831396638881415,
+        0.9094392468687147
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        249
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_2_1": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.7712820526212454,
+        0.06909386767074466
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        249
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_2_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.6753535328898579,
+        0.1812633767258376
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        249
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.face_pier_2_3": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.41859221435151994,
+        0.20832445845007896
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        30,
+        249
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.fascia_1": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.9977101997938007,
+        0.12247860175557435
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        12,
+        733,
+        19
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.fascia_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.3714743226300925,
+        0.8665416082367301
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        12,
+        733,
+        19
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.floor_1": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.06679443689063191,
+        0.4803356097545475
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        484,
+        730,
+        18
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.floor_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.6621198120992631,
+        0.07282595033757389
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        484,
+        730,
+        18
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.header_1": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.4994637614581734,
+        0.7615254640113562
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        730,
+        14
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.header_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.518665415700525,
+        0.4924811692908406
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        15,
+        730,
+        14
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.lower_porch": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.390297413803637,
+        0.837791379308328
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        124,
+        734,
+        22
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.side_1_0": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.7939874664880335,
+        0.8977602650411427
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        468,
+        10,
+        241
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.side_1_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.9092908417806029,
+        0.20436980878002942
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        468,
+        10,
+        241
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.side_2_0": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.170116962864995,
+        0.44772247527725995
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        468,
+        10,
+        249
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "House.side_2_2": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.18403151561506093,
+        0.17402014113031328
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        468,
+        10,
+        249
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Roof.back_edge": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.18790015019476414,
+        0.6986316291149706
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        14,
+        813,
+        16
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Roof.back_gable_negative": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.2634896670933813,
+        0.8749538054689765
+      ]
+    },
+    "planner": {
+      "strategy": "CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "cage",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Roof.back_gable_positive": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.636650062398985,
+        0.03130069165490568
+      ]
+    },
+    "planner": {
+      "strategy": "CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "cage",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Roof.front_edge": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.22225906210951507,
+        0.3869283285457641
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        14,
+        813,
+        16
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Roof.front_gable_negative": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.029908454278483987,
+        0.6620426240842789
+      ]
+    },
+    "planner": {
+      "strategy": "CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "cage",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Roof.front_gable_positive": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Timber",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "offset": [
+        0.738561273785308,
+        0.8957442543469369
+      ]
+    },
+    "planner": {
+      "strategy": "CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "cage",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.helix_rail_3": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        -0.36185458142153243,
+        0.07362014664721112,
+        0.9293230525021374
+      ],
+      "v": [
+        0.9322345530520995,
+        0.028576271134770525,
+        0.3607244583110279
+      ],
+      "offset": [
+        0.9658963335677981,
+        0.6848350318614393
+      ]
+    },
+    "planner": {
+      "strategy": "SWEEP_ENDPOINT_TANGENT_PLANAR_UNREVIEWED",
+      "source_shape_type": "sweep",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.lower_landing": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.9229458775371313,
+        0.23626569355838
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        82,
+        69.14198889990124,
+        18
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_01": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.3245676520746201,
+        0.7651872141286731
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_02": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.5328651899471879,
+        0.8378396891057491
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_03": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.7764509327244014,
+        0.9842725493945181
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_04": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.6529394495300949,
+        0.09012429462745786
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_05": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.22442841390147805,
+        0.7731098390650004
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_06": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.912933892570436,
+        0.6325907255522907
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_07": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.5345970932394266,
+        0.2530033867806196
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_08": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.5551291289739311,
+        0.35203577228821814
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_09": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.34522846597246826,
+        0.8025702049490064
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_10": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.6011416900437325,
+        0.3727650174405426
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_11": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.09149754350073636,
+        0.9205872057937086
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_12": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.25953499879688025,
+        0.23482699831947684
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_13": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.2851817652117461,
+        0.5866739132907242
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_14": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.8897000642027706,
+        0.8848110858816653
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_15": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.3672236241400242,
+        0.49539480335079134
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.tread_16": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.22751341830007732,
+        0.6131363089662045
+      ]
+    },
+    "planner": {
+      "strategy": "TRANSFORM_BASE_CAGE_LOCAL_EXTENT_PROJECTION_UNREVIEWED",
+      "source_shape_type": "transform",
+      "source_shape_dimensions_cm": null,
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "SpiralStair.upper_landing": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+    "source_material": "Deck",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "offset": [
+        0.014954420970752835,
+        0.10210983850993216
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        82,
+        133.4030977760189,
+        18
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  },
+  "Ground.footpath": {
+    "texture_folder": "projects/cpp_weave_style_pilot/material_cpp20_wet_stone_r8",
+    "source_material": "PathStone",
+    "mapping": {
+      "projection": "OBJECT_LOCAL",
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "offset": [
+        0.7615721353795379,
+        0.44942458462901413
+      ]
+    },
+    "planner": {
+      "strategy": "BOX_LONGEST_LOCAL_AXIS",
+      "source_shape_type": "box",
+      "source_shape_dimensions_cm": [
+        322,
+        128,
+        2.8
+      ],
+      "source_geometry_trust": "COMPILED_WEAVE_FACADE",
+      "owner_art_approval": "NOT_REVIEWED"
+    }
+  }
+}

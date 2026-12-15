@@ -1,0 +1,85 @@
+{
+  "schema": "khosan.r9.intel-d3d11-1080p-lod/1",
+  "status": "PASS_SCOPED_REAL_D3D11_LOD_PROFILE",
+  "source_scene_sha256": "43578fc8101b2ed3e75c892877507b431545d6cf9bdf3dbdbedd99cc4a1af787",
+  "shader_sha256": "421ba64775dc8343d3023e6fd57080983512cb617e366194aee59309ada6339f",
+  "renderer": {
+    "gl": 0,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "sourceGpu": "ANGLE (Intel, Intel(R) Graphics (0x00007DD1) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "profiles": [
+    {
+      "mode": "off",
+      "samples": 96,
+      "p50_ms": 7.400000035762787,
+      "p95_ms": 8.5,
+      "max_ms": 11.799999952316284,
+      "over24fps": 0,
+      "over30fps": 0,
+      "drawnInstancedFibres": 0,
+      "shaderDraws": 0,
+      "sourceGeometryChanged": false,
+      "glError": 0
+    },
+    {
+      "mode": "mobile",
+      "samples": 96,
+      "p50_ms": 9,
+      "p95_ms": 10.899999976158142,
+      "max_ms": 12.300000011920929,
+      "over24fps": 0,
+      "over30fps": 0,
+      "drawnInstancedFibres": 1770,
+      "shaderDraws": 108,
+      "sourceGeometryChanged": false,
+      "glError": 0
+    },
+    {
+      "mode": "balanced",
+      "samples": 96,
+      "p50_ms": 8,
+      "p95_ms": 9.800000011920929,
+      "max_ms": 11.099999964237213,
+      "over24fps": 0,
+      "over30fps": 0,
+      "drawnInstancedFibres": 3355,
+      "shaderDraws": 216,
+      "sourceGeometryChanged": false,
+      "glError": 0
+    },
+    {
+      "mode": "cinematic",
+      "samples": 96,
+      "p50_ms": 8.399999976158142,
+      "p95_ms": 11.5,
+      "max_ms": 12.400000035762787,
+      "over24fps": 0,
+      "over30fps": 0,
+      "drawnInstancedFibres": 4660,
+      "shaderDraws": 324,
+      "sourceGeometryChanged": false,
+      "glError": 0
+    }
+  ],
+  "material_errors": [],
+  "js_errors": [],
+  "frames_per_profile": 96,
+  "warmup_frames_per_profile": 12,
+  "timing_contract": "CPU_PLUS_GPU_SYNC_VIA_GL_FINISH_SOURCE_CAMERA_NOT_VSYNC_PLAYBACK",
+  "scoped24fps_profile_passes": {
+    "off": true,
+    "mobile": true,
+    "balanced": true,
+    "cinematic": true
+  },
+  "sustained_thermal_verified": false,
+  "gpu_vsync_pacing_verified": false,
+  "seven_gate_performance_approved": false,
+  "human_art_approval": "NOT_REVIEWED",
+  "production_master_modified": false,
+  "oriverse_used": false
+}

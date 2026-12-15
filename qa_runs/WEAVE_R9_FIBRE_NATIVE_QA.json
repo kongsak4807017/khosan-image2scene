@@ -1,0 +1,83 @@
+{
+  "schema": "khosan.cpp06.fibre-light-shadow-r9-native-qa/1",
+  "status": "PASS_SCOPED_FIBRE_LIGHT_SHADOW_LOD",
+  "source_weave_sha256": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+  "native_derivative_sha256": "421ba64775dc8343d3023e6fd57080983512cb617e366194aee59309ada6339f",
+  "cpp_fibre_binary_sha256": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+  "original_src_triangles": 40524,
+  "physical_source_fibre_instances": 13121,
+  "curved_uv_ready": true,
+  "native_shader_flags": {
+    "sun": true,
+    "receiver_shadow_pcf": true,
+    "casts_shadow_depth": true
+  },
+  "cameras": [
+    {
+      "camera": 1,
+      "added_lit_3d_fibre_pixels": {
+        "pixel_gt8": 109579,
+        "mean_abs_rgb": 7.06966,
+        "channel_changes": 484294
+      },
+      "actual_source_shadow_caster_difference": {
+        "pixel_gt8": 62881,
+        "mean_abs_rgb": 1.14132,
+        "channel_changes": 290424
+      },
+      "physical_wind_frame0_vs60": {
+        "pixel_gt8": 117856,
+        "mean_abs_rgb": 7.14512,
+        "channel_changes": 527314
+      },
+      "loop0_vs120_equal": true,
+      "loop0_after_reset_equal": true,
+      "cinematic_lod_count": 13121,
+      "mobile_lod_count": 4985,
+      "cinematic_vs_mobile_pixels": {
+        "pixel_gt8": 93530,
+        "mean_abs_rgb": 5.67781,
+        "channel_changes": 423510
+      },
+      "native_gl_error": 0,
+      "native_shadow_draws_total": 7,
+      "native_lit_draws_total": 8
+    },
+    {
+      "camera": 2,
+      "added_lit_3d_fibre_pixels": {
+        "pixel_gt8": 103515,
+        "mean_abs_rgb": 6.71777,
+        "channel_changes": 438858
+      },
+      "actual_source_shadow_caster_difference": {
+        "pixel_gt8": 55015,
+        "mean_abs_rgb": 0.96033,
+        "channel_changes": 247874
+      },
+      "physical_wind_frame0_vs60": {
+        "pixel_gt8": 110067,
+        "mean_abs_rgb": 6.91038,
+        "channel_changes": 485290
+      },
+      "loop0_vs120_equal": true,
+      "loop0_after_reset_equal": true,
+      "cinematic_lod_count": 13121,
+      "mobile_lod_count": 4985,
+      "cinematic_vs_mobile_pixels": {
+        "pixel_gt8": 89620,
+        "mean_abs_rgb": 5.34905,
+        "channel_changes": 392395
+      },
+      "native_gl_error": 0,
+      "native_shadow_draws_total": 14,
+      "native_lit_draws_total": 16
+    }
+  ],
+  "js_errors": [],
+  "fibre_gl_errors": [],
+  "pure_3d_no_photo_overlay": true,
+  "master_modified": false,
+  "hardware_gpu_verified": false,
+  "human_art_approval": "NOT_REVIEWED"
+}
