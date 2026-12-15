@@ -1,0 +1,386 @@
+{
+  "schema": "movie2scene.facade-object-plan/1",
+  "location_id": "loc_00",
+  "coordinate_system": "weave_cm_zup",
+  "units": "cm",
+  "up": "+Z",
+  "forward": "+X",
+  "pivot": "bottom_center",
+  "seed": 27183,
+  "scale_authority": "authored",
+  "references": [
+    {
+      "frame": 1,
+      "path": "movie2scene/workspace/runs/gb_joni_village_20261123_r1pilot/keyframes/shot_0000/orig_f000001.jpg",
+      "sha256": "f68ab3b7fdde15b4c3e7feedeed2bd0670bb1a4ef31764c6bc57e5413ade0fbc"
+    },
+    {
+      "frame": 217,
+      "path": "movie2scene/workspace/runs/gb_joni_village_20261123_r1pilot/keyframes/shot_0000/orig_f000217.jpg",
+      "sha256": "cfdff6231cf936d788250a7c59f892faba71e952f07b3cc68232b9369dbfb420"
+    }
+  ],
+  "materials": {
+    "Grass": {
+      "slot": 0,
+      "albedo_linear": [
+        0.19,
+        0.28,
+        0.084
+      ],
+      "roughness": 0.87,
+      "metallic": 0
+    },
+    "Timber": {
+      "slot": 1,
+      "material_uid": "wood.thai_hardwood.weathered",
+      "category": "Timber/Wood",
+      "albedo_linear": [
+        0.36,
+        0.183,
+        0.073
+      ]
+    },
+    "Tile": {
+      "slot": 2,
+      "albedo_linear": [
+        0.44,
+        0.132,
+        0.052
+      ],
+      "roughness": 0.65,
+      "metallic": 0
+    },
+    "Glazing": {
+      "slot": 3,
+      "albedo_linear": [
+        0.068,
+        0.1,
+        0.12
+      ],
+      "roughness": 0.18,
+      "metallic": 0.25
+    },
+    "Solar": {
+      "slot": 4,
+      "albedo_linear": [
+        0.019,
+        0.043,
+        0.094
+      ],
+      "roughness": 0.31,
+      "metallic": 0.16
+    },
+    "Deck": {
+      "slot": 5,
+      "material_uid": "wood.thai_hardwood.weathered",
+      "category": "Timber/Wood",
+      "albedo_linear": [
+        0.48,
+        0.258,
+        0.11
+      ],
+      "roughness": 0.6
+    },
+    "PathStone": {
+      "slot": 6,
+      "albedo_linear": [
+        0.31,
+        0.3,
+        0.255
+      ],
+      "roughness": 0.84,
+      "metallic": 0
+    },
+    "Interior": {
+      "slot": 8,
+      "albedo_linear": [
+        0.55,
+        0.45,
+        0.33
+      ],
+      "roughness": 0.79,
+      "metallic": 0
+    },
+    "Steel": {
+      "slot": 10,
+      "albedo_linear": [
+        0.034,
+        0.038,
+        0.042
+      ],
+      "roughness": 0.39,
+      "metallic": 0.62
+    },
+    "Concrete": {
+      "slot": 12,
+      "material_uid": "stone.concrete_pier.weathered",
+      "category": "Soil/Rock",
+      "albedo_linear": [
+        0.41,
+        0.39,
+        0.34
+      ]
+    },
+    "Ridge": {
+      "slot": 13,
+      "albedo_linear": [
+        0.47,
+        0.15,
+        0.061
+      ],
+      "roughness": 0.66,
+      "metallic": 0
+    },
+    "PanelGrid": {
+      "slot": 21,
+      "albedo_linear": [
+        0.26,
+        0.32,
+        0.35
+      ],
+      "roughness": 0.27,
+      "metallic": 0.56
+    }
+  },
+  "lighting": {
+    "sun_azimuth_deg": -47,
+    "sun_elevation_deg": 42,
+    "sun_intensity": 1.15,
+    "sky_top_linear": [
+      0.24,
+      0.49,
+      0.78
+    ],
+    "sky_horizon_linear": [
+      0.51,
+      0.65,
+      0.79
+    ],
+    "fog_density": 0.0018,
+    "exposure": 0.94
+  },
+  "cameras": [
+    {
+      "name": "FrontThreeQuarter",
+      "eye_cm": [
+        1430,
+        -810,
+        675
+      ],
+      "target_cm": [
+        160,
+        0,
+        343
+      ],
+      "fov_deg": 43
+    },
+    {
+      "name": "FrontElevation",
+      "eye_cm": [
+        1570,
+        0,
+        445
+      ],
+      "target_cm": [
+        190,
+        0,
+        355
+      ],
+      "fov_deg": 38
+    },
+    {
+      "name": "SpiralThreeQuarter",
+      "eye_cm": [
+        1010,
+        1080,
+        560
+      ],
+      "target_cm": [
+        160,
+        60,
+        350
+      ],
+      "fov_deg": 42
+    },
+    {
+      "name": "BalconyProfile",
+      "eye_cm": [
+        650,
+        1260,
+        390
+      ],
+      "target_cm": [
+        240,
+        140,
+        410
+      ],
+      "fov_deg": 41
+    },
+    {
+      "name": "RoofAndSolar",
+      "eye_cm": [
+        1120,
+        550,
+        1190
+      ],
+      "target_cm": [
+        40,
+        0,
+        510
+      ],
+      "fov_deg": 41
+    },
+    {
+      "name": "BackThreeQuarter",
+      "eye_cm": [
+        -1170,
+        -970,
+        510
+      ],
+      "target_cm": [
+        25,
+        35,
+        370
+      ],
+      "fov_deg": 41
+    }
+  ],
+  "objects": {
+    "Ground": {
+      "class": "ground",
+      "grammar_uid": "site.facade_ground",
+      "position_cm": [
+        0,
+        0,
+        -18
+      ],
+      "evidence": {
+        "frames": [],
+        "authority": "authored",
+        "note": "Support surface and short entry path authored for the slice."
+      },
+      "params": {
+        "width_cm": 4400,
+        "depth_cm": 4400
+      }
+    },
+    "House": {
+      "class": "house_shell",
+      "grammar_uid": "arch.timber_facade_bays",
+      "position_cm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": {
+        "frames": [
+          1,
+          217
+        ],
+        "authority": "observed",
+        "note": "Two levels, timber cladding, full-height glazed openings and supports. Dimensions and hidden faces are authored."
+      },
+      "params": {
+        "width_cm": 730,
+        "depth_cm": 480
+      }
+    },
+    "Roof": {
+      "class": "gable_roof",
+      "grammar_uid": "arch.gable_tile_solar",
+      "position_cm": [
+        0,
+        0,
+        617
+      ],
+      "evidence": {
+        "frames": [
+          1,
+          217
+        ],
+        "authority": "observed",
+        "note": "Gable, warm overlapping tiles, roof-mounted blue grid. Roof pitch and dimensions are authored."
+      },
+      "params": {
+        "span_cm": 566,
+        "length_cm": 806,
+        "rise_cm": 135,
+        "tile_rows": 11,
+        "tile_columns": 39,
+        "solar_panels": 6
+      }
+    },
+    "Balcony": {
+      "class": "curved_balcony",
+      "grammar_uid": "arch.curved_timber_balcony",
+      "position_cm": [
+        240,
+        43,
+        345
+      ],
+      "evidence": {
+        "frames": [
+          1,
+          217
+        ],
+        "authority": "observed",
+        "note": "Curved timber deck with dark rails. Radius, guard height and structure are authored."
+      },
+      "params": {
+        "projection_cm": 149,
+        "half_width_cm": 284,
+        "deck_cm": 22,
+        "rail_cm": 95
+      }
+    },
+    "EntryStair": {
+      "class": "straight_stair",
+      "grammar_uid": "arch.straight_timber_stair",
+      "position_cm": [
+        364,
+        -216,
+        0
+      ],
+      "evidence": {
+        "frames": [
+          1,
+          217
+        ],
+        "authority": "observed",
+        "note": "Front straight flight leading to the first-level landing. Dimensions and step count are authored."
+      },
+      "params": {
+        "steps": 7,
+        "rise_cm": 105,
+        "run_cm": 210,
+        "width_cm": 207
+      }
+    },
+    "SpiralStair": {
+      "class": "spiral_stair",
+      "grammar_uid": "arch.spiral_stair_with_post",
+      "position_cm": [
+        330,
+        470,
+        0
+      ],
+      "evidence": {
+        "frames": [
+          1,
+          217
+        ],
+        "authority": "observed",
+        "note": "Open spiral flight on the right with a dark railing. Winding, step count and landing are authored."
+      },
+      "params": {
+        "steps": 16,
+        "rise_cm": 270,
+        "radius_cm": 98,
+        "turn_deg": 315,
+        "start_deg": -79,
+        "base_height_cm": 97
+      }
+    }
+  }
+}

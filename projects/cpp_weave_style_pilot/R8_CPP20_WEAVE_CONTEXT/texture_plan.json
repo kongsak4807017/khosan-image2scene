@@ -1,0 +1,25 @@
+{
+  "schema": "khosan.cpp-weave-compiled-source-bound-r8/1",
+  "source_weave_sha256": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+  "compiled_geometry_sha256": "3da4daec7f227f79cee274c468fc498515d66ce7562ce256b8a083f53a79198c",
+  "context_sha256": "2ccb758a1f64e49e0c29386bb3c64a845514da87c1f70cc5afecd14a5dcaef20",
+  "source_parts": 209,
+  "bound_parts": 66,
+  "wood_parts": 65,
+  "wet_stone_parts": 1,
+  "source_shape_bindings": {
+    "cage": 5,
+    "sweep": 4,
+    "box": 41,
+    "transform": 16
+  },
+  "skipped_nonbox": 0,
+  "source_model": "real_compiled_Movie2Scene_Weave_Facade",
+  "texture_baker": "NATIVE_WINDOWS_MSVC_CPP20_COMPILED",
+  "weave_context_target": "WEAVE_CONTEXT_ONLY_NO_ORIVERSE",
+  "procedural_3d_only": true,
+  "human_creative_review": "NOT_REVIEWED",
+  "wet_specular_implementation": "NOT_YET_VISUALLY_VERIFIED",
+  "fibre_geometry_implementation": "NOT_YET_VISUALLY_VERIFIED",
+  "native_render_export": "NOT_REQUESTED"
+}
