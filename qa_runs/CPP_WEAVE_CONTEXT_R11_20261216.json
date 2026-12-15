@@ -1,0 +1,91 @@
+{
+  "schema": "khosan.weave-r11-published-summary/1",
+  "date": "2026-12-16",
+  "evidence_kind": "summary_of_actual_local_tests_not_raw_capture_archive",
+  "engineering_status": "TECHNICAL_QA_COMPLETE_OWNER_REVIEW_REQUIRED",
+  "run": "projects/cpp_weave_style_pilot/R11_FINAL_20261216_05",
+  "candidate_html": "projects/cpp_weave_style_pilot/R11_FINAL_20261216_05/facade_combined_r11.html",
+  "candidate_sha256": "466b085bc8bf6cc3f21cd5fa049e4607a84ad03dd8d949c47bd5db34913ff0ef",
+  "source_sha256": {
+    "pipeline/weave_r11_resume.py": "7ca9c1c580e551d6ee7db6143364a895cdb442f3a168c8b8d0ec73a368aa7642",
+    "pipeline/weave_surface_r11.py": "118b68c8a28c58b5fc54d672c81dc288406084ed9b5d54f1b6b678a89bba566b",
+    "pipeline/weave_perf_r11.py": "f0402953bb65036e51476546ee8787c88c7cb87ffa2c914a19b7505a52317a2b",
+    "qa/weave_r11_probe.py": "5a36214c675600e26206fa13e7522a9dc72174d9fbec08980bf9e4341f8e7dad"
+  },
+  "raw_evidence_local": {
+    "build_receipt.json": "d1787332aa280d14a7462e31f4cf0632c350c7a23fe9c42405e5d0f80c588293",
+    "native-qa/report.json": "454c1f0df4cd619fde35b1dd37f427a33faf4426bfbb85ee56d38f9a1d3ea9fd",
+    "hardware/report.json": "8b9cbc72c6ecbccb8f0b12c8a693450676f3160f26cf1d5de2ddc85d6372b9a8"
+  },
+  "regression": {
+    "windows_root": {"passed": 203, "failed": 0},
+    "windows_movie2scene": {"passed": 60, "failed": 0},
+    "windows_node": {"passed": 25, "failed": 0},
+    "windows_distinct_total": 288,
+    "isolated_linux_r11": {"passed": 74, "failed": 0, "not_additive_to_windows_total": true}
+  },
+  "native": {
+    "sweeps": 4,
+    "cages": 21,
+    "closeup_views": 75,
+    "authored_wide_views": 6,
+    "fibre_views": 2,
+    "png_evidence_files": 318,
+    "js_errors": 0,
+    "console_errors": 0,
+    "gl_errors": 0,
+    "original_vertices": 82620,
+    "original_indices": 121572,
+    "native_streams_and_ownership_identical": true,
+    "before_after_performance_pngs_byte_identical": 318,
+    "loop_frame_0_equals_120": true,
+    "fibre_cast_deltas": [9374, 14795],
+    "fibre_receive_deltas": [2471, 986]
+  },
+  "hardware": {
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007DD1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [1920, 1080],
+    "timing_model": "requestAnimationFrame plus CPU submission and disjoint-safe GPU timer",
+    "repeats": 3,
+    "samples_per_run": 600,
+    "total_measured_frames": 5400,
+    "all_9_runs_pass": true,
+    "unexpected_extra_draws": 0,
+    "rows": [
+      {"repeat": 0, "quality": "full", "raf_p95_ms": 14.0, "gpu_p95_ms": 8.669166},
+      {"repeat": 0, "quality": "low", "raf_p95_ms": 14.0, "gpu_p95_ms": 10.447031},
+      {"repeat": 0, "quality": "adaptive", "raf_p95_ms": 14.0, "gpu_p95_ms": 10.938072},
+      {"repeat": 1, "quality": "low", "raf_p95_ms": 14.0, "gpu_p95_ms": 11.301562},
+      {"repeat": 1, "quality": "adaptive", "raf_p95_ms": 14.0, "gpu_p95_ms": 8.660572},
+      {"repeat": 1, "quality": "full", "raf_p95_ms": 14.0, "gpu_p95_ms": 9.673697},
+      {"repeat": 2, "quality": "adaptive", "raf_p95_ms": 14.0, "gpu_p95_ms": 9.630781},
+      {"repeat": 2, "quality": "full", "raf_p95_ms": 14.1, "gpu_p95_ms": 10.471197},
+      {"repeat": 2, "quality": "low", "raf_p95_ms": 14.0, "gpu_p95_ms": 9.235468}
+    ]
+  },
+  "gates": {
+    "source_inputs": "VERIFIED",
+    "native_geometry": "VERIFIED",
+    "all_four_sweeps": "VERIFIED_SCOPED",
+    "cage_and_endgrain": "VERIFIED_SCOPED",
+    "fibre_lighting_shadows": "VERIFIED_SCOPED",
+    "hardware_playback": "VERIFIED_BOUNDED",
+    "human_art_approval": "NOT_REVIEWED"
+  },
+  "preserved_failed_runs": [
+    "R11_COMBINED_20261216_01: native material/shadow review failed",
+    "R11_FINAL_20261216_03: capture interrupted at 272 files; no final report",
+    "R11_FINAL_20261216_04: native passed; hardware one run missed budget; extra renders observed"
+  ],
+  "limitations": [
+    "Pixel changes prove a surface path is active, not aesthetic superiority.",
+    "Visible-window, fixed-camera, bounded 1080p playback; not 4K, display-present or thermal certification.",
+    "Low instance count does not establish a statistically reliable performance improvement.",
+    "Owner photographs, generated HTML, binary maps/roots and 318 raw PNGs remain local; source-only patch is not a standalone scene package.",
+    "Human art/rights review and production master promotion were not performed."
+  ],
+  "production_approved": false,
+  "picture_lock_allowed": false,
+  "auto_publish": false,
+  "merge_authorized": false
+}

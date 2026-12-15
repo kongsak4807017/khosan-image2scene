@@ -1,4 +1,6 @@
-# Image2Scene & Oriverse Weave Engineering Rules
+# Image2Scene Engineering Rules — Weave Context R11 (2026-12-16)
+
+**Current material/texture work uses KHOSAN Movie2Scene Weave Context ONLY. DO NOT invoke Oriverse editor/MCP/plugins.** Start with `qa_runs/CPP_WEAVE_CONTEXT_R11_NEXT_RUN.md` and `qa_runs/CPP_WEAVE_CONTEXT_R11_20261216.json`. The current source-bound entrypoint is `python -B -m pipeline.weave_r11_resume --mode inspect`, followed by explicit build/native-qa/hardware/gate modes. Legacy R9 coordinator build/native-qa instructions are superseded, not verified by its limited fast checks. R11 passed scoped native geometry/surface/fibre and bounded 1080p hardware checks; this is NOT human art approval or production release. Preserve original geometry, collision, masters, prior evidence, unknown writer locks and all seven Art Director gates. Historical Oriverse terms below describe coordinate contracts only, not an active tool dependency.
 
 Strict invariants discovered across `Image2Scene` WebGL2 development, Eric Heitz / CVPR 2025 research integration, and the KHOSAN Oriverse Weave guide (`ORIVERSE_WEAVE_COMMUNICATION_MODELING_GUIDE_TH_20261111.md`).
 
