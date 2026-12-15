@@ -1,0 +1,7 @@
+# Windows Weave R9 MSVC rebuild
+
+Use the **manual** GitHub Actions workflow "Weave R9 Windows MSVC source rebuild (manual, budgeted)" only when source/toolchain revision changed. It compiles the two materials actually used in Joni (wood and wet stone), generates the full source-bound Weave Context, 15,000 candidate CPP20 fibre roots, native source derivative, and R9 curve + fibre lighting variants. It uploads only small JSON provenance receipts with seven-day retention; no PNG/MP4 masters, no reference research data, no publishing.
+
+The general R9 fast Python CI runs on PRs automatically and takes under a minute; costly native Windows compilation stays explicit/manual. The workflow **does not run WebGL2 GPU/hardware or owner Art Director reviews**. A green MSVC build means only source/asset correctness, not completed production. Verify user-owned Windows DevSpace local builds separately and never overwrite existing outputs. The compiled CPP20 material recipes are independently authored, not bitwise equivalent to Python reference maps.
+
+If GitHub-hosted MSVC version, graphics stack, or Python environment differs from local R8, compare source and generated receipts before importing any asset. No Oriverse/editor dependency.

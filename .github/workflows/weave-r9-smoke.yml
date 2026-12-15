@@ -1,0 +1,34 @@
+name: Weave R9 fast source guards
+on:
+  pull_request:
+    paths:
+      - "pipeline/weave_curve_uv_r9.py"
+      - "pipeline/weave_fibre_lighting_r9.py"
+      - "pipeline/weave_r9_cache.py"
+      - "qa/weave_r9_release_gate.py"
+      - "tests/test_weave_r9*.py"
+      - "tests/test_cpp_style_portable_r9.py"
+      - "research/curated_cpp_styles/**"
+      - "qa_runs/CPP_WEAVE_R9_*.json"
+      - ".github/workflows/weave-r9-smoke.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deterministic cache, geometry and source-bound receipt tests
+        run: |
+          python -B -m unittest discover -s tests -p 'test_weave_r9.py' -v
+          python -B -m unittest discover -s tests -p 'test_weave_r9_release_gate.py' -v
+          python -B -m unittest discover -s tests -p 'test_cpp_style_portable_r9.py' -v
+      - name: Machine-readable preproduction gate (must stay DENIED)
+        run: |
+          python -B -m qa.weave_r9_release_gate > "$RUNNER_TEMP/r9_preproduction_gate.json"
+          python -B -c 'import json,os,pathlib; d=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"r9_preproduction_gate.json").read_text()); assert d["production_approved"] is False and d["picture_lock_allowed"] is False and d["auto_publish"] is False; assert d["status"]=="REVIEW_REQUIRED_NOT_PRODUCTION"; print(d["status"])'

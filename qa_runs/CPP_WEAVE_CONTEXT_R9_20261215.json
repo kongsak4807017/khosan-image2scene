@@ -1,0 +1,121 @@
+{
+  "schema": "khosan.image2scene.weave-r9-checkpoint/1",
+  "date": "2026-12-15",
+  "userTarget": "WEAVE_CONTEXT_ONLY_NO_ORIVERSE",
+  "status": "SOURCE_CODE_AND_SCOPE_NATIVE_VERIFIED_RELEASE_BLOCKED",
+  "project": "C:/KHOSAN/KHOSAN-CHARACTER-STUDIO/assetREA/Image2Scene",
+  "gitHub": {
+    "privateRepo": "kongsak4807017/khosan-image2scene",
+    "reviewBranch": "feature/weave-context-r9-geometry-fibres-perf",
+    "draftPR": 8,
+    "mainUnchanged": true,
+    "windowsManualBuildWorkflow": "NOT_RUN",
+    "portableGitHubCI20": "GREEN_AT_7cacd9e3bb4f1a7d2b05ff2b218a9c9ca9baa26a"
+  },
+  "originalSources": {
+    "sceneSHA256": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+    "unchangedOriginals": [
+      "movie2scene/weave_facade.py",
+      "movie2scene/_weave_facade_renderer.js",
+      "pipeline/_map_scene_webgl2_template.html",
+      "movie2scene/examples/joni_facade.object-plan.json"
+    ],
+    "unchanged": true,
+    "nativeMasterChanged": false,
+    "photoBillboardsEnabled": false
+  },
+  "newSourceSHA256": {
+    "pipeline/weave_curve_uv_r9.py": "6ce6b881a1df98e126c4100a0b243a3b7fc47e349a54ef0e7332e25d7c7646c0",
+    "pipeline/weave_fibre_lighting_r9.py": "e887916c2ae1c268089ca4d10d3ec0ab0def96a93b9e6974768b22c34b425142",
+    "pipeline/weave_r9_cache.py": "c11728fecd10f3dc0a8736ef8b15d070746f546135f727e80b44d10553588f54",
+    "qa/weave_r9_release_gate.py": "6615b674a548bcb099fbe1da89e1d00ff1493d368c71e898c06a5da4befcd536",
+    "tests/test_weave_r9.py": "5d070c188f961912f46f49e1052339eb0bbef89b75d558af18fe38b2ec39b6f8",
+    "tests/test_weave_r9_release_gate.py": "4961ce6604d9fb6e412938b15091416669bb1e4c9dbe6b333aea10063c33aac0",
+    "tests/test_cpp_style_portable_r9.py": "8204183ad6d96fd9796b641e373cf68492c4c804b5a799f39a8c45ae2d4a6f3b",
+    "qa_runs/CPP_WEAVE_R9_CURVE_FOCUSED.json": "54547660d1d6490efc31ef8203531df23935d9253724607c76273cfa1589e430",
+    "qa_runs/CPP_WEAVE_R9_FIBRE_NATIVE.json": "26b209d6e6c120eea8bd1c3019c0f82456c89dc6c0ce6a032d54b577583b25ec",
+    "qa_runs/CPP_WEAVE_R9_FIBRE_D3D11_1080P.json": "59e9412e093c3ea58038587e32de78c3c804f9804da5120e0c8d3817fe2f445b",
+    "qa_runs/CPP_WEAVE_R9_RELEASE_GATE.json": "797480c12b54786b89e4f0fd6cfe2b9f62cd5a1ba8c897dae28196775c095c54",
+    "projects/cpp_weave_style_pilot/R9_CURVE_UV_receipt_v3.json": "f5cd3bfab7c7419aed07fcbae912dc104983a4650e79133dca395eb5cb709258",
+    "projects/cpp_weave_style_pilot/R9_LIT_FIBRE_DERIVATIVE/r9_fibre_receipt.json": "d36e9d438ec032fc3718f435ee47e7d06203ea74755b6a0ceac9308b2d23b68c"
+  },
+  "tests": {
+    "rootPython": 176,
+    "movie2sceneFull": 60,
+    "nodeP3P6": 14,
+    "portableProduction": 8,
+    "totalDistinct": 258,
+    "portableR9SourceCache": 8,
+    "portableR9QualityGate": 8,
+    "portableCuratedIndex": 4
+  },
+  "curve": {
+    "sourceSweeps": 4,
+    "sourceVertices": 1584,
+    "sourceSegments": 97,
+    "sourceGeometryModified": false,
+    "focusedRGB8Changes": [
+      0,
+      0,
+      0
+    ],
+    "nativeGlErrors": 0,
+    "nativeJsErrors": 0,
+    "visualQuality": "REVIEW_REQUIRED_NO_MEASURABLE_RGB8_DIFF"
+  },
+  "fibre": {
+    "nativeStatus": "PASS_SCOPED_SOURCE_LIT_FIBRES_LOD_SHADOW_PASS",
+    "rootBinarySHA": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+    "fullCount": 13121,
+    "lowCount": 3149,
+    "fullCasters": 7216,
+    "lowCasters": 1731,
+    "shadowRGB8Changes": [
+      0,
+      1009
+    ],
+    "windRGB8Changes": [
+      70616,
+      66040
+    ],
+    "jserrors": 0,
+    "shadowVisualInAllAngles": "NOT_VERIFIED"
+  },
+  "hardware": {
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007DD1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actualD3D11": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samplesFull": 120,
+    "samplesLow": 120,
+    "p95FullMs": 10.400000035762787,
+    "p95LowMs": 11.199999988079071,
+    "lowerLODMeasuredSpeedGain": "NOT_DEMONSTRATED",
+    "sustainedRealPlayback24fps": "NOT_VERIFIED"
+  },
+  "preproduction": {
+    "status": "REVIEW_REQUIRED_NOT_PRODUCTION",
+    "gates": {
+      "source_revision_relationships": "PASS_METADATA_REVISION_BINDING",
+      "surface_curve_source_arclength": "PASS_SCOPED_CODE_AND_NATIVE",
+      "surface_curve_visible_A_B": "UNPROVEN_NEEDS_OWNER_REVIEW",
+      "fibre_sun_light_and_native_tSh": "PASS_SCOPED_NATIVE",
+      "fibre_shadow_visible_all_tested_views": "BLOCKED_VISUAL_SHADOW_ANGLE",
+      "performance_actual_D3D11_1080p": "PASS_SCOPED_FORCED_GL_FINISH",
+      "performance_LOD_measured_fps_gain": "NOT_DEMONSTRATED",
+      "production_sustained_frame_pacing": "NOT_VERIFIED",
+      "production_rights": "NOT_VERIFIED",
+      "production_art_director_7_gates": "NOT_VERIFIED",
+      "production_human_approval": "NOT_REVIEWED",
+      "production_release": "DENIED"
+    },
+    "production_approved": false,
+    "humanArt": "NOT_REVIEWED",
+    "sevenGateApproval": "NOT_COMPLETE",
+    "masterExportAllowed": false
+  },
+  "nextRun": "qa_runs/CPP_WEAVE_CONTEXT_R9_NEXT_RUN.md",
+  "documentation": "docs/production/CPP_WEAVE_CONTEXT_R9_20261215_TH.md"
+}

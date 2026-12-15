@@ -1,0 +1,240 @@
+{
+  "schema": "khosan.image2scene.cpp-weave-material-r8/1",
+  "date": "2026-12-15",
+  "status": "MSVC_CPP20_WEAVE_CONTEXT_NATIVE_R13_R14_SCOPE_VERIFIED_HUMAN_AND_MASTER_PENDING",
+  "workspace": "C:/KHOSAN/KHOSAN-CHARACTER-STUDIO/assetREA/Image2Scene",
+  "target": "WEAVE_CONTEXT_ONLY_NO_ORIVERSE",
+  "sourceFileSHA256": {
+    "movie2scene/weave_facade.py": "efbd9631a223b042c79ea2059fcfd24ed9c1f9f9bd92fd40d6b478b54ebdb506",
+    "movie2scene/_weave_facade_renderer.js": "22724d71a6549020633f2a0f5397f0f0bd09261b92787d57c11c3219e9cfb8d7",
+    "pipeline/_map_scene_webgl2_template.html": "91db8868f96022642ef2ba6f667a40b6393d037842315618cc35395912c76d0d",
+    "movie2scene/examples/joni_facade.object-plan.json": "9e507ac48f8df5c04878868ecfd23d6813abf137944301df3f8316ffed1567c4",
+    "pipeline/weave_cpp_backend.py": "4ef0e9c4ff6150b9ada4bb4c13763380c653b19dc9c2a31d8887a34b55f9b5ee",
+    "pipeline/weave_texture_intelligence.py": "a954ef36248a25f86add15268b48cfaa80ab429987de7bd688de9c643540dd2b",
+    "pipeline/weave_cpp_r8_context.py": "3bfabfe63c686123ef9f2d328b72c9469eeeee17d294300e72f6e9561b741d95",
+    "pipeline/weave_native_material_derivative.py": "389e10da23809bbb9ea9ec97aff5664f605bf90eaa8ab718d92be83e63944989",
+    "pipeline/weave_cpp_fibre_baker.py": "93ad45dfcf1e8934eaa8f0081a616d8c40030d2325f8974e61ed83dd15e4ebf0",
+    "pipeline/weave_native_fibre_derivative.py": "62a73a3b50027a5b1c65f036faed5a05f3a43be4042ec6110e1c722c1ae240c8",
+    "cpp_weave_v2/bake_material.cpp": "69f03a3fe200a09fb61c096200fa502d8391d68ec9fb32f483132b2e3573ad32",
+    "cpp_weave_v2/bake_fibre_roots.cpp": "32f9a66a07931d7b83e806787252f95f2ee12fc43421c09d57f66c1e5e27495d",
+    "cpp_weave_v2/khosan_material_kernel.hpp": "9df70a210a95a73867228624aa66365d2022bd746ac63fe802f38bc6dbe00217",
+    "qa/weave_hardware_d3d11_r8.py": "2f051c9688107f23a4145742ca369f5c7f8bf07d413e4fd3b1cc8600397af8f7",
+    "qa/cpp_weave_full_facade_ab.py": "85c118b0981a5180d6677d42e61cf69ecb5f742603111fb5090de41e18ed0b91",
+    "qa/cpp05_wet_motion_r8.py": "2723aa96c5d0a8c48a323fddd39ac60f1bad818c1c7e20d672de45f34d28eaa5",
+    "qa/cpp06_fibre_native_r8.py": "6698331f37511175d78d7410847e234d82385302dc41a3a5471d83c13b0605ea",
+    "tests/test_cpp_weave_r8.py": "c53eb1fc3dd94cc37e5459ba897d1562d01d387f31f73d9ec38101f92be1ca2b",
+    "tests/test_cpp_weave_r8_closeout.py": "2014fc0a47b910756805ad5b41422c9e8feb83376be8cf82f3868588d88cc4a8",
+    ".agents/skills/khosan-weave-material-intelligence/SKILL.md": "9ad2b619e6aea2963c8debc0157bdd6740c2fb7bcf06b34015823d33bb1555e2",
+    "docs/production/CPP_WEAVE_CONTEXT_R8_20261215_TH.md": "95e382e41b689f9ec1102ec980ef468ac2aeb6130a2d5784b015b724d7690cd2",
+    "qa_runs/CPP_WEAVE_CONTEXT_R8_NEXT_RUN.md": "2b8184e0b7f472d541d70ee145a98a2c770043fc93a5db3f4e245bf85b9bca58",
+    "projects/cpp_weave_style_pilot/material_cpp20_wood_r8/texture_manifest.json": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+    "projects/cpp_weave_style_pilot/material_cpp20_wet_stone_r8/texture_manifest.json": "cb11389ab13320c5a13eaf97980431152da76ab2ef0b922b8c1ba879ef60e257",
+    "projects/cpp_weave_style_pilot/material_cpp20_enamel_r8/texture_manifest.json": "52206a2329dc2474ad424cd710adaa69eb003930319bb4172f13b850caed7de8",
+    "projects/cpp_weave_style_pilot/material_cpp20_felt_r8/texture_manifest.json": "aa25825b8339dca86e4fb7e2d9eac49349159981aecf995d650cd733d6388089",
+    "projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/texture_plan.json": "31b1a24a2e70bb2bca2d0e9c8d688670b998d333694ca4723c5ec8d84c645c1b",
+    "projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/weave_context.json": "61b1b0f930b94e8f9776e13ccd75a8ee503169d7b5f040b8c6568571cee8e6a8",
+    "projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/fibre_manifest.json": "2c612ab630e745cd19933d8a04bd6a3e6e0d7aeafc84de03430deac6d3e246ae",
+    "projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/fibre_roots_f32le.bin": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+    "projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13/material_derivative_receipt.json": "da21e4685154d06ddf1527d94aa07d65af41fd512dbd8dfd941c405e5207e4d5",
+    "projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13/facade_local_pbr.html": "12d2b83f189c968406cc58127dc1ed11490555ff861d5e4b895b432952451079",
+    "projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R14/cpp06_fibre_derivative_receipt.json": "022a073eef77ad42f7aa635af525efb20c7800143ad4a6090d64486ef3888adc",
+    "projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R14/facade_local_cpp_fibres.html": "db768065a80bebfdc4eff17d6ab1a45faa54ef94cc4e99233ef35a4b5a9fb272",
+    "projects/cpp_weave_style_pilot/WEAVE_NATIVE_CPP20_BATCHED_R13_CONTACT.html": "238978904576e5d4039ff46cda826a988c572afba61ade1fd135c0b184cd6607",
+    "projects/cpp_weave_style_pilot/CPP06_CPP20_NATIVE_FIBRE_CONTACT_R14.html": "0397aab637df7ffae09b1915ce27c96d0b0b3b8a9c70fea20305bfb6c51678b3",
+    "projects/cpp_weave_style_pilot/CPP05_WET_STONE_NATIVE_CONTACT_R8.html": "c5d7c34cf801caf79625695b6f811f775f0eb0bae5c96c4ec17b8571dd207e85",
+    "qa_runs/CPP_WEAVE_R13_BATCHED_NATIVE_6VIEWS.json": "af635f1af0c1c74e671aaaffc18b3d780249d40a04c138888e7b6ccc7c58081c",
+    "qa_runs/CPP06_CPP20_FIBRE_NATIVE_R14.json": "f8db5f3feb770fffca6febe91e545186a70fd0c4ecf1131fe1ac1f2c4497026a",
+    "qa_runs/CPP05_WET_NATIVE_R8.json": "4c66351b8d17dead8af11cf31cb0adeef276fa2e7ffec192982fe5833bb8e05b",
+    "qa_runs/CPP_WEAVE_R13_D3D11_1080P_BATCHED.json": "5c3ab26aa6cf913e1c5dc480f521127159248ec5adf259f3934a47d49cd47a2b",
+    "qa_runs/CPP_WEAVE_R13_D3D11_1080P_BATCHED_REPEAT2.json": "20ed5426163320c4035a85f1fa1988dd2f82601f3e56413731b9e6e4de1e03e3",
+    "qa_runs/CPP_WEAVE_R14_D3D11_1080P_FIBRES.json": "95dfdecc55eb108a463f98a278c459fdd077df971d855b9f7437e285182e48c2",
+    "qa_runs/CPP_WEAVE_R14_D3D11_1080P_FIBRES_REPEAT2.json": "9ec92cadedbcf872216bae71a9135e53b6e4089ae5203e4895f1166e9a037170",
+    "qa_runs/CPP_WEAVE_R8_D3D11_1080P_COMPARE.json": "70bcc6190822805ec489c83a1e776777acf75ebc56e7460f790ec1ad4aaf81cf"
+  },
+  "sourceFileCount": 45,
+  "originalMasterSources": {
+    "checked": [
+      "movie2scene/weave_facade.py",
+      "movie2scene/_weave_facade_renderer.js",
+      "pipeline/_map_scene_webgl2_template.html",
+      "movie2scene/examples/joni_facade.object-plan.json"
+    ],
+    "drift": [],
+    "unchanged": true,
+    "masterModified": false,
+    "oriversePluginUsed": false
+  },
+  "actualWeave": {
+    "sourceWeaveSHA": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+    "compiledGeometrySHA": "3da4daec7f227f79cee274c468fc498515d66ce7562ce256b8a083f53a79198c",
+    "parts": 209,
+    "triangles": 40524,
+    "scopeBound": 66,
+    "woodParts": 65,
+    "wetParts": 1,
+    "shapeBreakdown": {
+      "cage": 5,
+      "sweep": 4,
+      "box": 41,
+      "transform": 16
+    },
+    "materialContextSHA": "2ccb758a1f64e49e0c29386bb3c64a845514da87c1f70cc5afecd14a5dcaef20",
+    "sourceGeometryChanged": false,
+    "sourceCollisionChanged": false,
+    "photoPlanes": 0
+  },
+  "realCpp20": {
+    "status": "COMPILED_AND_EXECUTED_ON_WINDOWS",
+    "compiler": "Visual Studio 2022 BuildTools MSVC cl.exe 14.44.35207",
+    "compilerSha": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+    "materials": [
+      "wood",
+      "wet_stone",
+      "enamel",
+      "felt"
+    ],
+    "channels": [
+      "base_color",
+      "roughness",
+      "metallic",
+      "normal",
+      "height"
+    ],
+    "sourceBaker": "cpp_weave_v2/bake_material.cpp",
+    "sourceKernel": "cpp_weave_v2/khosan_material_kernel.hpp",
+    "pythonReferenceBinaryParity": "NOT_IDENTICAL_INDEPENDENT_ALGORITHMS",
+    "fibreCandidateRoots": 15000,
+    "fibreRetained": 13121,
+    "fibreExcludedAtPath": 1879,
+    "fibreBinarySHA": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+    "fibreSource": "Ground.terrain",
+    "realGeometryExclusion": "Ground.footpath"
+  },
+  "native": {
+    "material": {
+      "status": "PASS_SCOPED_NATIVE_WEAVE_MATERIAL",
+      "authoredCameras": 6,
+      "realParts": 209,
+      "bound": 66,
+      "sourceIndexedDraws": 209,
+      "submittedDraws": 107,
+      "unchangedUnboundPartsMerged": 102,
+      "pixelChangesByCamera": [
+        17449,
+        24077,
+        13194,
+        7043,
+        16429,
+        19954
+      ],
+      "jsErrors": [],
+      "glErrors": [],
+      "qa": "qa_runs/CPP_WEAVE_R13_BATCHED_NATIVE_6VIEWS.json",
+      "contact": "projects/cpp_weave_style_pilot/WEAVE_NATIVE_CPP20_BATCHED_R13_CONTACT.html"
+    },
+    "fibre": {
+      "status": "PASS_SCOPED_CPP20_NATIVE_FIBRES",
+      "realGPUInstances": 13121,
+      "sourceBased": true,
+      "loopErrorsByCamera": [
+        0,
+        0
+      ],
+      "windPixelsByCamera": [
+        69686,
+        63499
+      ],
+      "sourceGeometryModified": false,
+      "shadowCasting": "NOT_IMPLEMENTED",
+      "humanArtApproval": "NOT_REVIEWED",
+      "qa": "qa_runs/CPP06_CPP20_FIBRE_NATIVE_R14.json",
+      "contact": "projects/cpp_weave_style_pilot/CPP06_CPP20_NATIVE_FIBRE_CONTACT_R14.html"
+    },
+    "wet": {
+      "status": "PASS_SCOPED_WET_NATIVE",
+      "sourcePart": "Ground.footpath",
+      "frameDeltas": [
+        310,
+        1277,
+        4983,
+        4031
+      ],
+      "loopErrors": 0,
+      "model": "REAL_3D_POINT_LIGHT_SPECULAR_APPROXIMATION_NOT_GEOMETRY_RAYTRACE",
+      "qa": "qa_runs/CPP05_WET_NATIVE_R8.json",
+      "contact": "projects/cpp_weave_style_pilot/CPP05_WET_STONE_NATIVE_CONTACT_R8.html"
+    }
+  },
+  "hardware": {
+    "unmaskedGPU": "ANGLE (Intel, Intel(R) Graphics (0x00007DD1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samplesPerRun": 120,
+    "clock": "gl.finish synchronized CPU+GPU camera pose completion NOT actual video frame pacing",
+    "materialP95ms": [
+      15.400000035762787,
+      13.899999976158142
+    ],
+    "fibreP95ms": [
+      14.5,
+      13.700000047683716
+    ],
+    "materialP50ms": [
+      12.199999988079071,
+      11.899999976158142
+    ],
+    "fibreP50ms": [
+      12,
+      11.400000035762787
+    ],
+    "materialWorstms": [
+      26.100000023841858,
+      18.30000001192093
+    ],
+    "fibreWorstms": [
+      35.5,
+      42.700000047683716
+    ],
+    "olderUnbatchedP95ms": [
+      101.60000002384186,
+      104.09999996423721
+    ],
+    "scoped24fpsLatestRepeats": true,
+    "stableSustainedProduction": "NOT_VERIFIED",
+    "formal7GatePerformance": "NOT_APPROVED"
+  },
+  "tests": {
+    "rootPython": 150,
+    "nodeP3P6": 14,
+    "focusedMovie2sceneWeave": 6,
+    "portableProductionContracts": 8,
+    "distinctCompleted": 178,
+    "rootPythonFailures": 0,
+    "jsFailures": 0,
+    "nativeBrowserSixViewsNotCounted": true,
+    "fullMovie2sceneDiscovery": "TIMED_OUT_PRIOR_R7_NOT_RERUN_AS_FULL_SUITE"
+  },
+  "quality": {
+    "Source": "PASS_SCOPED_SOURCE_SHA",
+    "Shape": "UNCHANGED_REAL_MESH_PLUS_SURFACE_ROOTED_3D_FIBRES",
+    "Surface": "CPP20_PBR_WET_AND_LOCAL_MAPPING_NATIVE_VERIFIED_HUMAN_QA_PENDING",
+    "Motion": "WET_LIGHT_FIBRE_WIND_DETERMINISTIC_LOOP_VERIFIED",
+    "Interaction": "NATIVE_COLLIDERS_UNCHANGED_CONTACT_FULL_SCOPE_PENDING",
+    "Performance": "LATEST_SCOPED_INTEL_D3D11_1080P_P95_PASS_BUT_EARLIER_UNSTABLE",
+    "Revision": "SOURCE_SHA_AND_ARTIFACT_HASH_VERIFIED",
+    "HumanArtReview": "NOT_REVIEWED",
+    "Production": "NOT_APPROVED"
+  },
+  "nextRequired": [
+    "Close 7-Gate independent material direction and curve UV seams.",
+    "Fibre sun/shadow/real LOD/rigged motion/contact visual QA.",
+    "Prolonged real GPU visible-window FPS, thermal and p95 with controlled comparisons.",
+    "Only with approval consider production runtime integration; no masters altered."
+  ],
+  "fullProductionComplete": false,
+  "documentation": "docs/production/CPP_WEAVE_CONTEXT_R8_20261215_TH.md",
+  "skill": ".agents/skills/khosan-weave-material-intelligence/SKILL.md",
+  "handoff": "qa_runs/CPP_WEAVE_CONTEXT_R8_NEXT_RUN.md"
+}

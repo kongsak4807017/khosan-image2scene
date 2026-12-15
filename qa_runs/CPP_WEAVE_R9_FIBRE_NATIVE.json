@@ -1,0 +1,53 @@
+{
+  "schema": "khosan.weave-r9.fibre-shadow-lod-native/1",
+  "status": "PASS_SCOPED_SOURCE_LIT_FIBRES_LOD_SHADOW_PASS",
+  "weave_source_sha256": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+  "root_binary_sha256": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+  "native_html_sha256": "cc1a55e89983559bbbc6b9666224f5dad06330a3124e76ab33682c181f83698d",
+  "source_3d_geometry_untouched": true,
+  "native_colliders_untouched": true,
+  "shadows_native_sun_tSh": "CASTER_AND_RECEIVER_4PCF",
+  "shadow_visual_difference_verified": false,
+  "camera_views": [
+    {
+      "camera": 0,
+      "fibre_vs_none_pixels": 56146,
+      "shadow_enabled_pixel_difference_gt8": 0,
+      "wind_0_to60_pixels": 70616,
+      "loop_0_to120_channel_errors": 1,
+      "full_visible_roots": 13121,
+      "full_caster_roots": 7216,
+      "low_visible_roots": 3149,
+      "low_caster_roots": 1731,
+      "shadow_draw_passes": 5,
+      "shadow_draw_errors": [],
+      "gl_errors": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "camera": 1,
+      "fibre_vs_none_pixels": 57647,
+      "shadow_enabled_pixel_difference_gt8": 1009,
+      "wind_0_to60_pixels": 66040,
+      "loop_0_to120_channel_errors": 2,
+      "full_visible_roots": 13121,
+      "full_caster_roots": 7216,
+      "low_visible_roots": 3149,
+      "low_caster_roots": 1731,
+      "shadow_draw_passes": 11,
+      "shadow_draw_errors": [],
+      "gl_errors": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "js_errors": [],
+  "software_GPU_test_only": true,
+  "human_art_approval": "NOT_REVIEWED",
+  "production_ready": false
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "khosan.weave-fibre-r9/1",
+  "source_native_sha256": "db768065a80bebfdc4eff17d6ab1a45faa54ef94cc4e99233ef35a4b5a9fb272",
+  "weave_sha256": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+  "root_sha256": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+  "result_html": "facade_fibre_lit_shadow_r9.html",
+  "result_sha256": "cc1a55e89983559bbbc6b9666224f5dad06330a3124e76ab33682c181f83698d",
+  "roots": 13121,
+  "lighting": "WEAVE_SUN_AMBIENT_FOG",
+  "shadow": "NATIVE_TSH_CASTER_AND_PCF_RECEIVER",
+  "LOD": "O1_CAMERA_RANGE_PREFIX",
+  "source_geometry_modified": false,
+  "source_collider_modified": false,
+  "native_master_modified": false,
+  "native_qa": "NOT_RUN",
+  "human_approval": "NOT_REVIEWED"
+}

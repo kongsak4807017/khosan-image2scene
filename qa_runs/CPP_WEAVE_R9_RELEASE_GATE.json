@@ -1,0 +1,49 @@
+{
+  "schema": "khosan.weave-r9-release-gate/1",
+  "status": "REVIEW_REQUIRED_NOT_PRODUCTION",
+  "evidence_level": "QA_RECEIPTS_ONLY_NOT_FRESH_RUNTIME",
+  "inputs": {
+    "curve": "11262b790cd56a015b2749cf3ef61f3dcf0c4c7757904225e84bd9cbcdd6989a",
+    "fibre": "cc1a55e89983559bbbc6b9666224f5dad06330a3124e76ab33682c181f83698d",
+    "cpp20_roots": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+    "gpu_renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007DD1) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "gates": {
+    "source_revision_relationships": "PASS_METADATA_REVISION_BINDING",
+    "surface_curve_source_arclength": "PASS_SCOPED_CODE_AND_NATIVE",
+    "surface_curve_visible_A_B": "UNPROVEN_NEEDS_OWNER_REVIEW",
+    "fibre_sun_light_and_native_tSh": "PASS_SCOPED_NATIVE",
+    "fibre_shadow_visible_all_tested_views": "BLOCKED_VISUAL_SHADOW_ANGLE",
+    "performance_actual_D3D11_1080p": "PASS_SCOPED_FORCED_GL_FINISH",
+    "performance_LOD_measured_fps_gain": "NOT_DEMONSTRATED",
+    "production_sustained_frame_pacing": "NOT_VERIFIED",
+    "production_rights": "NOT_VERIFIED",
+    "production_art_director_7_gates": "NOT_VERIFIED",
+    "production_human_approval": "NOT_REVIEWED",
+    "production_release": "DENIED"
+  },
+  "raw_counts": {
+    "curve_focused_views": 3,
+    "max_curve_changed_pixels": 0,
+    "fibre_cameras": 2,
+    "shadow_changed_pixels_by_view": [
+      0,
+      1009
+    ],
+    "full_roots": 13121,
+    "low_roots": 3149,
+    "full_p95_ms": 10.400000035762787,
+    "low_p95_ms": 11.199999988079071
+  },
+  "production_approved": false,
+  "picture_lock_allowed": false,
+  "native_master_export_allowed": false,
+  "auto_publish": false,
+  "human_art_review": "NOT_REVIEWED",
+  "next_required": [
+    "Verify nontrivial curved-wood texture visual continuity with source-part closeups and owner QA",
+    "Demonstrate useful fibre shadows across every acceptance camera",
+    "Demonstrate GPU LOD FPS gain in matched repeat runs and real playback frame pacing",
+    "Complete independent 7-Gate Art Director and owner rights/picture lock"
+  ]
+}
