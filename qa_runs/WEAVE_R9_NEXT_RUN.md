@@ -11,6 +11,10 @@
 - Native QA: python -B -m tools.weave_r9_harness --mode native-qa --run-prefix projects/cpp_weave_style_pilot/R9_USER_RUN_001
 - GPU Intel D3D11 test: python -B -m qa.weave_r9_hardware --samples 96
 
+## Privacy-preserving original photo attestation
+
+A GitHub portable checkout does not contain the two original Joni reference JPEG frames. The original Movie2Scene load_object_plan() MUST continue to reject missing/mismatched source photos before new picture lock. R9 introduces pipeline/weave_portable_source.py using source-bound verified_canonical.weave.json, with exact object-plan SHA + material index SHA + compiled geometry SHA + 66 PBR texture/part SHA; it records missing-photo status and denies human/production approval. The one-command harness explicitly uses this attested-only path for code/GPU derivative builds and QA; no source photos are uploaded. See CI portable job. The raw photo can be reintroduced by an authorized owner later for real source/picture lock, not silently fabricated.
+
 ## R9 delivered work and receipts
 - runtime/weave/curved_uv_r9.js: deterministic per-vertex actual source SWEEP metre arc-length + section perimeter, CAGE rim source profile, local triplanar for other CAGE / TRANSFORM, fail-closed topology. 6/6 Node tests.
 - pipeline/weave_curve_uv_r9.py: new opt-in source-bound Weave WebGL2 derivative with actual curve UV attr and safe GLSL tangent; native source 4 sweeps/1 rim/20 triplanar parts, six authored camera + four closeups, no JS/GL errors; visual image improvement is subtle, NOT owner-approved.

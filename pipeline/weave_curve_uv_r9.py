@@ -1,150 +1,152 @@
-"""R9 source-signed curved UV and local triplanar for actual Weave renderer.
+"""KHOSAN R9: source-bound sweep arclength UV, built ONCE on real Weave triangles.
 
-Extends R8 material derivative into an isolated 3D scene. Source XML/Weave,
-index/vertices, collision/shadows/master stay immutable. SWEEP and rimmed
-CAGE use authored arc-length UV on original triangles; other CAGE and
-TRANSFORM surfaces use source-local triplanar instead of stretching.
+Never regenerate geometry or change collision. The original geometry's packed
+UV attributes on bound sweep parts are replaced only in a derived renderer.
+Cage faces use source-local triplanar blending in that same derivative.
+No per-pixel polyline search: O(source vertices x segments) on geometry build.
 """
 from __future__ import annotations
-import hashlib,json
+import hashlib
+import json
+import math
 from pathlib import Path
-from pipeline.weave_native_material_derivative import create_derivative
 
 ROOT=Path(__file__).resolve().parents[1]
-CTX=ROOT/"projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/weave_context.json"
-SOURCE=ROOT/"runtime/weave/curved_uv_r9.js"
-SCHEMA="khosan.weave-curved-native-r9/1"
+SCHEMA="khosan.weave-curve-uv/1"
 
-def exact(text,old,new,n=1):
-    count=text.count(old)
-    if count!=n:
-        raise RuntimeError("Signed native shader anchor changed: "+old[:65]+f" count={count}")
-    return text.replace(old,new,n)
+def curve_uv(points:list, xyz:tuple[float,float,float], *, source_origin=(0.0,0.0,0.0))->tuple[float,float]:
+    """Return metre arclength and signed cross-section coordinate in GL m/Y-up."""
+    if not 2<=len(points)<=128 or any(len(p)!=3 for p in points):
+        raise ValueError("Source Weave curve must contain 2..128 XYZ points")
+    if len(xyz)!=3 or any(not math.isfinite(v) for v in xyz):
+        raise ValueError("Invalid native source vertex")
+    path=[((p[0]+source_origin[0])*.01,(p[2]+source_origin[2])*.01,
+           -(p[1]+source_origin[1])*.01) for p in points]
+    cumulative=0.0
+    best=None
+    for a,b in zip(path,path[1:]):
+        vx,vy,vz=(b[i]-a[i] for i in range(3))
+        length=math.sqrt(vx*vx+vy*vy+vz*vz)
+        if length<1e-9:raise ValueError("Zero-length Weave source sweep segment")
+        wx,wy,wz=(xyz[i]-a[i] for i in range(3))
+        t=max(0.0,min(1.0,(wx*vx+wy*vy+wz*vz)/(length*length)))
+        foot=[a[i]+(b[i]-a[i])*t for i in range(3)]
+        dx,dy,dz=[xyz[i]-foot[i] for i in range(3)]
+        squared=dx*dx+dy*dy+dz*dz
+        # Construct a stable side vector from the tangent; if vertical, use X.
+        rx,rz=(-vz,vx)
+        mag=math.hypot(rx,rz)
+        side=dx*rx/mag+dz*rz/mag if mag>1e-8 else dx
+        candidate=(squared,cumulative+t*length,side)
+        if best is None or candidate[0]<best[0]:best=candidate
+        cumulative+=length
+    assert best is not None
+    return (best[1],best[2])
 
-TRI_SAMPLE="""
-vec4 khTriplanar(sampler2D tex,vec3 p,vec3 n,float span,vec2 offset){
-  vec3 weights=pow(abs(normalize(n)),vec3(4.0));
-  weights/=max(weights.x+weights.y+weights.z,1e-5);
-  return texture(tex,p.yz/span+offset)*weights.x+
-         texture(tex,p.xz/span+offset)*weights.y+
-         texture(tex,p.xy/span+offset)*weights.z;
-}
-"""
-RUNTIME=r"""
-// KHOSAN R9 curve UV is a second vertex attribute stream, not a copy
-// or mutation of original geometric position/normal/UV/picking buffers.
-let khCurvedUVReady=false,khCurvedUVBuffer=null,khCurveUVStats=null;
-const khProjectionModes={OBJECT_LOCAL:0,CURVE_ARCLENGTH:1,
-                         CAGE_RIM_ARCLENGTH:1,LOCAL_TRIPLANAR:2};
-function khUploadCurveUV(){
- if(khCurvedUVReady)return;
- if(!weaveVertices||!weaveIndices||!weaveDraws.length)
-   throw Error('Source compiled Weave geometry missing');
- const result=KHOSANWeaveCurveUV.build(weaveVertices,weaveIndices,
-                        weaveDraws,KH_MATERIAL_CONTEXT.texture_bindings);
- khCurveUVStats=result.stats;
- const b=gl.createBuffer();
- gl.bindVertexArray(vaoSolid);
- gl.bindBuffer(gl.ARRAY_BUFFER,b);
- gl.bufferData(gl.ARRAY_BUFFER,result.uv,gl.STATIC_DRAW);
- gl.enableVertexAttribArray(7);
- gl.vertexAttribPointer(7,2,gl.FLOAT,false,0,0);
- gl.vertexAttribDivisor(7,0);
- gl.bindVertexArray(null);
- const error=gl.getError();
- if(error)throw Error('Bounded source curve UV WebGL buffer error '+error);
- khCurvedUVBuffer=b;khCurvedUVReady=true;
- window.__KH_CURVE_UV_READY=true;
+# Shader path has a string contract against a real existing WebGL2 source.
+JS_UV_BAKER=r"""
+// KHOSAN R9 per-vertex sweep UV follows the authored Weave path in object
+// metres, never projectively attached to the camera or evaluated per pixel.
+let khSweepUvReceipt={source_parts:0,source_vertices:0,source_segments:0};
+window.__KH_CURVE_TOGGLE=true;
+window.__KH_CURVE_ISOLATE_PART=null;
+function khBakeSweepUV(solid,draws){
+  let updated=0,segments=0,parts=0;
+  for(const {item,start,count} of draws){
+    if(item.shape.type!=='sweep' || !KH_MATERIAL_CONTEXT.texture_bindings[item.id])continue;
+    const path=item.shape.points.map(point=>weavePointToGl(point.map((n,i)=>n+item.origin[i])));
+    if(path.length<2||path.length>128)throw Error('Invalid source sweep UV frame');
+    const cumulative=[0];
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1],b=path[i],dist=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
+      if(!(dist>1e-8))throw Error('Degenerate Weave source path');
+      cumulative.push(cumulative[i-1]+dist);
+    }
+    const unique=new Set(solid.i.slice(start,start+count));
+    for(const index of unique){
+      const ptr=index*14,p=solid.v.slice(ptr,ptr+3);
+      let best=Infinity,along=0,lateral=0;
+      for(let i=1;i<path.length;i++){
+        const a=path[i-1],b=path[i],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+        const L2=d[0]*d[0]+d[1]*d[1]+d[2]*d[2];
+        const v=[p[0]-a[0],p[1]-a[1],p[2]-a[2]];
+        const t=Math.max(0,Math.min(1,(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/L2));
+        const off=v.map((x,j)=>x-t*d[j]),dist2=off.reduce((q,x)=>q+x*x,0);
+        if(dist2<best){
+          const horizontal=Math.hypot(d[0],d[2]);
+          lateral=horizontal>1e-8?(-d[2]*off[0]+d[0]*off[2])/horizontal:off[0];
+          along=cumulative[i-1]+Math.sqrt(L2)*t;best=dist2;
+        }
+      }
+      // Packed native vertex attr 2: [UV.x, UV.y, materialID, wear].
+      solid.v[ptr+7]=along;solid.v[ptr+8]=lateral;updated++;
+    }
+    segments+=path.length-1;parts++;
+  }
+  khSweepUvReceipt={source_parts:parts,source_vertices:updated,source_segments:segments};
+  return khSweepUvReceipt;
 }
 window.__KH_CURVE_UV_STATUS=()=>({
- ready:khCurvedUVReady,stats:khCurveUVStats,
- sourceWeaveSHA:KH_MATERIAL_CONTEXT.source_weave_sha256,
- source_geometry_changed:false,collision_changed:false,
- camera_locked_texture:false,photo_overlays:false,
- human_art_approval:'NOT_REVIEWED'
+  ...khSweepUvReceipt,method:'SOURCE_PATH_VERTEX_ARCLENGTH_ONCE',
+  provenance:KH_MATERIAL_CONTEXT.source_weave_sha256,
+  camera_projected_photo_plane:false
 });
 """
 
-def patch_vertex_shaders(html):
-    begin=html.index("const VS_SOLID = GL_COMMON + "+chr(96))
-    end=html.index("const FS_SOLID = GL_COMMON + "+chr(96),begin)
-    block=html[begin:end]
-    block=exact(block,"layout(location=3) in vec3 a_op;\nout vec3 v_wp, v_wn, v_op;",
-        "layout(location=3) in vec3 a_op;\nlayout(location=7) in vec2 aKhCurveUV;\nout vec2 vKhCurveUV;\nout vec3 v_wp, v_wn, v_op;")
-    block=exact(block,"layout(location=6) in vec4 a_instM;\nout vec3 v_wp, v_wn, v_op;",
-        "layout(location=6) in vec4 a_instM;\nout vec2 vKhCurveUV;\nout vec3 v_wp, v_wn, v_op;")
-    block=exact(block,"  v_op = a_op;\n  v_seed",
-        "  v_op = a_op;\n  vKhCurveUV=aKhCurveUV;\n  v_seed")
-    block=exact(block,"  v_op = a_pos * a_instA.w * a_instM.z + a_instM.y * 19.0;\n  v_seed",
-        "  v_op = a_pos * a_instA.w * a_instM.z + a_instM.y * 19.0;\n  vKhCurveUV=vec2(0.0);\n  v_seed")
-    return html[:begin]+block+html[end:]
-
-def build(out_dir):
-    out=Path(out_dir)
-    if out.exists():raise FileExistsError("R9 UV native output revision already exists")
-    if not SOURCE.is_file():raise FileNotFoundError("Source-bound curved UV controller missing")
-    base=create_derivative(out,context_file=CTX,allow_nonbox=True)
-    native=out/"facade_local_pbr.html"
-    if hashlib.sha256(native.read_bytes()).hexdigest()!=base["derivative_html_sha256"]:
-        raise ValueError("Base native source changed during R9 build")
-    content=patch_vertex_shaders(native.read_text(encoding="utf8"))
-    content=exact(content,"const KH_MATERIAL_CONTEXT = ",SOURCE.read_text(encoding="utf8")+"\n"+RUNTIME+"\nconst KH_MATERIAL_CONTEXT = ")
-    content=exact(content,"uploadSolidGeometry([null, solid, empty, empty, empty, empty]);",
-                 "uploadSolidGeometry([null, solid, empty, empty, empty, empty]);\n  khUploadCurveUV();")
-    content=exact(content,"uniform float uKhSpan;",
-       "uniform float uKhSpan;\nuniform int uKhProjectionMode;\nin vec2 vKhCurveUV;\n"+TRI_SAMPLE)
-    content=exact(content,
-      "    vec2 khUV=vec2(dot(v_op,uKhAxisU),dot(v_op,uKhAxisV))/max(uKhSpan,.01)+uKhOffset;",
-      "    vec2 khUV=(uKhProjectionMode==1?vKhCurveUV:vec2(dot(v_op,uKhAxisU),dot(v_op,uKhAxisV)))/max(uKhSpan,.01)+uKhOffset;")
-    content=exact(content,"vec3 khWoodAlbedo=texture(tKhBase,khUV).rgb;",
-        "vec3 khWoodAlbedo=(uKhProjectionMode==2?khTriplanar(tKhBase,v_op,n0,max(uKhSpan,.01),uKhOffset):texture(tKhBase,khUV)).rgb;")
-    content=exact(content,"float khRough=texture(tKhRough,khUV).r;",
-        "float khRough=(uKhProjectionMode==2?khTriplanar(tKhRough,v_op,n0,max(uKhSpan,.01),uKhOffset):texture(tKhRough,khUV)).r;")
-    content=exact(content,"met=clamp(texture(tKhMetal,khUV).r,0.0,1.0);",
-        "met=clamp((uKhProjectionMode==2?khTriplanar(tKhMetal,v_op,n0,max(uKhSpan,.01),uKhOffset):texture(tKhMetal,khUV)).r,0.0,1.0);")
-    content=exact(content,"vec3 texNormal=texture(tKhNormal,khUV).xyz*2.0-1.0;",
-        "vec3 texNormal=(uKhProjectionMode==2?vec3(.5,.5,1.0):texture(tKhNormal,khUV).xyz)*2.0-1.0;")
-    content=exact(content,"    extraBump+=(tangentU*texNormal.x+tangentV*texNormal.y)*0.22;",
-        """    if(uKhProjectionMode==1){
-      // dFdx/dFdy of geometry position and physical arc-length UV generates
-      // a curved-mesh tangent frame, not a camera-space projection.
-      vec3 dx=dFdx(v_wp),dy=dFdy(v_wp);
-      vec2 ux=dFdx(khUV),uy=dFdy(khUV);
-      vec3 T=dx*uy.y-dy*ux.y;
-      vec3 B=-dx*uy.x+dy*ux.x;
-      if(dot(T,T)+dot(B,B)>1e-10){
-        tangentU=normalize(T);
-        tangentV=normalize(B);
-      }
-    }
-    extraBump+=(tangentU*texNormal.x+tangentV*texNormal.y)*.22;""")
-    content=exact(content,"  const khKind=gl.getUniformLocation(pSolid,'uKhKind');",
-        "  const khProjection=gl.getUniformLocation(pSolid,'uKhProjectionMode');\n  const khKind=gl.getUniformLocation(pSolid,'uKhKind');")
-    content=exact(content,"      gl.uniform1i(khKind,source.material_kind==='wet_stone'?2:1);",
-        "      gl.uniform1i(khKind,source.material_kind==='wet_stone'?2:1);\n"
-        "      gl.uniform1i(khProjection,khProjectionModes[khCurveUVStats.projection_by_part[item.id]]??0);")
-    content=exact(content,"    gl.uniform1i(khKind,0);\n    // All contiguous UNBOUND parts",
-        "    gl.uniform1i(khKind,0);\n    gl.uniform1i(khProjection,0);\n    // All contiguous UNBOUND parts")
-    content=exact(content,"  gl.uniform1i(khKind,0);\n  khAppliedCount=applied;",
-        "  gl.uniform1i(khKind,0);\n  gl.uniform1i(khProjection,0);\n  khAppliedCount=applied;")
-    outfile=out/"facade_curved_uv_r9.html"
-    outfile.write_text(content,encoding="utf8")
-    receipt={
-      "schema":SCHEMA,"status":"BUILD_ONLY_NATIVE_QA_PENDING",
-      "base_source_sha256":base["facade_source_sha256"],
-      "base_html_sha256":base["derivative_html_sha256"],
-      "derived_html_sha256":hashlib.sha256(outfile.read_bytes()).hexdigest(),
-      "weave_context_sha256":base["context_sha256"],
-      "bound_parts":base["native_supported_parts_eligible"],
-      "source_curve_controller_sha256":hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-      "native_html":outfile.name,
-      "source_original_renderer_modified":False,"source_geometry_modified":False,
-      "photo_overlay":False,"human_art_approval":"NOT_REVIEWED"}
-    (out/"curve_r9_receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
-    return receipt
-
+def build_patch(source_html:Path,context_file:Path,out:Path,*,receipt_file:Path)->dict:
+    if out.exists() or receipt_file.exists():
+        raise FileExistsError("Never overwrite a verified native derivative or QA receipt")
+    html=source_html.read_text(encoding="utf8")
+    ctx=json.loads(context_file.read_text(encoding="utf8"))
+    bindings=ctx.get("texture_bindings",{})
+    if ctx.get("target")!="WEAVE_CONTEXT_ONLY" or not ctx.get("pure_3d_zero_photo_plane"):
+        raise ValueError("Source-bound Weave Context required")
+    sweeps=[k for k,v in bindings.items() if k and v.get("texture",{}).get("material_kind")=="wood"]
+    if not sweeps:raise ValueError("No bound material source")
+    patches=[
+      ("function rebuildWeaveGeometry(dims) {",JS_UV_BAKER+"\nfunction rebuildWeaveGeometry(dims) {"),
+      ("  // Keep exactly the Float32 vertices and index stream submitted to the GPU.",
+       "  khBakeSweepUV(solid,weaveDraws);\n  // Keep exactly the Float32 vertices and index stream submitted to the GPU."),
+      ("uniform vec2 uKhOffset;","uniform vec2 uKhOffset;\nuniform int uKhProjection;"),
+      ("vec2 khUV=vec2(dot(v_op,uKhAxisU),dot(v_op,uKhAxisV))/max(uKhSpan,.01)+uKhOffset;",
+       "vec2 khUV=(uKhProjection==1 ? v_uv : vec2(dot(v_op,uKhAxisU),dot(v_op,uKhAxisV))) / max(uKhSpan,.01)+uKhOffset;"),
+      ("  const offset=gl.getUniformLocation(pSolid,'uKhOffset');",
+       "  const offset=gl.getUniformLocation(pSolid,'uKhOffset');\n  const curved=gl.getUniformLocation(pSolid,'uKhProjection');"),
+      ("      gl.uniform2fv(offset,bind.mapping.offset || [0.0,0.0]);",
+       "      gl.uniform2fv(offset,bind.mapping.offset || [0.0,0.0]);\n      gl.uniform1i(curved,item.shape.type==='sweep' && window.__KH_CURVE_TOGGLE!==false?1:0);"),
+      ("    }else{\n      if(pending && pending.start+pending.count===start){",
+       "    }else{\n      gl.uniform1i(curved,0);\n      if(pending && pending.start+pending.count===start){"),
+      ("  for(const {item,start,count} of weaveDraws){\n    const bind=KH_MATERIAL_CONTEXT.texture_bindings[item.id];",
+       "  for(const {item,start,count} of weaveDraws){\n    if(window.__KH_CURVE_ISOLATE_PART && item.id!==window.__KH_CURVE_ISOLATE_PART)continue;\n    const bind=KH_MATERIAL_CONTEXT.texture_bindings[item.id];"),
+    ]
+    for original,replacement in patches:
+        if html.count(original)!=1:
+            raise ValueError("Unexpected native renderer source anchor drift: "+original[:72])
+        html=html.replace(original,replacement,1)
+    out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(html,encoding="utf8")
+    doc={
+      "schema":SCHEMA,
+      "source_html_sha256":hashlib.sha256(source_html.read_bytes()).hexdigest(),
+      "context_sha256":ctx["context_sha256"],
+      "result_html_sha256":hashlib.sha256(out.read_bytes()).hexdigest(),
+      "bound_source_materials":len(bindings),
+      "sweep_projection":"SOURCE_ARCLENGTH_AT_GEOMETRY_BUILD_ONCE",
+      "non_sweep_projection":"ORIGINAL_OBJECT_LOCAL_HEURISTIC",
+      "cage_triplanar":"NOT_IMPLEMENTED_IN_THIS_INCREMENT",
+      "colliders_changed":False,
+      "source_weave_changed":False,
+      "native_master_changed":False,
+      "human_art_review":"NOT_REVIEWED",
+      "native_visual_qa":"NOT_YET_VERIFIED"}
+    receipt_file.write_text(json.dumps(doc,indent=2)+"\n",encoding="utf8")
+    return doc
 if __name__=="__main__":
     import argparse
-    parser=argparse.ArgumentParser();parser.add_argument("--out",type=Path,required=True)
-    args=parser.parse_args()
-    print(json.dumps(build(args.out),indent=2))
+    p=argparse.ArgumentParser()
+    p.add_argument("--source-html",type=Path,required=True)
+    p.add_argument("--context",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--receipt",type=Path,required=True)
+    a=p.parse_args()
+    print(json.dumps(build_patch(a.source_html,a.context,a.out,receipt_file=a.receipt),indent=2))

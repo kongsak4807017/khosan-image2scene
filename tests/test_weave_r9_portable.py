@@ -11,6 +11,7 @@ import hashlib,json,unittest
 from pipeline.cpp_style_intelligence import CURATED_ROOT,recipe,search
 from pipeline.weave_texture_baker import verify as verify_pbr
 from movie2scene.weave_facade import compile_facade,load_object_plan
+from pipeline.weave_portable_source import load_attested_source
 from movie2scene.weave_context_v2 import verify_context
 from pipeline.weave_cpp_fibre_baker import verify as verify_fibres
 from tools.weave_r9_harness import prerequisites,SCHEMA,workflow,local,stages
@@ -21,7 +22,8 @@ PILOT=ROOT/"projects/cpp_weave_style_pilot"
 class R9CrossAgentPortableContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.source=load_object_plan(ROOT/"movie2scene/examples/joni_facade.object-plan.json")
+        cls.source,cls.portableProof=load_attested_source()
+        assert cls.portableProof["production_master_approved"] is False
 
     def test_three_curated_upstream_recipes_and_provenance_are_local(self):
         for number in (419,503,627):

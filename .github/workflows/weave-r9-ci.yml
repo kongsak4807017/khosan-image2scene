@@ -40,8 +40,8 @@ jobs:
         run: >
           python -B -m tools.weave_r9_harness --mode build
           --run-prefix projects/cpp_weave_style_pilot/R9_CI_PORTABLE
-      - name: Original Weave Facade focused compatibility
-        run: python -B -m unittest movie2scene.tests.test_weave_facade -q
+      - name: Canonical source-attested Weave compiler parity (no proprietary photo)
+        run: python -B -m pipeline.weave_portable_source
 
   msbuild-cpp20:
     name: Windows MSVC C++20 material smoke

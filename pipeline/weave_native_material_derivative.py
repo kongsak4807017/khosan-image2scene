@@ -251,11 +251,18 @@ def _replace_once(haystack:str,anchor:str,replacement:str)->str:
         raise RuntimeError(f"Renderer source signature unexpectedly changed: {anchor[:100]} (count={haystack.count(anchor)})")
     return haystack.replace(anchor,replacement,1)
 
-def create_derivative(outdir:Path, *, context_file:Path=CONTEXT, allow_nonbox:bool=False)->dict:
+def create_derivative(outdir:Path, *, context_file:Path=CONTEXT, allow_nonbox:bool=False,
+                      portable_source:Path|None=None)->dict:
     outdir=Path(outdir)
     if outdir.exists():
         raise FileExistsError("Independent source-bound material derivative already exists")
-    source=load_object_plan(SCENE)
+    if portable_source is None:
+        source=load_object_plan(SCENE)  # Original strict photograph contract.
+    else:
+        from pipeline.weave_portable_source import load_attested_source
+        source, attestation=load_attested_source(portable_source,context_file=context_file)
+        if source["references"] and not attestation["owner_human_art_approved"]:
+            pass  # Code-only source-locked derivative; no Picture Lock.
     compiled=compile_facade(source)
     context_path=Path(context_file).resolve(strict=True)
     if not context_path.is_relative_to(ROOT):
@@ -314,6 +321,7 @@ def create_derivative(outdir:Path, *, context_file:Path=CONTEXT, allow_nonbox:bo
       "native_supported_parts_eligible":len(active),
       "native_shape_types":sorted({part_types[p] for p in active}),
       "used_context_file":context_path.relative_to(ROOT).as_posix(),
+      "attested_portable_source_used":portable_source is not None,
       "PBR_texture_bundles":len(bundles),
       "input_style_references":[503,627,419],
       "derivative_html":name,

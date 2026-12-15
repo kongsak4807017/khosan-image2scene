@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
-from movie2scene.weave_facade import load_object_plan,compile_facade
+from movie2scene.weave_facade import compile_facade
+from pipeline.weave_portable_source import load_attested_source
 from movie2scene.weave_context_v2 import cm_to_gl
 ROOT=Path(__file__).resolve().parents[1]
 STAGE=ROOT/"projects/cpp_weave_style_pilot/JONI_CURVED_UV_NATIVE_R17"
@@ -28,7 +29,8 @@ def run(*,stage:Path=STAGE):
  for file,sha in [("facade_local_pbr.html",base["derivative_html_sha256"]),(curve["native_html"],curve["derived_html_sha256"])]:
   if hashlib.sha256((stage/file).read_bytes()).hexdigest()!=sha:raise ValueError("Native source SHA drift")
  if curve["base_source_sha256"]!=root["source_sha256"]:raise ValueError("Source camera context drift")
- compiled=compile_facade(load_object_plan(ROOT/"movie2scene/examples/joni_facade.object-plan.json"))
+ source,portable_proof=load_attested_source()
+ compiled=compile_facade(source)
  part_map={item["id"]:item for item in compiled["parts"]}
  closeups=[]
  for part_id in ("Balcony.curved_deck","Balcony.fascia_curve","SpiralStair.helix_rail_3","Roof.back_gable_negative"):

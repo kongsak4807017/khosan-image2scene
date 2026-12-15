@@ -11,7 +11,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
-from movie2scene.weave_facade import load_object_plan,compile_facade
+from movie2scene.weave_facade import compile_facade
+from pipeline.weave_portable_source import load_attested_source
 from movie2scene.weave_context_v2 import cm_to_gl
 ROOT=Path(__file__).resolve().parents[1]
 STAGE=ROOT/"projects/cpp_weave_style_pilot/JONI_CURVED_FIBRES_NATIVE_R19"
@@ -37,7 +38,8 @@ def run(*,stage:Path=STAGE):
  pagefile=stage/receipt["native_derivative_html"]
  if hashlib.sha256(pagefile.read_bytes()).hexdigest()!=receipt["derived_html_sha256"]:
   raise ValueError("C++/Weave/R9 native shaded Fibre source SHA drift")
- source=compile_facade(load_object_plan(ROOT/"movie2scene/examples/joni_facade.object-plan.json"))
+ source_attested,portable_proof=load_attested_source()
+ source=compile_facade(source_attested)
  part=next(x for x in source["parts"] if x["id"]=="Ground.footpath")
  p=part["shape"]
  center=cm_to_gl([p["center"][i]+part["origin"][i] for i in range(3)])

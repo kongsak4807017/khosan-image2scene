@@ -33,6 +33,14 @@ Genuine Windows MSVC C++20 compiled materials and source-root data shipped with 
 - projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/
 Re-baking on a supported Windows compiler is optional, source revisions must be checked.
 
+## Original reference media deliberately absent on GitHub
+
+The original Joni object plan references two project JPEG frames with recorded SHA256; those raw photos are **not published or embedded** in the GitHub feature branch. The original strict movie2scene.weave_facade.load_object_plan() retains its requirement to verify actual photo bytes for new image-to-scene source creation and full picture lock.
+
+For source-only reproductions, pipeline.weave_portable_source.load_attested_source() reads the previously verified, immutable canonical resolved Weave snapshot at projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/verified_canonical.weave.json. It checks the original object-plan bytes SHA, material index bytes SHA, canonical Weave source SHA, compiled geometry SHA, all existing part/material PNG SHA and source collision SHA. It explicitly records each absent reference and sets source_reference_missing_blocks_new_picture_lock=true when a new clone does not have the original photo bytes. No pixel revalidation or image-origin ownership can be claimed on GitHub CI. This allows genuinely portable, source-signed C++/WebGL2 engineering **without distributing photographs**, and does not permit production release without new owner rights/picture lock.
+
+The R9 harness --mode build uses the attested snapshot explicitly, not a hidden bypass. Portable mode requires 11 source references, not the old 9. Windows DevSpace with original photos still uses the original source verification elsewhere.
+
 ## Curved geometry mapping
 
 runtime/weave/curved_uv_r9.js reads actual indexed native Weave VBO (14 floats/vertex), retains all geometry indices and source picking, adds a separate source-signed physical UV buffer (location 7). Actual SWEEP uses three-dimensional arc length in metres along path and rectangular cross section perimeter. Four-ring rimmed CAGE uses cap XY and rim perimeter arc; other CAGE/TRANSFORM uses source object-local triplanar fallback. Changed triangulation/invalid source identities fail closed. New builder pipeline/weave_curve_uv_r9.py produces opt-in isolated HTML and GLSL derivative TBN with screen derivatives of the REAL source object positions/UV; no reference-photo cards or camera-locked projection.

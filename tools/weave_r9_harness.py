@@ -16,6 +16,8 @@ SCHEMA="khosan.weave-r9-agent-workflow/1"
 BASE_DIR=Path("projects/cpp_weave_style_pilot")
 PREREQUISITES={
  "main_scene":"movie2scene/examples/joni_facade.object-plan.json",
+ "portable_weave_source":"projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/verified_canonical.weave.json",
+ "portable_loader":"pipeline/weave_portable_source.py",
  "weave_source":"movie2scene/weave_facade.py",
  "context":"projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/weave_context.json",
  "fiber_root_receipt":"projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/fibre_manifest.json",
@@ -89,7 +91,8 @@ def workflow(mode:str,*,run_prefix:Path|None=None)->dict[str,Any]:
         if curve.exists() or fibre.exists():
             raise FileExistsError("Cannot overwrite existing Weave Context run. Use a fresh --run-prefix.")
         result["commands"].append(execute([sys.executable,"-B","-m","pipeline.weave_curve_uv_r9",
-                        "--out",str(curve)],timeout=100))
+                        "--out",str(curve),
+                        "--portable-source",str(local(Path(PREREQUISITES["portable_weave_source"])))],timeout=100))
         a=check_receipt(curve/"curve_r9_receipt.json","derived_html_sha256","native_html")
         result["commands"].append(execute([sys.executable,"-B","-m","pipeline.weave_fibre_light_r9",
                         "--base-curved",str(curve),"--out",str(fibre)],timeout=85))
