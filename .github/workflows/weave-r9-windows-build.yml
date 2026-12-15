@@ -1,0 +1,53 @@
+name: Weave R9 Windows MSVC source rebuild (manual, budgeted)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  msbuild-weave-source:
+    runs-on: windows-2022
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Minimal deterministic Python dependencies
+        run: python -m pip install "numpy>=1.26,<3" "Pillow>=10,<12"
+      - name: Build real source-bound MSVC wood PBR maps
+        shell: pwsh
+        run: |
+          python -B -m pipeline.weave_cpp_backend --material wood --output projects/cpp_weave_style_pilot/material_cpp20_wood_r8 --size 128 --seed 627 --span-m 0.85
+          python -B -m pipeline.weave_cpp_backend --material wet_stone --output projects/cpp_weave_style_pilot/material_cpp20_wet_stone_r8 --size 128 --seed 503 --span-m 1.2
+      - name: Build source-owned Weave context and CPP20 fibre roots
+        shell: pwsh
+        run: |
+          python -B -m pipeline.weave_cpp_r8_context --out projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT
+          python -B -m pipeline.weave_cpp_fibre_baker --out projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2 --count 15000
+      - name: Build isolated full 3D derivative and R9 variants
+        shell: pwsh
+        run: |
+          python -B -m pipeline.weave_native_material_derivative --out projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13 --context projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/weave_context.json --include-nonbox
+          python -B -m pipeline.weave_native_fibre_derivative --out projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R14
+          python -B -m pipeline.weave_fibre_lighting_r9 --out projects/cpp_weave_style_pilot/R9_CI_FIBRE_DERIVATIVE
+          python -B -m pipeline.weave_curve_uv_r9 --source-html projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13/facade_local_pbr.html --context projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13/weave_material_context.json --out projects/cpp_weave_style_pilot/R9_CI_CURVE_UV_native.html --receipt projects/cpp_weave_style_pilot/R9_CI_CURVE_UV_receipt.json
+      - name: Static source and cache unit tests only (not GPU/art approval)
+        shell: pwsh
+        run: |
+          python -B -m unittest discover -s tests -p test_weave_r9.py -v
+          python -B -c "from pathlib import Path; from pipeline.weave_texture_baker import verify; base=Path('projects/cpp_weave_style_pilot'); [verify(base/f'material_cpp20_{x}_r8') for x in ['wood','wet_stone']]; print('CPP20_PBR_VERIFIED')"
+      - name: Save only receipts, never masters/big reference media
+        uses: actions/upload-artifact@v4
+        with:
+          name: weave-r9-windows-source-proofs
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            projects/cpp_weave_style_pilot/material_cpp20_wood_r8/texture_manifest.json
+            projects/cpp_weave_style_pilot/material_cpp20_wet_stone_r8/texture_manifest.json
+            projects/cpp_weave_style_pilot/R8_CPP20_WEAVE_CONTEXT/texture_plan.json
+            projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/fibre_manifest.json
+            projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13/material_derivative_receipt.json
+            projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R14/cpp06_fibre_derivative_receipt.json
+            projects/cpp_weave_style_pilot/R9_CI_FIBRE_DERIVATIVE/r9_fibre_receipt.json
+            projects/cpp_weave_style_pilot/R9_CI_CURVE_UV_receipt.json
