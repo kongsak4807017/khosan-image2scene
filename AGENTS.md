@@ -1,4 +1,8 @@
-# Image2Scene & Oriverse Weave Engineering Rules
+# Image2Scene Engineering Rules — Weave Context First (2026-12-15)
+
+**Active user requirement for Image2Scene material/texture work: use KHOSAN Movie2Scene Weave Context ONLY. DO NOT call Oriverse editor/MCP/plugins.** Historical Oriverse coordinate descriptions below are legacy reference for centimetre/Z-up geometry, not a runtime tool dependency. Maintain original Pure3D renderer/production masters and evidence gates. Start R9 with `python -B -m tools.weave_r9_harness --mode verify`, then consult `.agents/skills/khosan-weave-material-intelligence/SKILL.md`; publish source changes only after deterministic source verification. Preserve zero-photo-overlay and 7-Gate Art Director policy.
+
+## Historical engineering contracts and reference geometry model
 
 Strict invariants discovered across `Image2Scene` WebGL2 development, Eric Heitz / CVPR 2025 research integration, and the KHOSAN Oriverse Weave guide (`ORIVERSE_WEAVE_COMMUNICATION_MODELING_GUIDE_TH_20261111.md`).
 

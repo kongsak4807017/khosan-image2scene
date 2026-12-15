@@ -1,0 +1,42 @@
+{
+  "schema": "khosan.weave-source-fibres-cpp20/1",
+  "source_weave_sha256": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+  "compiled_source_geometry_sha256": "3da4daec7f227f79cee274c468fc498515d66ce7562ce256b8a083f53a79198c",
+  "physical_source_part": "Ground.terrain",
+  "excluded_source_part": "Ground.footpath",
+  "selected_source_face": "inner_upward_face_of_compiled_bevelBox",
+  "top_surface_height_m": 0.0,
+  "region_xz_m": [
+    3.54,
+    10.84,
+    -1.14,
+    5.46
+  ],
+  "source_path_exclusion_padding_m": 0.19,
+  "fibre_extent_m": 0.075,
+  "seed": 419,
+  "requested_roots": 15000,
+  "retained_roots": 13121,
+  "excluded_path_roots": 1879,
+  "binary": "fibre_roots_f32le.bin",
+  "binary_sha256": "e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90",
+  "per_instance_floats": 7,
+  "format": "IEEE754_LITTLE_ENDIAN_F32_XYZ_ROOT_XYZ_TIP_PHASE",
+  "source_cpp_sha256": {
+    "cli": "32f9a66a07931d7b83e806787252f95f2ee12fc43421c09d57f66c1e5e27495d",
+    "kernel": "9df70a210a95a73867228624aa66365d2022bd746ac63fe802f38bc6dbe00217"
+  },
+  "compiler_receipt": {
+    "compiler": "MSVC_C++20_BUILD_TOOLS",
+    "compiler_binary": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "compiler_sha256": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+    "compile_diagnostics": "bake_fibre_roots.cpp\n"
+  },
+  "producer": "WINDOWS_MSVC_CPP20_BARYCENTRIC_MESH_ROOT",
+  "native_gpu_fibres_tested": false,
+  "fibre_wind_visual_behavior": "NOT_YET_VERIFIED",
+  "human_art_approval": "NOT_REVIEWED",
+  "production_master_modified": false,
+  "oriverse_used": false,
+  "pure_3d_without_photos": true
+}

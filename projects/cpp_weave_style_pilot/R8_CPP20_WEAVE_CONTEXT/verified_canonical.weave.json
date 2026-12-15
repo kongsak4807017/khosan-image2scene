@@ -1,0 +1,405 @@
+{
+  "cameras": [
+    {
+      "eye_cm": [
+        1430,
+        -810,
+        675
+      ],
+      "fov_deg": 43,
+      "name": "FrontThreeQuarter",
+      "target_cm": [
+        160,
+        0,
+        343
+      ]
+    },
+    {
+      "eye_cm": [
+        1570,
+        0,
+        445
+      ],
+      "fov_deg": 38,
+      "name": "FrontElevation",
+      "target_cm": [
+        190,
+        0,
+        355
+      ]
+    },
+    {
+      "eye_cm": [
+        1010,
+        1080,
+        560
+      ],
+      "fov_deg": 42,
+      "name": "SpiralThreeQuarter",
+      "target_cm": [
+        160,
+        60,
+        350
+      ]
+    },
+    {
+      "eye_cm": [
+        650,
+        1260,
+        390
+      ],
+      "fov_deg": 41,
+      "name": "BalconyProfile",
+      "target_cm": [
+        240,
+        140,
+        410
+      ]
+    },
+    {
+      "eye_cm": [
+        1120,
+        550,
+        1190
+      ],
+      "fov_deg": 41,
+      "name": "RoofAndSolar",
+      "target_cm": [
+        40,
+        0,
+        510
+      ]
+    },
+    {
+      "eye_cm": [
+        -1170,
+        -970,
+        510
+      ],
+      "fov_deg": 41,
+      "name": "BackThreeQuarter",
+      "target_cm": [
+        25,
+        35,
+        370
+      ]
+    }
+  ],
+  "coordinate_system": "weave_cm_zup",
+  "forward": "+X",
+  "lighting": {
+    "exposure": 0.94,
+    "fog_density": 0.0018,
+    "sky_horizon_linear": [
+      0.51,
+      0.65,
+      0.79
+    ],
+    "sky_top_linear": [
+      0.24,
+      0.49,
+      0.78
+    ],
+    "sun_azimuth_deg": -47,
+    "sun_elevation_deg": 42,
+    "sun_intensity": 1.15
+  },
+  "location_id": "loc_00",
+  "material_index_sha256": "6a66f4429d47582b08c50e2a786e3bf7a34ddef41bfdf2f7a28b2504c8921d92",
+  "materials": {
+    "Concrete": {
+      "albedo_linear": [
+        0.41,
+        0.39,
+        0.34
+      ],
+      "authority": "catalog_with_authored_overrides",
+      "category": "Soil/Rock",
+      "material_uid": "stone.concrete_pier.weathered",
+      "metallic": 0.0,
+      "roughness": 0.8899999999999999,
+      "slot": 12
+    },
+    "Deck": {
+      "albedo_linear": [
+        0.48,
+        0.258,
+        0.11
+      ],
+      "authority": "catalog_with_authored_overrides",
+      "category": "Timber/Wood",
+      "material_uid": "wood.thai_hardwood.weathered",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "slot": 5
+    },
+    "Glazing": {
+      "albedo_linear": [
+        0.068,
+        0.1,
+        0.12
+      ],
+      "authority": "authored",
+      "metallic": 0.25,
+      "roughness": 0.18,
+      "slot": 3
+    },
+    "Grass": {
+      "albedo_linear": [
+        0.19,
+        0.28,
+        0.084
+      ],
+      "authority": "authored",
+      "metallic": 0,
+      "roughness": 0.87,
+      "slot": 0
+    },
+    "Interior": {
+      "albedo_linear": [
+        0.55,
+        0.45,
+        0.33
+      ],
+      "authority": "authored",
+      "metallic": 0,
+      "roughness": 0.79,
+      "slot": 8
+    },
+    "PanelGrid": {
+      "albedo_linear": [
+        0.26,
+        0.32,
+        0.35
+      ],
+      "authority": "authored",
+      "metallic": 0.56,
+      "roughness": 0.27,
+      "slot": 21
+    },
+    "PathStone": {
+      "albedo_linear": [
+        0.31,
+        0.3,
+        0.255
+      ],
+      "authority": "authored",
+      "metallic": 0,
+      "roughness": 0.84,
+      "slot": 6
+    },
+    "Ridge": {
+      "albedo_linear": [
+        0.47,
+        0.15,
+        0.061
+      ],
+      "authority": "authored",
+      "metallic": 0,
+      "roughness": 0.66,
+      "slot": 13
+    },
+    "Solar": {
+      "albedo_linear": [
+        0.019,
+        0.043,
+        0.094
+      ],
+      "authority": "authored",
+      "metallic": 0.16,
+      "roughness": 0.31,
+      "slot": 4
+    },
+    "Steel": {
+      "albedo_linear": [
+        0.034,
+        0.038,
+        0.042
+      ],
+      "authority": "authored",
+      "metallic": 0.62,
+      "roughness": 0.39,
+      "slot": 10
+    },
+    "Tile": {
+      "albedo_linear": [
+        0.44,
+        0.132,
+        0.052
+      ],
+      "authority": "authored",
+      "metallic": 0,
+      "roughness": 0.65,
+      "slot": 2
+    },
+    "Timber": {
+      "albedo_linear": [
+        0.36,
+        0.183,
+        0.073
+      ],
+      "authority": "catalog_with_authored_overrides",
+      "category": "Timber/Wood",
+      "material_uid": "wood.thai_hardwood.weathered",
+      "metallic": 0.0,
+      "roughness": 0.8400000000000001,
+      "slot": 1
+    }
+  },
+  "objects": {
+    "Balcony": {
+      "class": "curved_balcony",
+      "evidence": {
+        "authority": "observed",
+        "frames": [
+          1,
+          217
+        ],
+        "note": "Curved timber deck with dark rails. Radius, guard height and structure are authored."
+      },
+      "grammar_uid": "arch.curved_timber_balcony",
+      "params": {
+        "deck_cm": 22,
+        "half_width_cm": 284,
+        "projection_cm": 149,
+        "rail_cm": 95
+      },
+      "position_cm": [
+        240,
+        43,
+        345
+      ]
+    },
+    "EntryStair": {
+      "class": "straight_stair",
+      "evidence": {
+        "authority": "observed",
+        "frames": [
+          1,
+          217
+        ],
+        "note": "Front straight flight leading to the first-level landing. Dimensions and step count are authored."
+      },
+      "grammar_uid": "arch.straight_timber_stair",
+      "params": {
+        "rise_cm": 105,
+        "run_cm": 210,
+        "steps": 7,
+        "width_cm": 207
+      },
+      "position_cm": [
+        364,
+        -216,
+        0
+      ]
+    },
+    "Ground": {
+      "class": "ground",
+      "evidence": {
+        "authority": "authored",
+        "frames": [],
+        "note": "Support surface and short entry path authored for the slice."
+      },
+      "grammar_uid": "site.facade_ground",
+      "params": {
+        "depth_cm": 4400,
+        "width_cm": 4400
+      },
+      "position_cm": [
+        0,
+        0,
+        -18
+      ]
+    },
+    "House": {
+      "class": "house_shell",
+      "evidence": {
+        "authority": "observed",
+        "frames": [
+          1,
+          217
+        ],
+        "note": "Two levels, timber cladding, full-height glazed openings and supports. Dimensions and hidden faces are authored."
+      },
+      "grammar_uid": "arch.timber_facade_bays",
+      "params": {
+        "depth_cm": 480,
+        "width_cm": 730
+      },
+      "position_cm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Roof": {
+      "class": "gable_roof",
+      "evidence": {
+        "authority": "observed",
+        "frames": [
+          1,
+          217
+        ],
+        "note": "Gable, warm overlapping tiles, roof-mounted blue grid. Roof pitch and dimensions are authored."
+      },
+      "grammar_uid": "arch.gable_tile_solar",
+      "params": {
+        "length_cm": 806,
+        "rise_cm": 135,
+        "solar_panels": 6,
+        "span_cm": 566,
+        "tile_columns": 39,
+        "tile_rows": 11
+      },
+      "position_cm": [
+        0,
+        0,
+        617
+      ]
+    },
+    "SpiralStair": {
+      "class": "spiral_stair",
+      "evidence": {
+        "authority": "observed",
+        "frames": [
+          1,
+          217
+        ],
+        "note": "Open spiral flight on the right with a dark railing. Winding, step count and landing are authored."
+      },
+      "grammar_uid": "arch.spiral_stair_with_post",
+      "params": {
+        "base_height_cm": 97,
+        "radius_cm": 98,
+        "rise_cm": 270,
+        "start_deg": -79,
+        "steps": 16,
+        "turn_deg": 315
+      },
+      "position_cm": [
+        330,
+        470,
+        0
+      ]
+    }
+  },
+  "pivot": "bottom_center",
+  "references": [
+    {
+      "frame": 1,
+      "path": "movie2scene/workspace/runs/gb_joni_village_20261123_r1pilot/keyframes/shot_0000/orig_f000001.jpg",
+      "sha256": "f68ab3b7fdde15b4c3e7feedeed2bd0670bb1a4ef31764c6bc57e5413ade0fbc"
+    },
+    {
+      "frame": 217,
+      "path": "movie2scene/workspace/runs/gb_joni_village_20261123_r1pilot/keyframes/shot_0000/orig_f000217.jpg",
+      "sha256": "cfdff6231cf936d788250a7c59f892faba71e952f07b3cc68232b9369dbfb420"
+    }
+  ],
+  "scale_authority": "authored",
+  "schema": "movie2scene.weave-facade/1",
+  "seed": 27183,
+  "source_plan_sha256": "9e507ac48f8df5c04878868ecfd23d6813abf137944301df3f8316ffed1567c4",
+  "units": "cm",
+  "up": "+Z"
+}

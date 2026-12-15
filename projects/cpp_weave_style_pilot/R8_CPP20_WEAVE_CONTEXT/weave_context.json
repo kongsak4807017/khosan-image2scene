@@ -1,0 +1,4678 @@
+{
+  "schema": "khosan.weave-context-material-v2/1",
+  "target": "WEAVE_CONTEXT_ONLY",
+  "source_weave_sha256": "db67e0b46f9e5358a5a137364cadbc6c269daeee981d20aea86ddb019056fc62",
+  "compiled_geometry_sha256": "3da4daec7f227f79cee274c468fc498515d66ce7562ce256b8a083f53a79198c",
+  "coordinate_system": "weave_cm_zup",
+  "weave_unit": "cm",
+  "image2scene_runtime_coordinates": "webgl2_m_yup",
+  "texture_bindings": {
+    "Balcony.curved_deck": {
+      "owner": "Balcony",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 16481706,
+      "object_pick": 12895695,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.7381842520553619,
+          0.23804932460188866
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Balcony.fascia_curve": {
+      "owner": "Balcony",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 8283442,
+      "object_pick": 12895695,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.5420752079226077,
+          0.12789807096123695
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Balcony.rail_3": {
+      "owner": "Balcony",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 6671459,
+      "object_pick": 12895695,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.08029223115269597,
+          0.9967713667720006,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.44246479985304177,
+          0.9411539372522384
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.rail_3": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 7061495,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          -0.894427190999916,
+          0.0,
+          0.447213595499958
+        ],
+        "v": [
+          0.4472135954999579,
+          0.0,
+          0.894427190999916
+        ],
+        "offset": [
+          0.2013594307936728,
+          0.31675267219543457
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.riser_01": {
+      "owner": "EntryStair",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 8099815,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.008982919389382005,
+          0.6552270178217441
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.riser_02": {
+      "owner": "EntryStair",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 12930147,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.4230643592309207,
+          0.737917412770912
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.riser_03": {
+      "owner": "EntryStair",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 2222642,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.611388813238591,
+          0.3542739595286548
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.riser_04": {
+      "owner": "EntryStair",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 10750980,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.9670077622868121,
+          0.3934662458486855
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.riser_05": {
+      "owner": "EntryStair",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 15402251,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.6527940800879151,
+          0.6344729182310402
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.riser_06": {
+      "owner": "EntryStair",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 1488796,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.6104251237120479,
+          0.780564634827897
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.riser_07": {
+      "owner": "EntryStair",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 12495215,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.7470349385403097,
+          0.7858905815519392
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.tread_01": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 10748555,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.3765279655344784,
+          0.7353683277033269
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.tread_02": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 11269966,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.36073566507548094,
+          0.48800852871499956
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.tread_03": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 6153479,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.6899575986899436,
+          0.14916223869659007
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.tread_04": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 3125852,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.31724747037515044,
+          0.9494475044775754
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.tread_05": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 1522491,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.047432203544303775,
+          0.8790119788609445
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.tread_06": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 3427888,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.8242799243889749,
+          0.8288847885560244
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "EntryStair.tread_07": {
+      "owner": "EntryStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 8345401,
+      "object_pick": 11560351,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.5693434537388384,
+          0.18055980768986046
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Ground.footpath": {
+      "owner": "Ground",
+      "material": "PathStone",
+      "material_slot": 6,
+      "part_pick": 116316,
+      "object_pick": 1383412,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wet_stone_r8",
+        "manifest_sha256": "cb11389ab13320c5a13eaf97980431152da76ab2ef0b922b8c1ba879ef60e257",
+        "material_kind": "wet_stone",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "733f9dc8700e490c3f3f5205f62e9d82dcec3c945a10930607ec1ddcca1e8259",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "76e6bc99f80f5d9d39695103185dadbe3bb4b9fa473f8b8a169616dca193d622",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "5c2a675c685dcec0d7357f0292d208a745c86408d2f4f068e9b08b9256ae8037",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "bcc5bae0ae89487f38e83beb04bbf3ed618a2ee5591e5fbbf1b0fd37c3a8f388",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 1.2,
+        "seed": 503,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 503
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.7615721353795379,
+          0.44942458462901413
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.back_wall_1": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 15103173,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.08642064267769456,
+          0.49378989404067397
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.back_wall_2": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 5008952,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.6780449175275862,
+          0.6739269800018519
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.entry_landing": {
+      "owner": "House",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 11244844,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.2581231207586825,
+          0.14998272573575377
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_1_0": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 1117532,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.34556137351319194,
+          0.7242723454255611
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_1_1": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 13528846,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.3139980095438659,
+          0.2922220069449395
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_1_2": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 14197013,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.8673011879436672,
+          0.5268107508309186
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_1_3": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 11818893,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.332179622258991,
+          0.86701929429546
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_2_0": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 5378009,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.1831396638881415,
+          0.9094392468687147
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_2_1": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 15992257,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.7712820526212454,
+          0.06909386767074466
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_2_2": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 12136618,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.6753535328898579,
+          0.1812633767258376
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.face_pier_2_3": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 3917065,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.41859221435151994,
+          0.20832445845007896
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.fascia_1": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 7603760,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.9977101997938007,
+          0.12247860175557435
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.fascia_2": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 1706519,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.3714743226300925,
+          0.8665416082367301
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.floor_1": {
+      "owner": "House",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 13229388,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.06679443689063191,
+          0.4803356097545475
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.floor_2": {
+      "owner": "House",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 4492693,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.6621198120992631,
+          0.07282595033757389
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.header_1": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 683729,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.4994637614581734,
+          0.7615254640113562
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.header_2": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 6579347,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.518665415700525,
+          0.4924811692908406
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.lower_porch": {
+      "owner": "House",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 15359173,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.390297413803637,
+          0.837791379308328
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.side_1_0": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 10023275,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.7939874664880335,
+          0.8977602650411427
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.side_1_2": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 5720803,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.9092908417806029,
+          0.20436980878002942
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.side_2_0": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 5348188,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.170116962864995,
+          0.44772247527725995
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "House.side_2_2": {
+      "owner": "House",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 4345210,
+      "object_pick": 2434758,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.18403151561506093,
+          0.17402014113031328
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Roof.back_edge": {
+      "owner": "Roof",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 5916809,
+      "object_pick": 12777124,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.18790015019476414,
+          0.6986316291149706
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Roof.back_gable_negative": {
+      "owner": "Roof",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 15129809,
+      "object_pick": 12777124,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.2634896670933813,
+          0.8749538054689765
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Roof.back_gable_positive": {
+      "owner": "Roof",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 757010,
+      "object_pick": 12777124,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.636650062398985,
+          0.03130069165490568
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Roof.front_edge": {
+      "owner": "Roof",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 3322810,
+      "object_pick": 12777124,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.22225906210951507,
+          0.3869283285457641
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Roof.front_gable_negative": {
+      "owner": "Roof",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 9252395,
+      "object_pick": 12777124,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.029908454278483987,
+          0.6620426240842789
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "Roof.front_gable_positive": {
+      "owner": "Roof",
+      "material": "Timber",
+      "material_slot": 1,
+      "part_pick": 15562598,
+      "object_pick": 12777124,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": [
+          0.738561273785308,
+          0.8957442543469369
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.helix_rail_3": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 10925578,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          -0.3618545814215325,
+          0.07362014664721113,
+          0.9293230525021375
+        ],
+        "v": [
+          0.9322345530520995,
+          0.028576271134770525,
+          0.3607244583110279
+        ],
+        "offset": [
+          0.9658963335677981,
+          0.6848350318614393
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.lower_landing": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 3506068,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.9229458775371313,
+          0.23626569355838
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_01": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 380449,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.3245676520746201,
+          0.7651872141286731
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_02": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 10192504,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.5328651899471879,
+          0.8378396891057491
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_03": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 5770751,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.7764509327244014,
+          0.9842725493945181
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_04": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 1844358,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.6529394495300949,
+          0.09012429462745786
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_05": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 13500521,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.22442841390147805,
+          0.7731098390650004
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_06": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 7337057,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.912933892570436,
+          0.6325907255522907
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_07": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 6766433,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.5345970932394266,
+          0.2530033867806196
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_08": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 3245313,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.5551291289739311,
+          0.35203577228821814
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_09": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 3808040,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.34522846597246826,
+          0.8025702049490064
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_10": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 8325802,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.6011416900437325,
+          0.3727650174405426
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_11": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 5393903,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.09149754350073636,
+          0.9205872057937086
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_12": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 9632024,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.25953499879688025,
+          0.23482699831947684
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_13": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 12861863,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.2851817652117461,
+          0.5866739132907242
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_14": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 7112988,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.8897000642027706,
+          0.8848110858816653
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_15": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 9448112,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.3672236241400242,
+          0.49539480335079134
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.tread_16": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 9694454,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": [
+          0.22751341830007732,
+          0.6131363089662045
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    },
+    "SpiralStair.upper_landing": {
+      "owner": "SpiralStair",
+      "material": "Deck",
+      "material_slot": 5,
+      "part_pick": 11330816,
+      "object_pick": 3507825,
+      "texture": {
+        "relative_folder": "projects/cpp_weave_style_pilot/material_cpp20_wood_r8",
+        "manifest_sha256": "f7f54c45a21833f7f0907c87fd1f22c9566d974ac16f0665e46164a6e263c10c",
+        "material_kind": "wood",
+        "maps": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "dca808536e336ffc9f7a475d8e5c011c7efeb338bc9231710dd63317578da6a6",
+            "color_space": "sRGB",
+            "channels": 3
+          },
+          "roughness": {
+            "file": "roughness.png",
+            "sha256": "e61bcce6a3304b2e8832b8d75cf339e3e706af037a45bc690db1317deb5ced45",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "metallic": {
+            "file": "metallic.png",
+            "sha256": "99ff0b3aac9b9f3f257ac04938f62d1817c6fdadd2c6a4040830dc3965598968",
+            "color_space": "linear",
+            "channels": 1
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "0ff811461c3406989b2bcff2691e1da59018241afa39d4e1427d8ada5f9aabc3",
+            "color_space": "noncolor_opengl_tangent",
+            "channels": 3
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "c07e05838f8d162ded85595b75fadf56e865444b32b8cbf480e2af76183637d8",
+            "color_space": "linear",
+            "channels": 1
+          }
+        },
+        "span_m": 0.85,
+        "seed": 627,
+        "producer": "KHOSAN_CPP20_COMPILED_CPU_REFERENCE",
+        "style_id": 627
+      },
+      "mapping": {
+        "projection": "OBJECT_LOCAL",
+        "u": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          0.014954420970752835,
+          0.10210983850993216
+        ],
+        "coordinate_space": "WEAVE_OBJECT_LOCAL_CM",
+        "runtime_transform": "x_gl_m=x_cm*.01; y_gl_m=z_cm*.01; z_gl_m=-y_cm*.01",
+        "animation_policy": "ATTACH_TO_OBJECT_NOT_CAMERA"
+      },
+      "geometry_untouched": true,
+      "collision_untouched": true
+    }
+  },
+  "objects": {
+    "Balcony": {
+      "geometry_sha256": "0ba92b4722060d0264513d9b358bb6ca1b2801a3fb473a84453abd0a16d85f38",
+      "collision_sha256": "b4b7d603afd3a68a968419823c04236ca134a6506b0e76ff0f2bac9dce7dd295",
+      "material_binding_sha256": "03ef914bbf19e9562ac54e08fe717a388cbf44fb4d8bcc7fbfc9d4b22f147a31",
+      "bound_parts": 3
+    },
+    "EntryStair": {
+      "geometry_sha256": "a555476923295e82abb9e38c504451af45e507de8192120cda931a2148f28759",
+      "collision_sha256": "a555476923295e82abb9e38c504451af45e507de8192120cda931a2148f28759",
+      "material_binding_sha256": "fefbee19c4741f7d39e5174e49f3d3612fcb0997dec23816d214a4982a0233ef",
+      "bound_parts": 15
+    },
+    "Ground": {
+      "geometry_sha256": "025d54fb59c162acde07c55ee93a8f35cf5c9a395c417a5486701d5b1af78e69",
+      "collision_sha256": "025d54fb59c162acde07c55ee93a8f35cf5c9a395c417a5486701d5b1af78e69",
+      "material_binding_sha256": "cc4af1471c6c852d06ed9ac392ead7dc5f150028d68de45485424ae14cec7014",
+      "bound_parts": 1
+    },
+    "House": {
+      "geometry_sha256": "17ce3bf6766a6f46c47a3374e72901ee3334461e9604b6edc95230b9d7051f73",
+      "collision_sha256": "55fd6a7a9868252dadbc09f12afce16e6de7217a7a77306a51186bde622d2a9f",
+      "material_binding_sha256": "fc08aa7809851270e80a1048132971cf5e987781c109cd2fa98b852bbfbf9148",
+      "bound_parts": 22
+    },
+    "Roof": {
+      "geometry_sha256": "80b46f6f1696d319ceca381b5e62819fe152f6402fbf91842157474795c59ba0",
+      "collision_sha256": "232fc946eef7a0f1a770ad8518ac6f2816e2751f896bbf6d712c8d374756af7b",
+      "material_binding_sha256": "18e237e19bf5155ca759154d74202cd712655c3a9d7539fc6af1efb404b21df9",
+      "bound_parts": 6
+    },
+    "SpiralStair": {
+      "geometry_sha256": "a17f4ccc86021cc7078be5d78a70f6bc3668084c325bd6471390baa55470e6b6",
+      "collision_sha256": "791b2a09178088586f759eaa0c81a03bf624f2f0f76ecfe3b135c7eeb1ea586e",
+      "material_binding_sha256": "e5a7dd2f2059ef99ae30505e65842ffda3fe1d2a7c36487be22b1569b6d29cfd",
+      "bound_parts": 19
+    }
+  },
+  "skipped_incompatible_parts": {},
+  "pure_3d_zero_photo_plane": true,
+  "geometry_modified": false,
+  "collision_modified": false,
+  "oriverse_used": false,
+  "native_runtime_material_consumer": "NOT_YET_INTEGRATED",
+  "human_art_approval": "NOT_REVIEWED",
+  "production_ready": false,
+  "context_sha256": "2ccb758a1f64e49e0c29386bb3c64a845514da87c1f70cc5afecd14a5dcaef20"
+}
