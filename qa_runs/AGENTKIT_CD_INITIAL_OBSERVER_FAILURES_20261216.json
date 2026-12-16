@@ -1,0 +1,26 @@
+{
+  "schema": "khosan.observer-infrastructure-incident/1",
+  "date": "2026-12-16",
+  "frozen_engine": "58ab620e230b65ef4289f93f13fd9d53abe0eda8",
+  "classification": "INVALID_OBSERVATION_COHORT_NOT_A_MODEL_QUALITY_FAILURE",
+  "incident": "Both first existing-scene sessions completed actual task/native verification, but the external observer could not read generated candidate/base/facade.html. Windows sandbox-created TemporaryDirectory files retained restrictive ACLs when moved into the exported run. evidence.zip, original task results and journals remain readable.",
+  "repair_verified": {
+    "adapter":"khosan/bundle_replay.py",
+    "focused_tests_passed":14,
+    "parent_replayed_both_original_exports":true,
+    "actual_denied_generated_members_per_export":4,
+    "frozen_verifier_exit_codes":[0,0],
+    "observation_scope":"Infrastructure regression checks only. Original incomplete summaries remain excluded from final scored comparison."
+  },
+  "original_summaries_overwritten": false,
+  "permissions_or_sandbox_changed": false,
+  "planned_repair": "Consume the explicitly exported verified evidence ZIP into separate observer-owned replay staging with the same frozen engine. Check namespace, accessible-file hashes, task/manifest bytes, immutable source and actual trusted verifier. Record permission-limited members; do not chmod, elevate or weaken sandbox.",
+  "excluded_initial_sessions": [
+    {"run":"d-astra-existing-01","requested_model":"gpt-6.3-astra","session":"01a27dbe-bc02-7022-90e8-e641b0b57a22","seconds":188.34399999998277,"commands":11,"failed_commands":0,"agent_native_task_result":true,"observer_complete":false,"observer_error":"PermissionError","summary_sha256":"af501686232df59dcfdc36216fd08e088abcdf471817a6499308366be8a8663f","bundle_sha256":"1a08d418d8b32755236f96ef2b18caf9407b47c747c096d0a44abb5c383810eb"},
+    {"run":"d-sol-existing-01","requested_model":"gpt-6.2-sol","session":"01a27dbe-bc46-7a40-a577-2f3d02929442","seconds":131.28099999995902,"commands":14,"failed_commands":0,"agent_native_task_result":true,"observer_complete":false,"observer_error":"PermissionError","summary_sha256":"82b21cee835c708541e8dd4a647afafea6e7803579696bf5237a5fc7789488a3","bundle_sha256":"9308d17696fa5db102814d82ac0806622afebfb50e8cac741282b89fbe2bcf1d"}
+  ],
+  "fairness": "Rerun the existing-scene pair in fresh sessions under one repaired observer, retaining the unchanged frozen rendering/evaluator engine and exact prompt. Final three-task comparison must use the same observer protocol, effective budgets and engine for all six sessions. Do not silently include these two incomplete observations as passing rows.",
+  "model_corrective_messages_sent_during_sessions": 0,
+  "observer_infrastructure_repairs_before_rerun": 1,
+  "production_approved": false
+}

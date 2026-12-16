@@ -49,6 +49,14 @@ check(run: str, root: Path = ROOT) -> dict
 
 For comparison use `compare_rows([check(run) for run in observed_runs])` with retained controller records. This instrumented host has its own replay format, distinct from a manually attested `benchmark start/finish` journal. Do not pass an unchecked file to a comparison. Both models use provider `openai`. They cannot establish a two-provider comparison. The model field identifies the explicitly requested, preflighted runtime model. Server-side identity, global provider memory and hidden retries remain unverified.
 
+## Exported-artifact handoff and observer version
+
+The observer verifies the explicitly exported `evidence.zip` in disposable observer-owned storage, together with the original readable task/result/journal and exact run inventory. Generated files whose bytes return a real `PermissionError` are listed as `permission_limited_members`; verified exported bytes are used without changing ACLs, taking ownership, elevating privileges or weakening the sandbox. Missing files, unexpected members, altered readable files, aliases, or denied control metadata still block acceptance.
+
+The receiver creates an independent checkout of the pinned engine, restores only validated declared artifact bytes at the same relative paths, restores exact task/candidate snapshots and runs the frozen verifier. It never executes code from the ZIP. This is an export/receipt protocol, not access to arbitrary protected files. Original attempts and incomplete observations remain unchanged.
+
+The frozen scene/evaluator engine commit and observer implementation are distinct identities. Host plus bundle-adapter source hashes and the handoff protocol are part of the comparison environment. One final cohort must use the same observer. If receiver infrastructure fails, preserve the incomplete records, record the repair and launch new fresh sessions; do not rewrite failed observations as passing.
+
 ## Execution and evidence boundaries
 
 The host checks `codex-cli 0.172.0` through the installed JavaScript entry point. Its actual Node argv is recorded in `trial.json`. The following is an argv representation, with NODE, MODEL and CHECKOUT supplied by the host.

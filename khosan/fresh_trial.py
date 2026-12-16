@@ -502,7 +502,9 @@ def _recipe(root, run, engine, model, task, prompt, timeout, release=None):
             "task_sha256": digest(raw.replace(b"\r\n", b"\n")), "task_bytes_sha256": digest(raw),
             "prompt_sha256": digest(text), "timeout": limit, "argv": argv, "runtime": _runtime(root),
             "heldout_release_file": release, "heldout_release": release_proof,
-            "observer_sha256": digest(Path(__file__).read_bytes())}
+            "observer_sha256": digest(Path(__file__).read_bytes()),
+            "observer_adapter_sha256": digest(Path(__file__).with_name('bundle_replay.py').read_bytes()),
+            "observer_protocol": "PUBLIC_SINGLE_PROMPT_EXPORTED_BUNDLE_V2"}
 
 
 def _spec(root, run):
@@ -596,16 +598,21 @@ def _attempts(checkout, spec, task, begin, end, issues):
             issues.append("Too many preserved attempts")
             continue
         try:
-            check_archive(folder)
-            result = read_json(folder / "task_result.json")
-            row["result_sha256"] = digest((folder / "task_result.json").read_bytes())
-            row["bundle_sha256"] = digest((folder / "evidence.zip").read_bytes())
+            from .bundle_replay import replay_exported_attempt
+            task_raw = project_path(checkout,TASK).read_bytes()
+            _need(digest(task_raw)==spec['task_bytes_sha256'], 'Participant task bytes changed')
+            exported = replay_exported_attempt(checkout,run,task_raw,spec['engine_commit'],spec['task_sha256'])
+            result = exported['result']
+            row['result_sha256'] = exported['result_sha256']
+            row['bundle_sha256'] = exported['bundle_sha256']
+            row['verification_source'] = exported['handoff_mode']
+            row['permission_limited_members'] = exported['permission_limited_members']
             _need(result["task_sha256_lf"] == spec["task_sha256"] and result["task_file"] == TASK
                   and result["task_id"] == task["id"] and result["kind"] == task["kind"]
                   and result["revision"]["commit"] == spec["engine_commit"]
                   and result["revision"]["dirty"] is False
                   and canonical(read_json(folder / "task.json")) == canonical(task), "Attempt identity mismatch")
-            events = read_events(folder / "events")
+            events = exported['events']
             _need([e["type"] for e in events] == ["start", "attempt", "finish"]
                   and events[0]["data"]["task_sha256_lf"] == spec["task_sha256"]
                   and all(e["actor"] == "agent" for e in events)
@@ -614,11 +621,11 @@ def _attempts(checkout, spec, task, begin, end, issues):
             stamps = [_timestamp(e["recorded_utc"]) for e in events]
             _need(begin <= stamps[0] <= stamps[1] <= stamps[2] <= end, "Attempt outside observed turn")
             row.update(started_utc=stamps[0].isoformat(), elapsed_seconds=result["elapsed_seconds"])
-            code, passed = _verify_task(checkout, run, spec["task_sha256"])
+            code, passed = exported['verify_exit_code'], exported['verified_technical_pass']
             row["verify_exit_code"] = code
             _need(result["technical_pass"] is passed, "Claimed outcome differs from verifier")
             if passed:
-                qa = read_json(folder / "candidate/qa/report.json")
+                qa = exported['qa']
                 actual = {k: qa[k] for k in ("browser_channel", "browser_version", "renderer")}
                 _need(actual["browser_channel"] == "msedge" and all(actual.values())
                       and native in (None, actual), "Unexpected or inconsistent native environment")
@@ -683,7 +690,9 @@ def _summary(stage, checkout, spec, task, observation, root=ROOT):
     complete = not issues
     success = complete and rows[-1]["success"]
     effective_budget = {**task['budget'],'max_seconds':spec['timeout']}
-    environment = {**spec["runtime"], "native": native, 'effective_budget':effective_budget}
+    observer_impl=_hash({'host':spec['observer_sha256'],'adapter':spec['observer_adapter_sha256']})
+    environment = {**spec["runtime"], "native": native, 'effective_budget':effective_budget,
+                   'observer_implementation_sha256':observer_impl, 'handoff_protocol':spec['observer_protocol']}
     return {"schema": "khosan.trial-summary/1", 'effective_budget':effective_budget, "provider": "openai", "model": spec["model"],
             "model_identity_scope": "REQUESTED_WITH_RUNTIME_PREFLIGHT_NOT_SERVER_ATTESTED",
             "engine_commit": spec["engine_commit"], "engine_sha256": before["source_sha256"],

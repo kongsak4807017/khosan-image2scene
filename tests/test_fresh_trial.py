@@ -273,7 +273,7 @@ class OfflineHostTests(unittest.TestCase):
             "import sys,json\n"
             "assert sys.argv[1:3] == ['task', 'verify'] and '--expected-task-sha' in sys.argv\n"
             "print(json.dumps(dict(status='TASK_EVIDENCE_RECHECKED', technical_pass=True, "
-            "trusted_task_digest_supplied=True)))\n")
+            "trusted_task_digest_supplied=True, production_approved=False)))\n")
         git("add", ".gitignore", "khosan")
         git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture")
         engine = git("rev-parse", "HEAD")
@@ -295,7 +295,8 @@ class OfflineHostTests(unittest.TestCase):
             begin = time.monotonic()
             attempt = cwd / RUN
             write_json(attempt / "task.json", task)
-            result = {"task_file": host.TASK, "task_sha256_lf": sha, "technical_pass": True,
+            result = {"schema":"khosan.task-result/1","status":"TECHNICAL_TASK_PASS_ART_REVIEW_REQUIRED",
+                      "production_approved":False,"task_file": host.TASK, "task_sha256_lf": sha, "technical_pass": True,
                       "task_id": task["id"], "kind": task["kind"], "elapsed_seconds": 0.001,
                       "revision": {"commit": engine, "dirty": False}}
             write_json(attempt / "task_result.json", result)
@@ -313,6 +314,7 @@ class OfflineHostTests(unittest.TestCase):
                     "provider_transcript_sha256": digest(path.read_bytes())}
 
         with patch.object(host, "_runtime", return_value={"cli_version": "offline"}), \
+                patch('khosan.bundle_replay._clone_engine',side_effect=lambda target,sha:host.checkout_engine(controller,target,sha)), \
                 patch.object(host, "capture", side_effect=fixture) as capture:
             spec = host._recipe(controller, run, engine, MODEL, host.TASK, "workspace/trial/prompt.txt", 120)
             write_json(stage / "trial.json", spec)
