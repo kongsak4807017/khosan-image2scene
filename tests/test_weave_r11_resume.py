@@ -24,7 +24,8 @@ class ResumeContracts(unittest.TestCase):
         self.assertIsNotNone(target, 'R11 source-bound continuation module must exist')
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        # Canonical identity makes race injection work with Windows 8.3 TEMP aliases.
+        self.root = Path(self.temp.name).resolve(strict=True)
         self.base = self.root / 'base'
         self.fib = self.root / 'fib'
         self.base.mkdir(); self.fib.mkdir()
@@ -75,6 +76,7 @@ class ResumeContracts(unittest.TestCase):
         with patch.object(target, 'read_bytes', side_effect=racing_read):
             with self.assertRaisesRegex(ValueError, 'changed during inspection'):
                 self.inspect()
+        self.assertEqual(reads, 2, 'The simulated concurrent write must actually execute')
 
     def test_fixture_receipt_cannot_be_used_for_native_acceptance(self):
         run=self.root/'run';run.mkdir()

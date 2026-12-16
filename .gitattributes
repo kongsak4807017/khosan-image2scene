@@ -1,0 +1,14 @@
+# Normalize NEW A/B text only. Historical source/receipt bytes stay unchanged.
+/khosan/** text eol=lf
+/knowledge/** text eol=lf
+/docs/agentkit/** text eol=lf
+/docs/archive/** text eol=lf
+/assets/packs/** text eol=lf
+/START_HERE.md text eol=lf
+/AGENTS.md text eol=lf
+/README.md text eol=lf
+/CLAUDE.md text eol=lf
+/GEMINI.md text eol=lf
+/requirements-agentkit.lock text eol=lf
+/.github/workflows/agentkit-ab.yml text eol=lf
+/.github/copilot-instructions.md text eol=lf

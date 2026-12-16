@@ -1,0 +1,16 @@
+{
+  "schema": "khosan.asset-pack/1",
+  "id": "joni-r11-owner",
+  "scope": "Required subset for historical R11; files matching is NOT source/rights/art approval. Run R11 inspect after supplying the entire original context and manifest folders.",
+  "access": "OWNER_SUPPLIED_NO_AUTOMATIC_DOWNLOAD",
+  "redistribution": "NOT_AUTHORIZED_BY_THIS_MANIFEST",
+  "source_commit": "cdfdad45188a2695d7f2967c944cb66033f9d819",
+  "files": [
+    {"path":"projects/cpp_weave_style_pilot/R10_NATIVE_UV_03.html","sha256":"4e65a84ed3a457e3c6be093ee936a1e401d1340b6dd313eb7ff9db10fc7dcafd"},
+    {"path":"projects/cpp_weave_style_pilot/R10_NATIVE_UV_03_receipt.json","sha256":"307d917e6378723dadbe3dd236f71636738cb7161ea5c4fd4a21ec367b073e8c"},
+    {"path":"projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13/facade_local_pbr.html","sha256":"12d2b83f189c968406cc58127dc1ed11490555ff861d5e4b895b432952451079"},
+    {"path":"projects/cpp_weave_style_pilot/JONI_FULL_NATIVE_DERIVATIVE_R13/weave_material_context.json","sha256":"61b1b0f930b94e8f9776e13ccd75a8ee503169d7b5f040b8c6568571cee8e6a8"},
+    {"path":"projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/fibre_manifest.json","sha256":"2c612ab630e745cd19933d8a04bd6a3e6e0d7aeafc84de03430deac6d3e246ae"},
+    {"path":"projects/cpp_weave_style_pilot/R8_CPP20_FIBRE_ROOTS_V2/fibre_roots_f32le.bin","sha256":"e089a33eeed8feb515e300e6370fe92087ab95ad0648edc922dcbcc77171ff90"}
+  ]
+}

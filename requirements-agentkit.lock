@@ -1,0 +1,10 @@
+# Python 3.12 / Agent Kit A-B verification profile; exact versions, not a universal wheel hash lock.
+# Install only into a new venv. Browser binaries are installed explicitly via Playwright.
+# Validate on each platform; see qa_runs/AGENTKIT_AB_20261216.json for completed runs.
+numpy==2.5.4
+scipy==1.18.1
+opencv-python==5.0.0.93
+Pillow==13.0.0
+av==19.0.2
+playwright==1.65.2
+greenlet==3.5.6

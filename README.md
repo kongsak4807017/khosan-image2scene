@@ -1,62 +1,52 @@
-# KHOSAN Image2Scene
+# KHOSAN Image2Scene — Agent Kit A/B
 
-[ทักษะรับทรงจาก image-to-sculpt](.agents/skills/image-to-sculpt-bridge/SKILL.md) · [ความสามารถ วิธีใช้ และสถานะ Image2Scene](docs/IMAGE2SCENE_CAPABILITIES_TH.md)
+**เริ่มอ่านที่ [START_HERE.md](START_HERE.md)** · [กฎกลางสำหรับ AI](AGENTS.md) · [ข้อขัดแย้งที่แก้แล้ว](docs/agentkit/CONFLICT_RESOLUTIONS.md) · [Assets](docs/agentkit/ASSETS.md)
 
-ชุดตั้งต้นสำหรับสร้าง location แบบ **Procedural 3D จาก Oriverse Weave** บนเครื่องใหม่ เริ่มจากฉากตัวอย่างที่ระบุมิติไว้ใน object plan แล้ว build เป็น `.weave.json`, `.weave` และ WebGL2 preview ที่ใช้ geometry เดียวกัน
+สร้างฉาก procedural 3D ด้วย **KHOSAN Weave Context / native WebGL2** ไม่ต้องใช้ Oriverse editor/MCP, API key, Blender หรือภาพส่วนตัวเพื่อทดลองชุดเริ่มต้น
 
-[แผนพัฒนาสู่ 4K Cinematic](docs/production/MASTER_ROADMAP_TH.md) · [คู่มือกองถ่าย](docs/production/PROCEDURAL_PRODUCTION_PLAYBOOK_TH.md) · [บทกำกับ AI Agent](docs/production/PRODUCTION_AGENT_DIRECTIONS_TH.md) · [ลำดับงาน Harness](docs/production/production_harness.contract.json)
+## เลือกงานให้ถูก
 
-## เริ่มบนเครื่องใหม่
-
-ใช้ Git, Python 3.12 และ Chrome หรือ Edge ที่เปิด WebGL2 ได้ ผลทดสอบของชุดตั้งต้นใช้ Python 3.12.10 บน Windows และ Chrome คำสั่งด้านล่างรันจาก PowerShell
-
-~~~powershell
-git clone https://github.com/kongsak4807017/khosan-image2scene.git
-Set-Location khosan-image2scene
-python -m venv .venv
-$py = '.\.venv\Scripts\python.exe'
-& $py -m pip install -r requirements.txt
-& $py -B -m unittest discover -s movie2scene/tests -q
-& $py -B -m unittest discover -s tests -q
-& $py -B -m movie2scene.weave_facade --object-plan movie2scene/examples/training_lodge.object-plan.json --out-dir workspace/runs/training_lodge
-& $py -B -m movie2scene.verify_weave_facade workspace/runs/training_lodge --browser-channel chrome
-~~~
-
-ใช้ `--browser-channel msedge` กับ Edge ที่ติดตั้งแล้ว บน macOS/Linux ใช้ `.venv/bin/python` จาก shell ของเครื่องและเลือก browser channel ที่มี บันทึกผลทดสอบของเครื่องก่อนเปิดงานจริง วิธีเลือก channel อ้างตาม [เอกสาร Playwright](https://playwright.dev/python/docs/browsers#google-chrome--microsoft-edge)
-
-เปิด `workspace/runs/training_lodge/facade.html` แล้วใช้ปุ่ม 1–6 เพื่อดูหลายมุมหรือ F เพื่อหมุนสำรวจ ผล `qa/verification.json` ระบุ hash, จุดรับน้ำหนัก, จุดที่เปลี่ยนหลังแก้พารามิเตอร์ และเวลาเฟรมจริง `qa/facade_uhd.jpg` คือภาพตัวอย่าง 3840×2160 จาก scene build นี้ การใช้ native Oriverse ให้เปิด `facade.weave` แล้วตรวจ compile, playtest และภาพจริงจาก editor ตาม [คู่มือ Weave bridge](.agents/skills/art-director-harness/references/oriverse_weave_bridge.md)
-
-ลองแก้ `objects.EntryStair.params.steps` จาก 7 เป็น 8 ในสำเนา `facade.weave.json` แล้ว build ไปอีก run directory ด้วย `--weave-source` เปรียบเทียบ `facade_build.json` ของสองรุ่น หลังแก้รูปขั้นและ collision ของบันไดฉากต้องยังขึ้นถึงระดับชานเดิม
-
-## เปิดโปรเจกต์จริง
-
-1. อ่าน `AGENTS.md` และทำสำเนา [แบบฟอร์มเปิดกอง](projects/_template/project_brief.md) ไปที่ `projects/<project_id>/project_brief.md` กำหนดเรื่อง สถานที่ รูปแบบภาพ และฉากนำร่อง
-2. ให้ฝ่ายภาพอ้างอิงและเขียนแบบลง `source_id`, hash, สิทธิ์ สเกล และส่วนที่ออกแบบ ตาม [การรับหลักฐานจากวิดีโอ](docs/production/VIDEO_EVIDENCE_TH.md) วิดีโอและเสียงจริงเก็บใน `workspace/inputs/` หรือพื้นที่เก็บสื่อของโปรเจกต์ และใช้ manifest ชี้กลับถึงไฟล์
-3. ทำ blueprint, shot plan และ object plan ให้มี `set_id`, `object_id` และ `shot_id` ที่เชื่อมกัน ใช้ `training_lodge.object-plan.json` ดูรูปแบบสำหรับ recipe อาคาร 6 ประเภทที่ compiler ตัวนี้รองรับ
-4. ให้แต่ละฝ่ายส่ง build และหลักฐานตามสัญญา Harness ไฟล์ JSON เป็นข้อกำหนดลำดับงานและใบส่งต่อ สถานะอัตโนมัติข้ามทั้งกองเป็นงานในแผนพัฒนา
-5. ใช้ภาพจริงจาก target renderer ประกอบการรับงาน โดยเก็บผลคุณภาพ 4K และสมรรถนะ preview แยกตามเครื่องและ profile
-
-## สิ่งที่เก็บใน GitHub
-
-| ส่วน | งานที่ใช้ต่อ |
+| งาน | ทางเริ่ม |
 |---|---|
-| `AGENTS.md`, `docs/production/` และ `projects/_template/` | เปิดกอง แบ่งความรับผิดชอบ และประเมินคุณภาพซ้ำได้ |
-| `movie2scene/` และ `pipeline/` | สร้าง Weave façade, สำรวจเฟรมต้นทาง, ประเมิน camera/multi-view และสร้างรายงานร่วมกับ Harness |
-| `rag_library/` และ `.agents/skills/art-director-harness/` | สูตร PBR, structure grammar, Weave schema และบทเรียนจากการตรวจ |
-| `tests/`, `movie2scene/tests/` และ object plan ตัวอย่าง | ตรวจ geometry, collider, หน่วย, หลักฐาน, และ regression บนเครื่องใหม่ |
-| `requirements.txt`, `requirements-tested-win-py312.txt` และ `.gitignore` | ติดตั้งซ้ำ อ้างรุ่น dependency และจำกัดไฟล์ที่เข้า Git |
+| AI ใหม่ / เครื่องใหม่ | `START_HERE.md` → doctor → demo → verify |
+| รับช่วง Joni R11 | `python -m khosan assets --pack joni-r11-owner` แล้วอ่าน [R11 checkpoint](qa_runs/CPP_WEAVE_CONTEXT_R11_NEXT_RUN.md) |
+| หาโมดูลที่มีอยู่แล้ว | `python -m khosan knowledge --route curved-wood` หรือ `fibre-shadows` |
+| สำรวจความรู้ที่สะสม | `python -m khosan knowledge` — ดัชนีไฟล์และคำสั่งเก่าที่ควรตรวจ ไม่ลบความรู้ |
+| สร้างฉากใหม่ / ประเมินข้าม AI | งาน C/D ยังแยกต่างหาก ไม่อ้างว่า A/B รับรองคุณภาพงานใหม่เท่ากัน |
 
-เก็บไฟล์ต้นฉบับของแต่ละงาน รวมถึงเสียง มาสเตอร์ แคช ผล MVS และภาพตรวจฉบับเต็มในพื้นที่สื่อของโครงการ แล้ว Commit ซอร์ส พารามิเตอร์ และไฟล์กำกับที่อ้าง hash ของหลักฐานที่จำเป็น
+## รุ่นที่ต้องใช้
 
-## Anime Scene Profile V1 — แผนพัฒนาและโค้ดอ้างอิง
+งาน A/B อยู่บน review branch **`feature/agent-kit-ab-20261216`** ต่อจาก R11 commit `cdfdad45188a2695d7f2967c944cb66033f9d819` ไม่ใช่การอนุมัติ production และไม่เปลี่ยน default branch โดยอัตโนมัติ ก่อนส่งให้ AI ให้ระบุ commit ของ branch นี้ด้วย (`git rev-parse HEAD`) อย่าอาศัยชื่อรุ่นในบทสนทนาอย่างเดียว
 
-[เปิดชุดเอกสารฉบับเต็ม](docs/production/anime/README_TH.md) · [แผนลงมือ ANM-00–ANM-12](docs/superpowers/plans/2026-11-27-anime-scene-profile.md) · [คำสั่งรับช่วงสำหรับ AI Agent](docs/production/anime/07_AGENT_HANDOFF_TH.md) · [ผลตรวจ reference](docs/production/anime/VALIDATION.json)
+```bash
+git clone --branch feature/agent-kit-ab-20261216 --single-branch https://github.com/kongsak4807017/khosan-image2scene.git
+cd khosan-image2scene
+python -m khosan --help
+```
 
-ชุดวันที่ 27 พฤศจิกายน 2026 ครอบคลุม source audit, architecture, schema/API, raw-WebGL2 render graph, G-buffer/GLSL recipes, deterministic timeline, camera/motion/contact, QA และ pilot storyboard มี CPU reference code พร้อม tests รันได้โดยไม่ติดตั้ง npm dependencies:
+คำสั่ง `doctor`, `knowledge`, `docs-check`, `assets` ใช้ Python standard library เพื่อให้เริ่มตรวจได้ก่อนติดตั้ง renderer ส่วน demo/verify ต้องติดตั้ง dependencies ตาม START_HERE
 
-~~~bash
-node --test docs/production/anime/reference/contract.test.mjs
-node docs/production/anime/reference/validate.mjs
-~~~
+## ชุดเริ่มต้นที่มีจริง
 
-**สถานะ: เอกสาร + tested CPU reference; ยังไม่ได้เปิดใช้ anime renderer ใน production หรือยืนยัน GPU/Native/Visual parity** โหมด realistic และ runtime เดิมไม่ถูกเปลี่ยนจากชุดนี้ เริ่มทำจริงที่ ANM-00 ตามแผน ไม่ถือว่าการมี shader specification เท่ากับ renderer ผ่านตรวจแล้ว
+`training_lodge.object-plan.json` เป็นฉาก authored ไม่มี reference photographs ใช้ native facade + R10 topology UV + R11 surface/endgrain/fibre shader modules เดิม สร้าง texture และรากหญ้าด้วย **Python reference backend** ไม่แอบอ้างว่าเป็น C++20 หรือฉาก Joni ที่ผ่านตรวจแล้ว
+
+```bash
+python -B -m khosan docs-check
+python -B -m khosan doctor
+python -B -m khosan demo --run workspace/runs/my-first-training
+python -B -m khosan verify --run workspace/runs/my-first-training
+```
+
+เปิด `workspace/runs/my-first-training/facade.html` หรือดู PNG/รายงานใน `qa/` หลังตรวจผ่าน ชื่อ run ต้องใหม่เสมอ ไฟล์เดิมจะไม่ถูกเขียนทับ การ verify ใช้ software WebGL smoke ไม่ใช่ hardware FPS benchmark หรือการตรวจศิลป์ขั้นสุดท้าย
+
+## ความรู้เดิมยังอยู่
+
+เก็บ `docs/production/`, `.agents/skills/`, `rag_library/`, `research/`, tests และหลักฐาน R8–R11 ไว้ ไม่ลบเพื่อปิดบังความขัดแย้ง คำสั่งยุคเก่าเป็น reference เท่านั้นจนกว่าจะเลือก workflow ที่ตรงงาน ดู [knowledge routes](knowledge/routes.json) และ [archive pointers](docs/archive/README-pre-agentkit.md)
+
+README/AGENTS ก่อนปรับคงอยู่ครบใน immutable Git commit และมี archive pointer พร้อม blob ID; ไม่ทำสำเนาเนื้อหาใหญ่หลายชุดมาปล่อยให้ขัดกันอีก
+
+## ขอบเขตความเชื่อถือ
+
+การติดตั้งครั้งแรกใช้เครือข่ายสำหรับ packages/browser หลังจากนั้น demo และ verify ไม่เรียก AI provider และ browser smoke บล็อก external requests ทุกครั้งที่รายงานผลต้องแยก **build**, **ภาพจริง**, **hardware**, **ศิลป์**, **สิทธิ์**, **production approval** ออกจากกัน การที่ source tests ผ่านไม่แทนการเปิดดูภาพ
+
+แผน A/B: [implementation](docs/plans/20261216-agent-kit-ab.md) · รับช่วง: [HANDOFF](docs/agentkit/HANDOFF.md)

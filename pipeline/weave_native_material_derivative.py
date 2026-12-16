@@ -252,12 +252,17 @@ def _replace_once(haystack:str,anchor:str,replacement:str)->str:
     return haystack.replace(anchor,replacement,1)
 
 def create_derivative(outdir:Path, *, context_file:Path=CONTEXT, allow_nonbox:bool=False,
-                      portable_source:Path|None=None)->dict:
+                      portable_source:Path|None=None, object_plan:Path|None=None)->dict:
     outdir=Path(outdir)
     if outdir.exists():
         raise FileExistsError("Independent source-bound material derivative already exists")
+    if object_plan is not None and portable_source is not None:
+        raise ValueError("Select an explicit authored plan OR attested portable source, not both")
+    plan_path=SCENE if object_plan is None else Path(object_plan).resolve(strict=True)
+    if not plan_path.resolve().is_relative_to(ROOT):
+        raise ValueError("Object plan must belong to this checkout")
     if portable_source is None:
-        source=load_object_plan(SCENE)  # Original strict photograph contract.
+        source=load_object_plan(plan_path)  # Preserve strict reference photograph validation.
     else:
         from pipeline.weave_portable_source import load_attested_source
         source, attestation=load_attested_source(portable_source,context_file=context_file)
@@ -313,7 +318,8 @@ def create_derivative(outdir:Path, *, context_file:Path=CONTEXT, allow_nonbox:bo
     result={
       "schema":"khosan.weave-pbr-native-derivative/1",
       "status":"BUILD_COMPLETED_NATIVE_VISUAL_QA_PENDING",
-      "origin":"real Joni Weave Facade procedural geometry",
+      "origin":"real Joni Weave Facade procedural geometry" if object_plan is None else "authored training Weave Facade geometry",
+      "explicit_object_plan":plan_path.relative_to(ROOT).as_posix() if object_plan is not None else None,
       "facade_source_sha256":receipt["source_sha256"],
       "context_sha256":context["context_sha256"],
       "weave_bindings_verified":verification["bound_parts"],
