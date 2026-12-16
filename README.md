@@ -1,4 +1,4 @@
-# KHOSAN Image2Scene — Agent Kit A/B
+# KHOSAN Image2Scene — Agent Kit A-D
 
 **เริ่มอ่านที่ [START_HERE.md](START_HERE.md)** · [กฎกลางสำหรับ AI](AGENTS.md) · [ข้อขัดแย้งที่แก้แล้ว](docs/agentkit/CONFLICT_RESOLUTIONS.md) · [Assets](docs/agentkit/ASSETS.md)
 
@@ -12,14 +12,15 @@
 | รับช่วง Joni R11 | `python -m khosan assets --pack joni-r11-owner` แล้วอ่าน [R11 checkpoint](qa_runs/CPP_WEAVE_CONTEXT_R11_NEXT_RUN.md) |
 | หาโมดูลที่มีอยู่แล้ว | `python -m khosan knowledge --route curved-wood` หรือ `fibre-shadows` |
 | สำรวจความรู้ที่สะสม | `python -m khosan knowledge` — ดัชนีไฟล์และคำสั่งเก่าที่ควรตรวจ ไม่ลบความรู้ |
-| สร้างฉากใหม่ / ประเมินข้าม AI | งาน C/D ยังแยกต่างหาก ไม่อ้างว่า A/B รับรองคุณภาพงานใหม่เท่ากัน |
+| สร้างฉากใหม่ | `scene validate/build/verify` + [Scene Manifest v1](docs/agentkit/SCENE_MANIFEST.md) ใช้ native renderer เดิม |
+| ทดสอบรับช่วงข้าม AI | `task` / `evidence` / `benchmark` + [D protocol](docs/agentkit/BENCHMARK_PROTOCOL.md) ต้องมี session และหลักฐานจริง |
 
 ## รุ่นที่ต้องใช้
 
-งาน A/B อยู่บน review branch **`feature/agent-kit-ab-20261216`** ต่อจาก R11 commit `cdfdad45188a2695d7f2967c944cb66033f9d819` ไม่ใช่การอนุมัติ production และไม่เปลี่ยน default branch โดยอัตโนมัติ ก่อนส่งให้ AI ให้ระบุ commit ของ branch นี้ด้วย (`git rev-parse HEAD`) อย่าอาศัยชื่อรุ่นในบทสนทนาอย่างเดียว
+งาน C/D ต่อจาก A/B commit `8fbf1cca0bf5b90a885e312ce2d458d74b2c26ad` บน review branch **`feature/agent-kit-cd-20261216`** ไม่ใช่การอนุมัติ production และไม่เปลี่ยน default branch โดยอัตโนมัติ ก่อนส่งให้ AI ให้ระบุ commit ที่ตรวจแล้ว (`git rev-parse HEAD`) และอ่านหลักฐานล่าสุด อย่าอาศัยชื่อรุ่นในบทสนทนาอย่างเดียว
 
 ```bash
-git clone --branch feature/agent-kit-ab-20261216 --single-branch https://github.com/kongsak4807017/khosan-image2scene.git
+git clone --branch feature/agent-kit-cd-20261216 --single-branch https://github.com/kongsak4807017/khosan-image2scene.git
 cd khosan-image2scene
 python -m khosan --help
 ```
@@ -38,6 +39,20 @@ python -B -m khosan verify --run workspace/runs/my-first-training
 ```
 
 เปิด `workspace/runs/my-first-training/facade.html` หรือดู PNG/รายงานใน `qa/` หลังตรวจผ่าน ชื่อ run ต้องใหม่เสมอ ไฟล์เดิมจะไม่ถูกเขียนทับ การ verify ใช้ software WebGL smoke ไม่ใช่ hardware FPS benchmark หรือการตรวจศิลป์ขั้นสุดท้าย
+
+## C — งานฉากใหม่ผ่าน manifest ไม่แก้ engine เฉพาะหน้า
+
+```bash
+python -B -m khosan scene validate --manifest examples/scenes/garden_shelter.json
+python -B -m khosan scene build --manifest examples/scenes/garden_shelter.json --run workspace/runs/garden-001
+python -B -m khosan scene verify --run workspace/runs/garden-001
+```
+
+v1 รองรับฉาก static outdoor จาก beveled box, native sweep และ profile slab พร้อมสอง art profiles ที่ควบคุมแสง พาเลตต์ และข้อกำหนดรูปทรงจริง รับ materials ได้สี่ชุดตาม native PBR slots ไม่อ้างว่ารองรับ rig, fibre recipe หรือทุกสไตล์ผ่าน grammar นี้แล้ว ส่วน workflow R11 เดิมยังคงอยู่แยกต่างหาก
+
+## D — หลักฐานและการรับช่วง
+
+`task run` สร้าง attempt ใหม่พร้อม source snapshots, ภาพจริง, logs และ `evidence.zip`; `task verify` ตรวจผลซ้ำ ส่วน `benchmark` ใช้บันทึก session ใหม่และการช่วยแก้ของผู้ควบคุม ตัว CI ทดสอบกลไก แต่ไม่สามารถแทนการทดลอง AI จริงได้ ขาด provider/session/transcript หรือหลักฐานการช่วยแก้ต้องรายงานว่าไม่ครบ ห้ามสรุปว่า AI ทุกตัวมีฝีมือเท่ากัน
 
 ## ความรู้เดิมยังอยู่
 

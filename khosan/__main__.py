@@ -1,4 +1,4 @@
-"""Bounded A/B interface; unsupported production actions fail closed."""
+"""Stable Agent Kit CLI: compatible A/B plus versioned C/D; no implicit production actions."""
 from __future__ import annotations
 import argparse
 import json
@@ -8,14 +8,14 @@ from . import core
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description='KHOSAN Image2Scene Agent Kit A/B — training and onboarding, not production approval')
+    p = argparse.ArgumentParser(description='KHOSAN Image2Scene Agent Kit - A/B training, C scenes, D observed tasks; not production approval')
     sub = p.add_subparsers(dest='command', required=True)
     sub.add_parser('doctor',help='Read-only dependency/revision/owner-asset diagnosis')
     sub.add_parser('docs-check',help='Check active routes and superseded commands')
     t = sub.add_parser('test',help='Explicit portable/all root suite; excluded owner tests remain NOT_RUN')
     t.add_argument('--profile',choices=['portable','all'],default='portable')
     k = sub.add_parser('knowledge',help='Small task routes or tracked reference inventory')
-    k.add_argument('--route',choices=['onboarding','owner-r11','curved-wood','fibre-shadows','art-review','research'])
+    k.add_argument('--route',help='Choose a route from knowledge/routes.json')
     k.add_argument('--output',help='Optional new JSON below workspace/runs/')
     a = sub.add_parser('assets',help='Check exact owner asset bytes; never downloads private assets')
     a.add_argument('--pack',choices=['joni-r11-owner'],default='joni-r11-owner')
@@ -24,10 +24,16 @@ def main(argv=None) -> int:
     v = sub.add_parser('verify',help='Source-bound native browser training smoke; no hardware benchmark')
     v.add_argument('--run',required=True)
     v.add_argument('--browser',choices=['chromium','chrome','msedge'],default='chromium')
+    from .cli_cd import add_commands
+    add_commands(sub)
     args = p.parse_args(argv)
     try:
         code = 0
-        if args.command == 'doctor':
+        if args.command in {'scene','task','evidence','benchmark'}:
+            from .cli_cd import dispatch
+            result = dispatch(args)
+            code = 0 if result.get('technical_pass',True) else 2
+        elif args.command == 'doctor':
             result = core.doctor()
             code = 0 if result['starter_build_ready'] else 2
         elif args.command == 'test':

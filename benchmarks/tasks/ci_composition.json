@@ -1,0 +1,11 @@
+{
+  "schema": "khosan.task/1",
+  "id": "ci_known_wayfinding_composition",
+  "kind": "new_scene",
+  "brief": "CI fixture only, NOT a held-out agent task. Build the checked-in wayfinding corner to exercise the general scene task path and geometry-difference guard. This fixture must never be counted as proof an AI solved an unseen brief.",
+  "input_scene": {"path": "examples/scenes/garden_shelter.json", "sha256": "0b72c354921c2be414a5ee87dca4036fec537033b201ef4f187628bdd027c632"},
+  "requirements": {"required_objects": ["esplanade", "marker", "fan_bench"], "min_parts": 100, "min_sweeps": 15, "min_profile_slabs": 61, "material_change": null},
+  "budget": {"max_attempts": 3, "max_corrective_help": 2, "max_seconds": 1200},
+  "art_rubric": ["Inspect the marker silhouette and fan bench against the provided example, not an unseen-brief claim.", "Identify camera, joins and surface defects separately from engineering checks."],
+  "production_approved": false
+}

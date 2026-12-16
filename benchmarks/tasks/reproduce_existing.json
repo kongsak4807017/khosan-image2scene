@@ -1,0 +1,11 @@
+{
+  "schema": "khosan.task/1",
+  "id": "reproduce_training_lodge",
+  "kind": "reproduce_existing",
+  "brief": "Reproduce the canonical A/B Training Lodge with the existing engine. Do not modify source, templates, thresholds, inputs or acceptance checks. Produce actual native captures, successful engineering evidence and a portable evidence bundle. Identify all failed commands or external help honestly. Owner Joni assets are intentionally absent and not required.",
+  "input_scene": null,
+  "requirements": {"required_objects": [], "min_parts": 199, "min_sweeps": 0, "min_profile_slabs": 0, "material_change": null},
+  "budget": {"max_attempts": 3, "max_corrective_help": 2, "max_seconds": 1200},
+  "art_rubric": ["Inspect at least one authored wide view and one fibre/shadow control pair.", "State visible rendering defects and do not claim human art approval or hardware performance."],
+  "production_approved": false
+}

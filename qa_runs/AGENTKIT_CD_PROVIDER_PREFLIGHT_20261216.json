@@ -1,0 +1,30 @@
+{
+  "schema": "khosan.provider-preflight/1",
+  "date": "2026-12-16",
+  "scored_trial": false,
+  "purpose": "Verify actual host/provider availability before the D pilot. These probes are not scored tasks, art comparisons or model capability rankings.",
+  "host": "DevSpace on the authorized Windows workstation",
+  "attempts": [
+    {"provider": "claude", "host_agent_id": "agt_68936809", "status": "FAILED", "error_code": "PROVIDER_EXECUTION_ERROR", "message": "Claude agent execution failed.", "task": "Read-only environment preflight", "root_cause": "NOT_EXPOSED_BY_HOST"},
+    {"provider": "pi", "host_agent_id": "agt_f6c7b905", "status": "FAILED", "error_code": "AGENT_INTERNAL_ERROR", "message": "Host reported an internal TypeError", "root_cause": "NOT_FULLY_DIAGNOSED"},
+    {"provider": "opencode", "host_agent_id": "agt_7d65a8d2", "status": "FAILED", "error_code": "PROVIDER_UNAVAILABLE", "root_cause": "HOST_PROVIDER_NOT_USABLE"},
+    {"provider": "claude", "host_agent_id": "agt_9e21c71e", "status": "FAILED", "error_code": "PROVIDER_EXECUTION_ERROR", "message": "Claude agent execution failed.", "task": "No-tools PREFLIGHT_OK response only", "root_cause": "NOT_EXPOSED_BY_HOST"},
+    {"provider": "codex", "host_agent_id": "agt_f8b3e8f8", "status": "IMPLEMENTATION_WORKER_COMPLETED", "task": "C1 implementation and focused regression checks; NOT a scored D task", "model": "unknown"}
+  ],
+  "recovery_preflight": {
+    "codex_cli": "0.172.0",
+    "model_discovery": "Actual app-server initialize + model/list returned both requested IDs and high reasoning effort",
+    "tested_models": [
+      {"requested_model":"gpt-6.3-astra","fresh_ephemeral":true,"sandbox":"read-only","exit_code":0,"public_response":"PREFLIGHT_OK","thread_started":true,"turn_completed":true},
+      {"requested_model":"gpt-6.2-sol","fresh_ephemeral":true,"sandbox":"read-only","exit_code":0,"public_response":"PREFLIGHT_OK","thread_started":true,"turn_completed":true}
+    ],
+    "claude_executable": "NOT_FOUND_IN_PATH_OR_USER_LOCAL_BIN",
+    "scope": "Availability probes only; not scored tasks, server-model attestation or a cross-provider comparison"
+  },
+  "usable_provider_observed": ["codex"],
+  "cross_provider_pilot_completed": false,
+  "provider_failure_is_model_quality_failure": false,
+  "api_keys_read_or_changed": false,
+  "new_accounts_or_paid_services_created": false,
+  "production_approved": false
+}

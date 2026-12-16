@@ -1,0 +1,27 @@
+{
+  "schema": "khosan.art-profile/1",
+  "id": "natural_daylight_v1",
+  "lighting": {
+    "sky_top_linear": [0.24, 0.49, 0.81],
+    "sky_horizon_linear": [0.78, 0.86, 0.9],
+    "sun_azimuth_deg": -132,
+    "sun_elevation_deg": 48,
+    "sun_intensity": 1.38,
+    "fog_density": 0.007,
+    "exposure": 0.94
+  },
+  "palette_policy": {
+    "albedo_channel_range": [0.012, 0.9],
+    "roughness_range": [0.2, 0.96]
+  },
+  "geometry_rules": {
+    "min_bevel_cm": 0.12,
+    "min_sweep_section_cm": 0.6
+  },
+  "human_review": [
+    "Does the main silhouette stay legible against the cool sky from each approach?",
+    "Check that pale paving retains detail in the sun and the shaded timber stays readable.",
+    "Follow one curved edge across all views. Look for twists, floating joints and abruptly cut ends.",
+    "Compare contact shadows at each support with the direction of the daylight."
+  ]
+}
