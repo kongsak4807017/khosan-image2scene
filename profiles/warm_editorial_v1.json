@@ -1,0 +1,27 @@
+{
+  "schema": "khosan.art-profile/1",
+  "id": "warm_editorial_v1",
+  "lighting": {
+    "sky_top_linear": [0.37, 0.41, 0.57],
+    "sky_horizon_linear": [0.98, 0.66, 0.43],
+    "sun_azimuth_deg": -34,
+    "sun_elevation_deg": 27,
+    "sun_intensity": 1.58,
+    "fog_density": 0.011,
+    "exposure": 0.88
+  },
+  "palette_policy": {
+    "albedo_channel_range": [0.015, 0.86],
+    "roughness_range": [0.25, 0.92]
+  },
+  "geometry_rules": {
+    "min_bevel_cm": 0.2,
+    "min_sweep_section_cm": 0.8
+  },
+  "human_review": [
+    "Find the focal detail before reading the brief. Does the warm rim light draw attention there?",
+    "Check that timber and warm paint remain distinct and that the brightest bevels retain colour.",
+    "Inspect counters, gaps and curved returns in the oblique view for tangencies and thin silhouettes.",
+    "Trace long shadows to their feet. Flag detached supports or competing stripes through the focal detail."
+  ]
+}

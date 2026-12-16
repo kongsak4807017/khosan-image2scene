@@ -1,10 +1,10 @@
-# Start here — KHOSAN Agent Kit A/B
+# Start here — KHOSAN Agent Kit A-D
 
 **Goal:** a new AI can build and inspect the authored training scene without old chats, owner photographs or `C:\\KHOSAN` paths. This does not certify equivalent artistic skill across AI models.
 
 ## 1. Confirm revision and scope
 
-Use branch `feature/agent-kit-ab-20261216`, or an explicitly reviewed immutable commit from it. Run `git rev-parse HEAD` and `git status --short`. Read [AGENTS.md](AGENTS.md). Do not assume default `main` contains this work. No automatic merge, production export or publishing.
+Use branch `feature/agent-kit-cd-20261216`, or an explicitly reviewed immutable commit from it. A/B remains available at `8fbf1cca0bf5b90a885e312ce2d458d74b2c26ad`. Run `git rev-parse HEAD` and `git status --short`. Read [AGENTS.md](AGENTS.md). Do not assume default `main` contains this work. No automatic merge, production export or publishing.
 
 ## 2. Create an isolated environment
 
@@ -95,3 +95,17 @@ python -B -m khosan knowledge --output workspace/runs/knowledge-index.json
 ```
 
 The index inspects bounded Git-tracked text, preserves all files, and reports exact duplicates/legacy mentions. It is NOT a semantic proof that every research statement is consistent. Current routing and explicit rulings are in [CONFLICT_RESOLUTIONS](docs/agentkit/CONFLICT_RESOLUTIONS.md).
+
+## 7. New scenes and observed handoff (C/D)
+
+After the same environment is ready, use `python -m khosan knowledge --route scene-authoring` and read [Scene Manifest v1](docs/agentkit/SCENE_MANIFEST.md). Author JSON only, then:
+
+```bash
+python -B -m khosan scene validate --manifest examples/scenes/garden_shelter.json
+python -B -m khosan scene build --manifest examples/scenes/garden_shelter.json --run workspace/runs/garden-001
+python -B -m khosan scene verify --run workspace/runs/garden-001
+```
+
+`scene.html`, `source.json`, `profile.json`, `compiled.json` and `scene_receipt.json` describe this independent run; QA captures beauty and native IDs from every registered camera. Read capability limits before adding unsupported features. The general static grammar does not silently route to Joni or rewrite the engine.
+
+For reproducible tasks, use `python -m khosan knowledge --route handoff-benchmark` and the [D protocol](docs/agentkit/BENCHMARK_PROTOCOL.md). Keep `task run` attempts immutable and inspect `evidence.zip`. A complete pilot requires three NEW sessions per provider, common task/prompt/engine/environment fingerprints and explicit observation of help/retries. CI fixture success is not proof of a model solving an unseen brief. Missing transcripts or another usable provider are blockers, not assumed passes.

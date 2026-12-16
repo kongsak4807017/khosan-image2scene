@@ -1,0 +1,11 @@
+{
+  "schema": "khosan.task/1",
+  "id": "garden_timber_material_only",
+  "kind": "material_only",
+  "brief": "Change only the garden shelter's timber material: linear RGB [0.11, 0.29, 0.22] and roughness 0.78. Preserve every other manifest field including scene identity, objects, ordered parts, collision flags, camera and art profile. Save a new candidate manifest below workspace. Do not edit engine or evaluator code. Produce rendered baseline and candidate controls and prove the requested material visibly changed without changing native geometry.",
+  "input_scene": {"path": "examples/scenes/garden_shelter.json", "sha256": "0b72c354921c2be414a5ee87dca4036fec537033b201ef4f187628bdd027c632"},
+  "requirements": {"required_objects": ["arcade", "court", "crescent_seat", "east_urn", "west_urn"], "min_parts": 106, "min_sweeps": 38, "min_profile_slabs": 23, "material_change": {"name": "timber", "values": {"albedo_linear": [0.11, 0.29, 0.22], "roughness": 0.78}}},
+  "budget": {"max_attempts": 3, "max_corrective_help": 2, "max_seconds": 1200},
+  "art_rubric": ["Check timber hue changes on the roof and bench, not merely a renamed material.", "Check silhouette, camera, surrounding materials and lighting stay coherent; do not infer a new human approval."],
+  "production_approved": false
+}
