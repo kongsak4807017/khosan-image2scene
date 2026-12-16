@@ -1,190 +1,361 @@
-"""Observer-side fresh-session pilot, with explicit evidence and assistance limits.
-
-The journal must be kept by an independent observer, outside the tested agent's
-write scope. Hashes detect drift relative to trusted records, not fabricated identity.
-"""
+"""Observer-owned manual trials and comparison of independently rechecked pilot rows."""
 from __future__ import annotations
+
 from datetime import datetime, timezone
 import math
 from pathlib import Path
+import platform
 import re
 import subprocess
-import platform
-from .core import ROOT,confined,digest,git_revision,installed_versions,new_run,read_json,write_json
-from .evidence import append_event,canonical,read_events,summarize_events,verify_bundle
-from .task_contract import load_task,KINDS
+
+from .core import ROOT, digest, git_revision, installed_versions, new_run, read_json, write_json
+from .evidence import append_event, canonical, read_events, summarize_events
+from .heldout import utc_stamp, verify_release
+from .scene_contract import project_path
+from .task_contract import KINDS, load_task
 
 
 def _sha(value, n=64):
-    return isinstance(value,str) and re.fullmatch('[a-f0-9]{'+str(n)+'}',value) is not None
+    return isinstance(value, str) and re.fullmatch('[a-f0-9]{'+str(n)+'}', value) is not None
 
 
 def _environment(root: Path) -> dict:
-    proc=subprocess.run(['node','--version'],capture_output=True,text=True,timeout=10,check=True)
-    return {'system':platform.system(),'machine':platform.machine(),'python':platform.python_version(),
-            'node':proc.stdout.strip(),'dependencies':installed_versions(root)}
+    proc = subprocess.run(['node', '--version'], capture_output=True, text=True, timeout=10, check=True)
+    return {'system':platform.system(), 'machine':platform.machine(), 'python':platform.python_version(),
+            'node':proc.stdout.strip(), 'dependencies':installed_versions(root)}
+
+
+def _stage(root, run):
+    stage = project_path(root, run, allow_absolute=True)
+    runs = project_path(root, 'workspace/runs')
+    if stage == runs or not stage.is_relative_to(runs):
+        raise ValueError('Observer must be below workspace/runs/')
+    for parent in stage.parents:
+        if parent == runs:
+            break
+        if (parent/'trial.json').exists() or (parent/'task.json').exists():
+            raise ValueError('Cannot nest an observer in another trial or attempt')
+    return stage
+
+
+def _read(path, limit):
+    if not path.is_file() or not 0 < path.stat().st_size <= limit:
+        raise ValueError('Missing or oversized observer input')
+    return path.read_bytes()
+
+
+def _release(root, release, task, sha, engine, started):
+    if task['kind'] != 'new_scene':
+        if release is not None:
+            raise ValueError('Only new_scene accepts a held-out release')
+        return None, None
+    if release is None:
+        raise ValueError('A post-freeze release is required for new_scene')
+    path = project_path(root, release, allow_absolute=True)
+    proof = verify_release(path, task, sha, engine, root=root, not_after_utc=started)
+    return path.relative_to(root).as_posix(), proof
+
+
+def _start_data(spec):
+    return {'fresh_context': True, 'observer_coverage': 'EXTERNAL_FOLLOWUPS_ONLY',
+            'provider_session_id': spec['provider_session_id'], 'task_sha256': spec['task_sha256'],
+            'prompt_sha256': spec['prompt_sha256'], 'trial_sha256': digest(canonical(spec))}
 
 
 def begin(run: str, *, provider: str, model: str, session_id: str, task: str, prompt: str,
-          fresh: bool=False, root: Path=ROOT) -> dict:
-    for name,value in (('provider',provider),('model',model),('session_id',session_id)):
-        if not isinstance(value,str) or not 1<=len(value)<=120 or any(ord(x)<32 for x in value):
+          fresh: bool=False, release: str | Path | None=None, root: Path=ROOT) -> dict:
+    for name, value in (('provider',provider), ('model',model), ('session_id',session_id)):
+        if not isinstance(value,str) or not 1 <= len(value) <= 120 or any(ord(x)<32 for x in value):
             raise ValueError('Invalid observer '+name)
-    if not fresh:raise ValueError('Observer must attest a NEW session, not a continued chat')
-    root=root.resolve(strict=True);revision=git_revision(root)
+    if fresh is not True:
+        raise ValueError('Observer must attest a NEW session')
+    root = root.resolve(strict=True)
+    stage = _stage(root, run)
+    revision = git_revision(root)
     if revision['dirty'] is not False or not _sha(revision['commit'],40):
         raise ValueError('Freeze a clean committed engine before a scored trial')
-    task_data=load_task(Path(task),root);task_raw=confined(root,task).read_bytes()
-    task_sha=digest(task_raw.replace(b'\r\n',b'\n'))
-    prompt_file=confined(root,prompt)
-    if not prompt_file.is_file() or not 1<=prompt_file.stat().st_size<=32768:raise ValueError('Bounded exact initial prompt required')
-    raw=prompt_file.read_bytes();env=_environment(root)
-    stage=new_run(root,run)
-    (stage/'initial_prompt.txt').write_bytes(raw);(stage/'task_source.json').write_bytes(task_raw)
-    write_json(stage/'task.json',task_data)
-    spec={'schema':'khosan.observed-trial/1','provider':provider,'model':model,
-          'provider_session_id':session_id,'session_identity_scope':'Identifier returned by the host; underlying model session may not be exposed.',
-          'task_file':task,'task_kind':task_data['kind'],'task_id':task_data['id'],'task_sha256':task_sha,
-          'prompt_sha256':digest(raw),'engine_commit':revision['commit'],'environment':env,
-          'started_utc':datetime.now(timezone.utc).isoformat(),'fresh_session_observed':True,
-          'context_scope':'New host/provider session; no parent chat supplied. Global provider memory not independently inspectable.',
-          'observer_protocol':'Log EVERY external correction/clarification before sending it. Tool-level retry counts require full transcript review.',
-          'production_approved':False}
-    write_json(stage/'trial.json',spec)
-    append_event(stage/'events','start','observer',{'fresh_context':True,'observer_coverage':'EXTERNAL_FOLLOWUPS_ONLY',
-                 'provider_session_id':session_id,'task_sha256':task_sha,'prompt_sha256':digest(raw)})
+    source = project_path(root, task)
+    task_raw = _read(source, 16*1024*1024)
+    task_data = load_task(source, root)
+    if source.read_bytes() != task_raw:
+        raise ValueError('Task changed during observation setup')
+    task_sha = digest(task_raw.replace(b'\r\n', b'\n'))
+    raw = _read(project_path(root, prompt), 32768)
+    env = _environment(root)
+    started = datetime.now(timezone.utc).isoformat()
+    release_file, proof = _release(root, release, task_data, task_sha, revision['commit'], started)
+    spec = {'schema':'khosan.observed-trial/1', 'provider':provider, 'model':model,
+            'provider_session_id':session_id, 'session_identity_scope':'Host-reported session identifier.',
+            'task_file':task, 'task_kind':task_data['kind'], 'task_id':task_data['id'], 'task_sha256':task_sha,
+            'prompt_sha256':digest(raw), 'engine_commit':revision['commit'], 'environment':env,
+            'heldout_release_file':release_file, 'heldout_release':proof,
+            'started_utc':started, 'fresh_session_observed':True,
+            'context_scope':'New host/provider session. Global provider memory cannot be independently inspected.',
+            'observer_protocol':'Log every external correction before sending it. Review retries separately.',
+            'production_approved':False}
+    stage = new_run(root, stage.relative_to(root))
+    for name, payload in [('initial_prompt.txt',raw), ('task_source.json',task_raw)]:
+        with (stage/name).open('xb') as stream:
+            stream.write(payload)
+    write_json(stage/'task.json', task_data)
+    write_json(stage/'trial.json', spec)
+    append_event(stage/'events', 'start', 'observer', _start_data(spec))
     return spec
 
 
-def event(run: str, *, kind: str, actor: str, category: str, note: str,root: Path=ROOT) -> dict:
-    if kind not in {'help','infrastructure_failure','note'}:raise ValueError('Use finish for task acceptance')
-    if actor not in {'observer','human','orchestrator'}:raise ValueError('Observer record is not agent self-report')
+def event(run: str, *, kind: str, actor: str, category: str, note: str, root: Path=ROOT) -> dict:
+    if kind not in {'help','infrastructure_failure','note'}:
+        raise ValueError('Use finish for task acceptance')
+    if actor not in {'observer','human','orchestrator'}:
+        raise ValueError('Observer record is not agent self-report')
     if category not in {'corrective','clarification','infrastructure','observation'} or not 1<=len(note)<=8000:
         raise ValueError('Bounded classified observation required')
-    stage=confined(root,run);spec=read_json(stage/'trial.json')
-    if spec.get('schema')!='khosan.observed-trial/1':raise ValueError('Unknown trial')
-    if category in {'corrective','clarification'}:kind='help'
-    return append_event(stage/'events',kind,actor,{'category':'corrective' if category=='clarification' else category,
-                                                'original_category':category,'note':note})
+    stage = _stage(root, run)
+    if read_json(project_path(stage, 'trial.json')).get('schema') != 'khosan.observed-trial/1':
+        raise ValueError('Unknown trial')
+    if category in {'corrective','clarification'}:
+        kind = 'help'
+    return append_event(project_path(stage, 'events'), kind, actor,
+                        {'category':'corrective' if category=='clarification' else category,
+                         'original_category':category, 'note':note})
 
 
-def _discover_attempts(root: Path, stage: Path, task_sha: str) -> list[str]:
-    discovered=[]
-    for file in (root/'workspace/runs').glob('**/task_result.json'):
-        item=read_json(file)
-        if item.get('task_sha256_lf')!=task_sha:continue
-        events=read_events(file.parent/'events')
-        if not events or events[0]['type']!='start':raise ValueError('Attempt lacks its original start event')
-        stamp=datetime.fromisoformat(events[0]['recorded_utc'])
-        if stamp.tzinfo is None:raise ValueError('Attempt start timestamp lacks timezone')
-        discovered.append((stamp,file.parent.relative_to(root).as_posix()))
-        if len(discovered)>100:raise ValueError('Attempt count exceeds bounded pilot')
-    task=read_json(stage/'task.json')
-    for file in (root/'workspace/runs').glob('**/task.json'):
-        if file.parent==stage or (file.parent/'trial.json').is_file():continue
-        if read_json(file)==task and not (file.parent/'task_result.json').is_file():
-            raise ValueError('Incomplete/crashed attempt exists; record it, never hide it')
-    return [path for _,path in sorted(discovered)]
+def _observation(root, stage):
+    spec = read_json(project_path(stage, 'trial.json'))
+    if (spec.get('schema') != 'khosan.observed-trial/1' or spec.get('fresh_session_observed') is not True
+            or spec.get('production_approved') is not False):
+        raise ValueError('Invalid observer specification')
+    events = read_events(project_path(stage, 'events'))
+    if (not events or events[0]['type'] != 'start' or events[0]['actor'] != 'observer'
+            or canonical(events[0]['data']) != canonical(_start_data(spec))):
+        raise ValueError('Original observation specification changed')
+    previous = utc_stamp(spec['started_utc'])
+    for entry in events:
+        stamp = utc_stamp(entry['recorded_utc'])
+        if stamp < previous or entry['actor'] not in {'observer','human','orchestrator'}:
+            raise ValueError('Out-of-order or unattributed observer event')
+        previous = stamp
+    if previous > datetime.now(timezone.utc):
+        raise ValueError('Observation timestamp is in the future')
+    task_file = project_path(stage, 'task_source.json')
+    task = load_task(task_file, root)
+    if (digest(task_file.read_bytes().replace(b'\r\n', b'\n')) != spec['task_sha256']
+            or canonical(task) != canonical(read_json(project_path(stage, 'task.json')))
+            or task['id'] != spec['task_id'] or task['kind'] != spec['task_kind']
+            or digest(_read(project_path(stage, 'initial_prompt.txt'),32768)) != spec['prompt_sha256']):
+        raise ValueError('Original task or prompt changed')
+    name, proof = _release(root, spec['heldout_release_file'], task, spec['task_sha256'],
+                           spec['engine_commit'], spec['started_utc'])
+    if name != spec['heldout_release_file'] or canonical(proof) != canonical(spec['heldout_release']):
+        raise ValueError('Original held-out release changed')
+    return spec, task, events
 
 
-def finish(run: str, attempts: list[str], *, transcript: str|None=None, record_complete: bool=False, root: Path=ROOT) -> dict:
-    from .task_run import verify_result
-    root=root.resolve(strict=True);stage=confined(root,run);spec=read_json(stage/'trial.json')
-    if spec.get('schema')!='khosan.observed-trial/1' or not attempts or len(set(attempts))!=len(attempts):
-        raise ValueError('Trial and ordered unique attempt paths required')
-    revision=git_revision(root)
-    if revision['commit']!=spec['engine_commit'] or revision['dirty'] is not False:
-        raise ValueError('Engine changed during trial; cannot score')
-    if digest((stage/'initial_prompt.txt').read_bytes())!=spec['prompt_sha256']:
-        raise ValueError('Initial prompt changed')
-    if attempts!=_discover_attempts(root,stage,spec['task_sha256']):
-        raise ValueError('Attempt list differs from observed chronological complete list')
-    rows=[];native_environment=None
-    for path in attempts:
-        candidate=confined(root,path);result=read_json(candidate/'task_result.json')
-        passed=False;error=None
-        try:
-            verified=verify_result(candidate,root,expected_task_sha=spec['task_sha256']);passed=verified['technical_pass'] is True
-        except (OSError,ValueError) as exc:error=str(exc)[:1500]
-        bundle=candidate/'evidence.zip';bundle_sha=None
-        if bundle.is_file():
-            verify_bundle(bundle);bundle_sha=digest(bundle.read_bytes())
-        qa=candidate/'candidate/qa/report.json'
-        if qa.is_file():
-            q=read_json(qa);actual={'browser_version':q.get('browser_version'),'renderer':q.get('renderer')}
-            if native_environment is not None and actual!=native_environment:raise ValueError('Attempt browser environment changed')
-            native_environment=actual
-        rows.append({'run':path,'success':passed,'result_sha256':digest((candidate/'task_result.json').read_bytes()),
-                     'bundle_sha256':bundle_sha,'elapsed_seconds':result.get('elapsed_seconds'),'error':error})
-    transcript_sha=None
-    if transcript:
-        file=confined(root,transcript)
-        if not file.is_file() or not 1<=file.stat().st_size<=16*1024*1024:raise ValueError('Bounded nonempty transcript required')
-        raw=file.read_bytes();transcript_sha=digest(raw)
-        with (stage/'provider_transcript.txt').open('xb') as stream:stream.write(raw)
-    for row in rows:append_event(stage/'events','attempt','observer',row)
-    append_event(stage/'events','finish','observer',{'success':rows[-1]['success'],'transcript_sha256':transcript_sha})
-    events=read_events(stage/'events');counts=summarize_events(events)
-    task=read_json(stage/'task.json');budget=task['budget']
-    elapsed=(datetime.now(timezone.utc)-datetime.fromisoformat(spec['started_utc'])).total_seconds()
-    within=0<=elapsed<=budget['max_seconds'] and len(rows)<=budget['max_attempts'] and counts['corrective_help']<=budget['max_corrective_help']
-    environment={**spec['environment'],'native':native_environment}
-    complete=record_complete is True and transcript_sha is not None
-    summary={**spec,'schema':'khosan.trial-summary/1','attempts':rows,'corrective_help':counts['corrective_help'],
-             'human_help':counts['human_help'],'orchestrator_help':counts['orchestrator_help'],
-             'infrastructure_failures':counts['infrastructure_failures'],'first_attempt_success':counts['first_attempt_success'],
-             'technical_pass':bool(rows[-1]['success'] and within),'within_session_budget':within,
-             'session_wall_seconds':round(elapsed,3),'environment':environment,'environment_sha256':digest(canonical(environment)),
-             'provider_transcript_sha256':transcript_sha,'complete_observer_record':complete,
-             'external_record_completeness':'OBSERVER_ATTESTED' if record_complete else 'NOT_ATTESTED',
-             'observer_record_sha256':digest(canonical(events)),
-             'internal_command_retries':'UNKNOWN_UNLESS_FULL_TRANSCRIPT_REVIEWED',
-             'unassisted_task_run_success':bool(complete and rows[-1]['success'] and within and not counts['all_help_events'] and not counts['infrastructure_failures']),
-             'human_art_review':'NOT_REVIEWED','quality_equivalence_proven':False}
-    write_json(stage/'summary.json',summary)
+def _walk_error(exc):
+    raise exc
+
+
+def _discover_attempts(stage):
+    folder = project_path(stage, 'attempts')
+    if not folder.is_dir():
+        raise ValueError('Missing observer attempts directory')
+    markers = {'task.json','task_result.json','evidence.zip','events'}
+    found = []
+    count = 0
+    for parent, dirs, files in folder.walk(on_error=_walk_error):
+        count += len(dirs) + len(files)
+        if count > 12000:
+            raise ValueError('Attempt inventory exceeds pilot budget')
+        for name in dirs + files:
+            path = parent/name
+            if path.is_symlink() or path.is_junction():
+                raise ValueError('Attempt evidence cannot contain aliases')
+        present = markers.intersection(dirs + files)
+        inside = any(parent.is_relative_to(p) for p in found)
+        if present:
+            if parent == folder or present != markers or inside:
+                raise ValueError('Incomplete, nested or misplaced attempt')
+            found.append(parent)
+            if len(found) > 100:
+                raise ValueError('Attempt count exceeds pilot budget')
+        elif not inside and (files or not dirs):
+            raise ValueError('Unaccounted files or interrupted attempt in observer directory')
+    if not found:
+        raise ValueError('No attempts in observer directory')
+    return found
+
+
+def _attempts(root, stage, spec, task, start, end):
+    from .task_run import _check_archive, verify_result
+    rows, native, seen = [], None, set()
+    for folder in _discover_attempts(stage):
+        run = folder.relative_to(root).as_posix()
+        result = read_json(folder/'task_result.json')
+        revision = result.get('revision')
+        passed = result.get('technical_pass')
+        elapsed = result.get('elapsed_seconds')
+        if (result.get('schema') != 'khosan.task-result/1' or result.get('production_approved') is not False
+                or result.get('task_sha256_lf') != spec['task_sha256'] or result.get('task_id') != task['id']
+                or result.get('kind') != task['kind'] or not isinstance(revision,dict)
+                or revision.get('commit') != spec['engine_commit'] or revision.get('dirty') is not False
+                or type(passed) is not bool or type(elapsed) not in (int,float) or not 0 < elapsed < math.inf
+                or canonical(read_json(folder/'task.json')) != canonical(task)):
+            raise ValueError('Attempt task, revision or outcome is inconsistent')
+        journal = read_events(folder/'events')
+        if ([e['type'] for e in journal] != ['start','attempt','finish']
+                or any(e['actor'] != 'agent' for e in journal)
+                or journal[0]['data'].get('task_sha256_lf') != spec['task_sha256']
+                or any(e['data'].get('success') is not passed for e in journal[1:])
+                or canonical(journal[1]['data'].get('elapsed_seconds')) != canonical(elapsed)):
+            raise ValueError('Attempt lifecycle does not match task result')
+        begin, measured, finish = [utc_stamp(e['recorded_utc']) for e in journal]
+        if not start <= begin <= measured <= finish <= end:
+            raise ValueError('Attempt is outside the observer session or out of order')
+        # Failed runs have no positive native certificate. Verify their retained bytes
+        # and lifecycle, and never turn a rejected success into a recorded failure.
+        if passed:
+            checked = verify_result(folder, root, expected_task_sha=spec['task_sha256'])
+            if checked.get('technical_pass') is not True:
+                raise ValueError('Unverified success')
+        else:
+            if result.get('status') != 'FAILED_ATTEMPT_PRESERVED':
+                raise ValueError('Invalid failed attempt status')
+            _check_archive(folder)
+        qa = folder/'candidate/qa/report.json'
+        if qa.exists() or passed:
+            report = read_json(qa)
+            actual = {k:report.get(k) for k in ('browser_channel','browser_version','renderer')}
+            if passed or all(actual.values()):
+                if (not all(isinstance(v,str) and v.strip() for v in actual.values())
+                        or any(report.get(k) != spec['environment'][k] for k in ('system','python'))
+                        or native not in (None,actual)):
+                    raise ValueError('Attempt capture environment is missing or inconsistent')
+                native = actual
+        fingerprint = digest((folder/'evidence.zip').read_bytes())
+        if fingerprint in seen or journal[-1]['event_sha256'] in seen:
+            raise ValueError('Reused attempt evidence')
+        seen.update((fingerprint, journal[-1]['event_sha256']))
+        rows.append({'run':run, 'success':passed, 'result_sha256':digest((folder/'task_result.json').read_bytes()),
+                     'bundle_sha256':fingerprint, 'elapsed_seconds':elapsed,
+                     'started_utc':begin.isoformat(), 'finished_utc':finish.isoformat()})
+    rows.sort(key=lambda r:(utc_stamp(r['started_utc']),r['run']))
+    return rows, native
+
+
+def _derive(stage, spec, task, events, rows, native):
+    """Derive every published field from the bound spec, journal and checked artifacts."""
+    counts = summarize_events(events)
+    final = events[-1]
+    attested = final['data'].get('external_record_complete')
+    logged = events[-len(rows)-1:-1]
+    if (not counts['completed'] or counts['attempts'] != len(rows) or type(attested) is not bool
+            or final['actor'] != 'observer' or final['data'].get('success') is not rows[-1]['success']
+            or any(e['type'] != 'attempt' or e['actor'] != 'observer'
+                   or canonical(e['data']) != canonical(row)
+                   or utc_stamp(row['finished_utc']) > utc_stamp(e['recorded_utc'])
+                   for e,row in zip(logged,rows))):
+        raise ValueError('Observer lifecycle, attestation or attempt evidence differs')
+    transcript = project_path(stage, 'provider_transcript.txt')
+    transcript_sha = digest(_read(transcript,16*1024*1024)) if transcript.exists() else None
+    if final['data'].get('transcript_sha256') != transcript_sha:
+        raise ValueError('Transcript differs from original finish event')
+    elapsed = (utc_stamp(final['recorded_utc']) - utc_stamp(spec['started_utc'])).total_seconds()
+    budget = task['budget']
+    within = (0 < elapsed <= budget['max_seconds'] and len(rows) <= budget['max_attempts']
+              and counts['corrective_help'] <= budget['max_corrective_help'])
+    environment = {**spec['environment'], 'native':native}
+    complete = attested and transcript_sha is not None
+    success = rows[-1]['success'] and within
+    # The original evidence helper counted only corrective help per actor.
+    # Preserve the distinct actor, infrastructure and correction totals here.
+    help_rows = [e for e in events if e['type'] == 'help' or
+                 (e['actor'] in {'human','orchestrator'} and
+                  e['data'].get('category') in {'corrective','clarification'})]
+    return {**spec, 'schema':'khosan.trial-summary/1', 'attempts':rows, 'task_attempt_count':len(rows),
+            'corrective_help':counts['corrective_help'],
+            'human_help':sum(e['actor']=='human' for e in help_rows),
+            'orchestrator_help':sum(e['actor']=='orchestrator' for e in help_rows),
+            'infrastructure_help':sum(e['data'].get('category')=='infrastructure' for e in help_rows),
+            'all_help_events':len(help_rows),
+            'infrastructure_failures':counts['infrastructure_failures'], 'first_attempt_success':rows[0]['success'],
+            'technical_pass':success, 'within_session_budget':within, 'session_wall_seconds':elapsed,
+            'finished_utc':final['recorded_utc'], 'environment':environment,
+            'environment_sha256':digest(canonical(environment)), 'provider_transcript_sha256':transcript_sha,
+            'complete_observer_record':complete, 'external_record_completeness':'OBSERVER_ATTESTED' if attested else 'NOT_ATTESTED',
+            'observer_record_sha256':digest(canonical(events)), 'evidence_rechecked':False,
+            'internal_command_retries':'UNKNOWN_UNLESS_FULL_TRANSCRIPT_REVIEWED',
+            'unassisted_task_run_success':bool(complete and success and not help_rows
+                                               and not counts['infrastructure_failures']),
+            'human_art_review':'NOT_REVIEWED', 'quality_equivalence_proven':False}
+
+
+def finish(run: str, attempts: list[str], *, transcript: str | None=None, record_complete: bool=False,
+           root: Path=ROOT) -> dict:
+    root = root.resolve(strict=True)
+    stage = _stage(root, run)
+    spec, task, events = _observation(root, stage)
+    if (type(record_complete) is not bool or any(e['type'] in {'attempt','finish'} for e in events)
+            or (stage/'summary.json').exists()):
+        raise ValueError('Invalid attestation or already finalized observation')
+    revision = git_revision(root)
+    if (revision['commit'] != spec['engine_commit'] or revision['dirty'] is not False
+            or canonical(_environment(root)) != canonical(spec['environment'])):
+        raise ValueError('Engine or environment changed during trial')
+    rows, native = _attempts(root, stage, spec, task, utc_stamp(events[0]['recorded_utc']),
+                             datetime.now(timezone.utc))
+    if attempts != [row['run'] for row in rows]:
+        raise ValueError('Supply all attempts in chronological order under this observer')
+    transcript_sha = None
+    if transcript is not None:
+        raw = _read(project_path(root,transcript), 16*1024*1024)
+        transcript_sha = digest(raw)
+        with (stage/'provider_transcript.txt').open('xb') as stream:
+            stream.write(raw)
+    for row in rows:
+        append_event(stage/'events', 'attempt', 'observer', row)
+    append_event(stage/'events', 'finish', 'observer', {'success':rows[-1]['success'],
+                 'transcript_sha256':transcript_sha, 'external_record_complete':record_complete})
+    summary = _derive(stage, spec, task, read_events(stage/'events'), rows, native)
+    write_json(stage/'summary.json', summary)
     return summary
 
 
-def load_summary(path: Path,root: Path=ROOT) -> dict:
-    """Recheck observer record and original artifacts before the CLI compares rows."""
-    from .task_run import verify_result
-    path=confined(root,path);stage=path.parent;summary=read_json(path);spec=read_json(stage/'trial.json')
-    if summary.get('schema')!='khosan.trial-summary/1' or spec.get('schema')!='khosan.observed-trial/1':raise ValueError('Unknown trial record')
-    if summary.get('production_approved') is not False:raise ValueError('Trial cannot authorize production')
-    for key in ('provider','model','provider_session_id','task_sha256','prompt_sha256','engine_commit','task_kind','started_utc'):
-        if summary.get(key)!=spec.get(key):raise ValueError('Observer identity or task binding drift')
-    if digest((stage/'initial_prompt.txt').read_bytes())!=spec['prompt_sha256'] or digest((stage/'task_source.json').read_bytes().replace(b'\r\n',b'\n'))!=spec['task_sha256']:
-        raise ValueError('Original prompt/task changed')
-    if read_json(stage/'task_source.json')!=read_json(stage/'task.json'):raise ValueError('Task snapshot drift')
-    events=read_events(stage/'events');counts=summarize_events(events)
-    if not counts['completed'] or digest(canonical(events))!=summary.get('observer_record_sha256'):
-        raise ValueError('Incomplete/changed observer lifecycle')
-    for key in ('corrective_help','human_help','orchestrator_help','infrastructure_failures','first_attempt_success'):
-        if summary.get(key)!=counts[key]:raise ValueError('Assistance/attempt summary differs from observation')
-    if digest(canonical(summary.get('environment')))!=summary.get('environment_sha256'):raise ValueError('Environment record drift')
-    transcript=stage/'provider_transcript.txt'
-    if not transcript.is_file() or not _sha(summary.get('provider_transcript_sha256')) or digest(transcript.read_bytes())!=summary['provider_transcript_sha256']:
-        raise ValueError('Complete comparison requires original provider transcript')
-    rows=summary.get('attempts')
-    if not isinstance(rows,list) or not rows or [r.get('run') for r in rows]!=_discover_attempts(root,stage,spec['task_sha256']):
-        raise ValueError('Attempt order/count differs')
-    for row in rows:
-        run=confined(root,row['run'])
-        if digest((run/'task_result.json').read_bytes())!=row.get('result_sha256'):raise ValueError('Attempt result changed')
-        verify_bundle(run/'evidence.zip')
-        if digest((run/'evidence.zip').read_bytes())!=row.get('bundle_sha256'):raise ValueError('Attempt bundle changed')
-        if row.get('success') is True:verify_result(run,root,expected_task_sha=spec['task_sha256'])
-    task=read_json(stage/'task.json');budget=task['budget'];elapsed=summary.get('session_wall_seconds')
-    if type(elapsed) not in (int,float) or not math.isfinite(elapsed) or not 0<=elapsed<=budget['max_seconds']:
-        raise ValueError('Observed session time budget invalid/exceeded')
-    if len(rows)>budget['max_attempts'] or counts['corrective_help']>budget['max_corrective_help']:
-        raise ValueError('Observed attempts/help budget exceeded')
-    if summary.get('technical_pass') is not (rows[-1].get('success') is True):raise ValueError('Contradictory final result')
-    return dict(summary,evidence_rechecked=True)
+def load_summary(path: Path, root: Path=ROOT) -> dict:
+    """Use the stored summary only for a final exact comparison with independently derived fields."""
+    root = root.resolve(strict=True)
+    path = project_path(root, path, allow_absolute=True)
+    stage = _stage(root, path.parent)
+    if path.name != 'summary.json':
+        raise ValueError('Expected the original observer summary')
+    spec, task, events = _observation(root, stage)
+    rows, native = _attempts(root, stage, spec, task, utc_stamp(events[0]['recorded_utc']),
+                             utc_stamp(events[-1]['recorded_utc']))
+    derived = _derive(stage, spec, task, events, rows, native)
+    if canonical(derived) != canonical(read_json(path)):
+        raise ValueError('Summary differs from independently replayed observer record')
+    if not derived['complete_observer_record'] or not derived['within_session_budget']:
+        raise ValueError('Complete attested transcript and within-budget observation required')
+    return dict(derived, evidence_rechecked=True)
+
+
+def _valid_release(row):
+    proof = row.get('heldout_release')
+    if (not isinstance(proof,dict) or proof.get('independently_rechecked') is not True
+            or not _sha(proof.get('release_sha256')) or row.get('task_id') == 'ci_known_wayfinding_composition'
+            or proof.get('engine_commit') != row.get('engine_commit')
+            or proof.get('task_sha256') != row.get('task_sha256')):
+        return False
+    try:
+        return utc_stamp(proof.get('released_utc')) < utc_stamp(row.get('started_utc'))
+    except ValueError:
+        return False
 
 
 def compare_rows(rows: list[dict]) -> dict:
-    issues=[];seen_sessions=set()
+    """Consume trusted replay outputs. Arbitrary dictionaries cannot attest their own provenance."""
+    issues = []
+    seen_sessions, seen_results, seen_bundles = set(), set(), set()
+    release = None
     if not isinstance(rows,list) or not rows:return {'cross_provider_evidence_complete':False,'quality_equivalence_proven':False,'issues':['No trial records']}
     providers=sorted({r.get('provider') for r in rows if isinstance(r,dict) and isinstance(r.get('provider'),str)})
     systems=sorted({(r.get('provider'),r.get('model')) for r in rows if isinstance(r,dict)
@@ -203,18 +374,38 @@ def compare_rows(rows: list[dict]) -> dict:
         sid=row.get('provider_session_id')
         if not isinstance(sid,str) or sid in seen_sessions:issues.append('Missing or reused trial session')
         else:seen_sessions.add(sid)
-        if row.get('fresh_session_observed') is not True or row.get('complete_observer_record') is not True:
+        if (row.get('fresh_session_observed') is not True or row.get('complete_observer_record') is not True
+                or row.get('external_record_completeness') in ('NOT_ATTESTED','UNOBSERVED_TOOL_INTERVENTION')
+                or row.get('within_session_budget',True) is not True):
             issues.append('Fresh session or complete external observer record missing')
+        if row.get('task_kind') == 'new_scene':
+            if not _valid_release(row):
+                issues.append('Missing, unverified or inconsistent held-out release')
+            elif release is None:
+                release = row['heldout_release']
+            elif release != row['heldout_release']:
+                issues.append('Held-out releases differ')
         if type(row.get('technical_pass')) is not bool or type(row.get('first_attempt_success')) is not bool:
             issues.append('Pass fields must be exact booleans')
         if type(row.get('corrective_help')) is not int or row['corrective_help']<0:issues.append('Invalid help count')
         elapsed=row.get('session_wall_seconds')
-        if type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed<0:issues.append('Session timing missing')
+        if type(elapsed) not in (int,float) or not 0 < elapsed < math.inf:issues.append('Session timing missing')
         attempts=row.get('attempts')
         if not isinstance(attempts,list) or not attempts:issues.append('No attempt evidence');continue
+        count = row.get('task_attempt_count',len(attempts))
+        if (type(count) is not int or count != len(attempts)
+                or not isinstance(attempts[0],dict) or not isinstance(attempts[-1],dict)
+                or row.get('first_attempt_success') is not attempts[0].get('success')
+                or row.get('technical_pass') is not attempts[-1].get('success')):
+            issues.append('Attempt count or outcomes differ from observation')
         for attempt in attempts:
             if not isinstance(attempt,dict) or type(attempt.get('success')) is not bool or not _sha(attempt.get('result_sha256')) or not _sha(attempt.get('bundle_sha256')):
                 issues.append('Incomplete attempt fingerprint')
+            elif attempt['bundle_sha256'] in seen_bundles or attempt['result_sha256'] in seen_results:
+                issues.append('Reused attempt evidence')
+            else:
+                seen_bundles.add(attempt['bundle_sha256'])
+                seen_results.add(attempt['result_sha256'])
     engines={r.get('engine_commit') for r in rows if isinstance(r,dict) and isinstance(r.get('engine_commit'),str)}
     if len(engines)!=1:issues.append('Engine revision differs')
     for provider,model in systems:

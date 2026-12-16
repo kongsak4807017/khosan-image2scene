@@ -6,7 +6,7 @@ A trusted observer must retain the original task/engine/prompt/transcript digest
 from __future__ import annotations
 from datetime import datetime, timezone
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import stat
 import zipfile
@@ -30,6 +30,8 @@ def safe_name(name: str) -> str:
     p=PurePosixPath(name)
     if p.is_absolute() or any(x in ('','.','..') for x in name.split('/')):
         raise ValueError('Unsafe evidence path')
+    if any(part.endswith(('.', ' ')) or PureWindowsPath(part).is_reserved() for part in p.parts):
+        raise ValueError('Nonportable Windows evidence path component')
     if any(x.startswith('.') for x in p.parts) or any(ord(x)<32 for x in name):
         raise ValueError('Hidden/credential files and control characters are not bundle members')
     if p.suffix.lower() in {'.pem','.key','.pfx','.p12','.exe','.dll'} or 'credentials' in name.lower():
@@ -37,17 +39,24 @@ def safe_name(name: str) -> str:
     return name
 
 
+def _check_members(names: list[str]) -> None:
+    """Check the complete file namespace, including the index, before any reads."""
+    files={PurePosixPath(safe_name(name).casefold()) for name in names}
+    if len(files)!=len(names):
+        raise ValueError('Duplicate or case-aliased evidence member')
+    if any(parent in files for path in files for parent in path.parents):
+        raise ValueError('An evidence file cannot also be a directory')
+
+
 def pack(root: Path, names: list[str], output: Path, *, kind: str) -> dict:
     if output.exists():
         raise FileExistsError('Evidence bundles are immutable')
-    if not names or len(names)>MAX_FILES or len(set(names))!=len(names):
+    if not names or len(names)>MAX_FILES:
         raise ValueError('Evidence needs a nonempty unique bounded member list')
+    _check_members([*names,INDEX])
     root=root.resolve(strict=True)
     payload={};entries={};total=0
     for name in sorted(names):
-        safe_name(name)
-        if name==INDEX:
-            raise ValueError('Reserved evidence index name')
         # Do not bundle a symlink, including an in-root alias.
         candidate=root/name
         if any(p.is_symlink() for p in (candidate,*candidate.parents) if p!=root.parent):
@@ -97,11 +106,11 @@ def verify_bundle(path: Path) -> dict:
     if path.stat().st_size>MAX_TOTAL:
         raise ValueError('Bundle exceeds compressed size budget')
     with zipfile.ZipFile(path) as archive:
-        members=archive.infolist();names=[x.filename for x in members]
-        if len(names)>MAX_FILES+1 or len(set(names))!=len(names) or INDEX not in names:
-            raise ValueError('Duplicate/too many members or missing index')
+        members=archive.infolist();names=[x.orig_filename for x in members]
+        if len(names)>MAX_FILES+1 or INDEX not in names:
+            raise ValueError('Too many members or missing index')
+        _check_members(names)
         for info in members:
-            safe_name(info.filename)
             if info.is_dir() or stat.S_ISLNK(info.external_attr>>16) or info.flag_bits&1:
                 raise ValueError('Directories, encrypted members or symlinks not allowed')
             if info.file_size>MAX_FILE:
@@ -114,10 +123,9 @@ def verify_bundle(path: Path) -> dict:
         if (index.get('schema')!='khosan.evidence-bundle/1' or index.get('production_approved') is not False
                 or not isinstance(index.get('files'),dict) or not index['files']):
             raise ValueError('Invalid evidence index')
-        if set(names)!={INDEX,*index['files']}:
+        if set(names)-{INDEX}!=set(index['files']):
             raise ValueError('Extra or missing evidence files')
         for name,expected in index['files'].items():
-            safe_name(name)
             if not isinstance(expected,dict) or set(expected)!={'sha256','bytes'}:
                 raise ValueError('Invalid member receipt')
             if type(expected['bytes']) is not int or not re.fullmatch('[a-f0-9]{64}',str(expected['sha256'])):
@@ -172,14 +180,15 @@ def summarize_events(events: list[dict]) -> dict:
     corrective=[e for e in help_rows if e['data'].get('category') in {'corrective','clarification'}]
     infra=[e for e in rows if e['type']=='infrastructure_failure']
     success=bool(completed and events[-1]['data'].get('success') is True and attempts and attempts[-1]['data'].get('success') is True)
-    first=bool(success and attempts[0]['data'].get('success') is True)
+    first=bool(attempts and attempts[0]['data'].get('success') is True)
     observed=bool(lifecycle and events[0]['actor']=='observer'
                   and events[0]['data'].get('fresh_context') is True
                   and events[0]['data'].get('observer_coverage')=='COMPLETE_SESSION')
     return {'completed':completed,'successful':success,'attempts':len(attempts),
             'first_attempt_success':first,'corrective_help':len(corrective),
-            'human_help':sum(e['actor']=='human' for e in corrective),
-            'orchestrator_help':sum(e['actor']=='orchestrator' for e in corrective),
+            'human_help':sum(e['actor']=='human' for e in help_rows),
+            'orchestrator_help':sum(e['actor']=='orchestrator' for e in help_rows),
+            'infrastructure_help':sum(e['data'].get('category')=='infrastructure' for e in help_rows),
             'all_help_events':len(help_rows),'infrastructure_failures':len(infra),
             'observation_complete':observed,'unassisted_success':bool(success and observed and not help_rows and not infra),
             'trust':'Derived from recorded events; requires an independent trusted observer and original transcript.'}

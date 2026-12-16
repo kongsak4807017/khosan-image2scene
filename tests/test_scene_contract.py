@@ -62,8 +62,9 @@ class SceneContractTests(unittest.TestCase):
             self.assertNotEqual(compiled[0][field], compiled[1][field])
 
     def test_zero_and_native_background_are_reserved_for_objects_and_parts(self):
-        for name, code in (("sky_29504001", "000000"), ("sky_15408928", "fafa80"),
-                           ("sky.part_3651086", "000000"), ("sky.part_22292502", "fafa80")):
+        for name, code in (("sky_29504001", "000000"), ("sky_49716616", "fafa7f"),
+                           ("sky_15408928", "fafa80"), ("sky.part_3651086", "000000"),
+                           ("sky.part_12911837", "fafa7f"), ("sky.part_22292502", "fafa80")):
             with self.subTest(name=name):
                 self.assertEqual(sha256(name.encode("ascii")).hexdigest()[:6], code)
                 data = copy.deepcopy(self.scene)

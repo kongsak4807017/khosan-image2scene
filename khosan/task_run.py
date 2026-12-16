@@ -15,6 +15,9 @@ import json
 import math
 from pathlib import Path
 import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import time
 import zipfile
 import zlib
@@ -67,6 +70,52 @@ def _lodge(root):
     if source['references']:
         raise ValueError('Training Lodge must be an authored source without photos')
     return source,compile_facade(source)
+
+
+def _check_starter_emission(stage: Path,root: Path,proof: dict) -> None:
+    """Rebuild with the running engine, never with code or inputs from the attempt."""
+    from .starter import SOURCE_FILES
+    # The legacy builder derives paths from both cwd and module __file__. Its
+    # texture bindings hash the run-relative path, so mirror it in a private
+    # checkout. These imports complete the starter's explicit input inventory.
+    imports=('khosan/__init__.py','movie2scene/__init__.py','movie2scene/config.py',
+             'pipeline/__init__.py','pipeline/camera_calibrator.py','pipeline/mesh_dissector.py',
+             'pipeline/neural_to_procedural.py','multi_angle_critic.py',
+             'pipeline/weave_cpp_fibre_baker.py','pipeline/weave_cpp_backend.py')
+    run=stage.relative_to(root)
+    if not run.is_relative_to('workspace/runs') or run==Path('workspace/runs'):
+        raise ValueError('Training attempt must be below workspace/runs/')
+    with TemporaryDirectory(prefix='khosan-replay-') as tmp:
+        scratch=Path(tmp)
+        for name in (*SOURCE_FILES,*imports):
+            raw=project_path(ROOT,name).read_bytes()
+            if root!=ROOT and project_path(root,name).read_bytes().replace(b'\r\n',b'\n')!=raw.replace(b'\r\n',b'\n'):
+                raise ValueError('Checkout differs from the running starter: '+name)
+            dest=scratch/name
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(raw)
+        # Isolate imports and cwd without changing process-global state. The
+        # only variable argument is a validated path, never executable text.
+        command='import sys; sys.path.insert(0, "."); from khosan.starter import build; build(sys.argv[1])'
+        try:
+            result=subprocess.run([sys.executable,'-I','-B','-c',command,run.as_posix()],
+                                  cwd=scratch,capture_output=True,timeout=120)
+        except subprocess.TimeoutExpired as exc:
+            raise ValueError('Training replay build timed out') from exc
+        if result.returncode:
+            raise ValueError('Training replay build failed: '+result.stderr[-1000:].decode('utf8','replace'))
+        emitted=scratch/run
+        expected=read_json(emitted/'starter_receipt.json')
+        # Git state and the build host describe the original invocation.
+        if set(proof)!=set(expected):
+            raise ValueError('Incomplete or unexpected training receipt fields')
+        _require_fields(proof,{k:v for k,v in expected.items() if k not in ('revision','environment')},
+                        'training receipt or artifacts after trusted replay')
+        for name in expected['artifacts']:
+            path=project_path(stage,name)
+            trusted=emitted/name
+            if not path.is_file() or path.stat().st_size!=trusted.stat().st_size or path.read_bytes()!=trusted.read_bytes():
+                raise ValueError('Training artifact differs from trusted replay: '+name)
 
 
 def _starter_streams(stage, root, proof, report):
@@ -134,6 +183,8 @@ def _starter_report(stage: Path,root: Path) -> dict:
     import numpy as np
     from .starter import verify_inputs
     from .verify import BRIDGE
+    root=root.resolve(strict=True)
+    stage=project_path(root,stage,allow_absolute=True)
     if (stage/'failure.json').exists():
         raise ValueError('Failed training build')
     proof=verify_inputs(stage,root)
@@ -179,6 +230,7 @@ def _starter_report(stage: Path,root: Path) -> dict:
             raise ValueError('A/B native control failed: '+name)
         deltas[name]=changed
     _require_fields(report,dict(views=views,changed_pixels_gt8=deltas),'measured A/B captures')
+    _check_starter_emission(stage,root,proof)
     return report
 
 
@@ -187,12 +239,20 @@ def _material_pixels(base: Path,candidate: Path,compiled: dict,name: str,views: 
     import numpy as np
     from .scene_verify import pixel_control
     target={p['part_pick'] for p in compiled['parts'] if p['material']==name}
+    def rgb(path):
+        with Image.open(path) as image:return np.asarray(image.convert('RGB'))
+    def shared_mask(kind,i):
+        path=f'qa/{kind}_{i:02}.png'
+        mask=rgb(base/path)
+        if not np.array_equal(mask,rgb(candidate/path)):
+            raise ValueError(f'Material-only {kind} mask changed in view {i}')
+        return mask
     rows=[]
     for i in range(views):
-        def rgb(path):
-            with Image.open(path) as image:return np.asarray(image.convert('RGB'))
+        shared_mask('object',i)
+        parts=shared_mask('part',i)
         rows.append(pixel_control(rgb(base/f'qa/view_{i:02}.png'),rgb(candidate/f'qa/view_{i:02}.png'),
-                                  rgb(candidate/f'qa/part_{i:02}.png'),target))
+                                  parts,target))
     return {'passed':sum(r['target_changed_pixels'] for r in rows)>16,
             'views':rows,'target_changed_pixels':sum(r['target_changed_pixels'] for r in rows),
             'note':'Visible target change, not a claim of visual improvement.'}

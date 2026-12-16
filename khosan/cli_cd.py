@@ -25,6 +25,9 @@ def add_commands(sub):
     p=commands.add_parser('start');p.add_argument('--run',required=True);p.add_argument('--provider',required=True)
     p.add_argument('--model',default='unknown');p.add_argument('--session-id',required=True);p.add_argument('--task',required=True)
     p.add_argument('--prompt',required=True);p.add_argument('--fresh-context-observed',action='store_true')
+    p.add_argument('--release',help='Post-freeze held-out release receipt for new_scene')
+    p=commands.add_parser('release');p.add_argument('--task',required=True)
+    p.add_argument('--engine',required=True);p.add_argument('--output',required=True)
     p=commands.add_parser('event');p.add_argument('--run',required=True)
     p.add_argument('--kind',choices=['help','infrastructure_failure','note'],required=True)
     p.add_argument('--actor',choices=['observer','human','orchestrator'],required=True)
@@ -65,9 +68,12 @@ def dispatch(args):
         report=verify_bundle(core.confined(core.ROOT,args.file))
         return {'status':report['status'],'files_verified':len(report['files']),'production_approved':False}
     from . import benchmark
+    if args.action=='release':
+        from .heldout import release_task
+        return release_task(args.task,args.engine,args.output)
     if args.action=='start':
         return benchmark.begin(args.run,provider=args.provider,model=args.model,session_id=args.session_id,
-                               task=args.task,prompt=args.prompt,fresh=args.fresh_context_observed)
+                               task=args.task,prompt=args.prompt,fresh=args.fresh_context_observed,release=args.release)
     if args.action=='event':
         return benchmark.event(args.run,kind=args.kind,actor=args.actor,category=args.category,note=args.note)
     if args.action=='finish':

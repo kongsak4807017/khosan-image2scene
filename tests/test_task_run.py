@@ -3,15 +3,18 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from PIL import Image
-from khosan import evidence, starter, task_run, verify
-from khosan.core import ROOT, digest, read_json, write_json
+from khosan import evidence, scene_build, starter, task_run, verify
+from khosan.core import ROOT, digest, read_json
 from khosan.task_contract import load_task
-from movie2scene.weave_facade import compile_facade, load_object_plan
+from movie2scene.weave_facade import load_object_plan
 from movie2scene.weave_context_v2 import digest as context_digest
 
 TASK = 'benchmarks/tasks/reproduce_existing.json'
@@ -187,41 +190,32 @@ class AttemptReplayTests(unittest.TestCase):
 
 
 class StarterReportTests(unittest.TestCase):
-    """A/B replay checks actual decoded controls, independent of the original renderer."""
+    """Real starter build with synthetic QA states and PNGs. No browser rendering."""
+    run_path='workspace/runs/test reproduction/candidate'
+
+    @classmethod
+    def setUpClass(cls):
+        tmp=tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.checkout=Path(tmp.name).resolve()
+        for name in set(starter.SOURCE_FILES).union(scene_build.SOURCE_FILES,task_run.EVALUATOR_FILES):
+            dest=cls.checkout/name
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/name,dest)
+        subprocess.run([sys.executable,'-B','-m','khosan','demo','--run',cls.run_path],
+                       cwd=cls.checkout,check=True,stdout=subprocess.DEVNULL,timeout=120)
+
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.stage=Path(tmp.name)
+        self.root=Path(tmp.name).resolve()
+        shutil.copytree(self.checkout,self.root,dirs_exist_ok=True)
+        self.stage=self.root/self.run_path
         (self.stage/'qa').mkdir()
-        source=load_object_plan(ROOT/starter.PLAN)
-        compiled=compile_facade(source)
-        src=(json.dumps(source,indent=2,sort_keys=True,ensure_ascii=False)+'\n').encode()
-        (self.stage/'base').mkdir()
-        (self.stage/'base/facade.weave.json').write_bytes(src)
-        facade={'source_sha256':digest(src),'seed':source['seed'],'parts':compiled['parts']}
-        html=('const SCENE_CFG = '+json.dumps({'weaveFacade':facade})+';\n').encode()
-        for name in ('facade.html','base/facade_local_pbr.html'):
-            (self.stage/name).write_bytes(html)
-        roots=starter.reference_roots(compiled)[0]
-        (self.stage/'roots.bin').write_bytes(roots)
-        proof=dict(schema='khosan.starter-build/1',scene='training-lodge',source_plan=starter.PLAN,
-                   source_parts=199,source_reference_photos=0,owner_scene=False,production_approved=False,
-                   human_art_approval='NOT_REVIEWED',hardware_performance_verified=False,
-                   baseline='base/facade_local_pbr.html',html_sha256=digest(html),
-                   artifacts={p.relative_to(self.stage).as_posix():digest(p.read_bytes())
-                              for p in self.stage.rglob('*') if p.is_file()})
-        # The historical input verifier owns byte validation of these ancillary build files.
-        for name in ('context.json','curve.html','curve_receipt.json','roots_receipt.json',
-                     'base/facade.html','base/facade.weave','base/facade_build.json',
-                     'base/material_derivative_receipt.json','base/weave_material_context.json'):
-            proof['artifacts'][name]='a'*64
-        for material in ('wood','wet'):
-            for filename in ('base_color.png','height.png','metallic.png','normal.png','roughness.png','texture_manifest.json'):
-                proof['artifacts'][material+'/'+filename]='a'*64
-        self.proof=proof
-        mock=patch.object(starter,'verify_inputs',return_value=proof)
-        mock.start()
-        self.addCleanup(mock.stop)
+        self.proof=read_json(self.stage/'starter_receipt.json')
+        source=load_object_plan(self.root/starter.PLAN)
+        src=(self.stage/'base/facade.weave.json').read_bytes()
+        roots=(self.stage/'roots.bin').read_bytes()
         material=dict(ready=True,errors=[],draw_gl_errors=[],initial_renderer_gl_errors=[],
                       native_master_export=False,source_weave_hash=context_digest(source),
                       runtime_weave_hash=digest(src),human_approval='NOT_REVIEWED',hardware_gpu_verified=False)
@@ -235,7 +229,7 @@ class StarterReportTests(unittest.TestCase):
         deltas=dict(motion=1,loop=0,no_cast=1,no_receive=1,no_pbr=1,no_fibres=1)
         self.report=dict(schema='khosan.starter-native-qa/1',technical_pass=True,
             probe_sha256=digest((ROOT/'khosan/verify.py').read_bytes()),bridge_sha256=digest(verify.BRIDGE.encode()),
-            candidate_sha256=digest(html),browser_channel='chromium',browser_version='100',python='3.12',system='test',
+            candidate_sha256=self.proof['html_sha256'],browser_channel='chromium',browser_version='100',python='3.12',system='test',
             js_errors=[],console_errors=[],blocked_network=[],artifacts={},production_approved=False,owner_scene=False,
             hardware_performance_verified=False,human_art_approval='NOT_REVIEWED',
             scope='TRAINING_STARTER_SMOKE_NOT_SEVEN_GATE_ART_ACCEPTANCE',renderer='test',
@@ -256,8 +250,49 @@ class StarterReportTests(unittest.TestCase):
         self.report['artifacts']['qa/'+name+'.png']=digest(path.read_bytes())
 
     def replay(self,report):
+        (self.stage/'starter_receipt.json').write_text(json.dumps(self.proof),encoding='utf8')
         (self.stage/'qa/report.json').write_text(json.dumps(report),encoding='utf8')
-        return task_run._starter_report(self.stage,ROOT)
+        return task_run._starter_report(self.stage,self.root)
+
+    def substitute(self,name,raw):
+        (self.stage/name).write_bytes(raw)
+        self.proof['artifacts'][name]=digest(raw)
+        if name=='facade.html':
+            self.proof['html_sha256']=self.report['candidate_sha256']=digest(raw)
+
+    def test_rejects_rehashed_config_only_pages_with_matching_synthetic_qa(self):
+        for name in ('facade.html','base/facade_local_pbr.html'):
+            with (self.stage/name).open(encoding='utf8') as page:
+                config=next(line for line in page if line.startswith('const SCENE_CFG = '))
+            self.substitute(name,config.encode())
+        with self.assertRaises(ValueError):
+            self.replay(self.report)
+
+    def test_rejects_rehashed_build_substitutions_independently(self):
+        for name in ('facade.html','base/facade_local_pbr.html','curve.html','context.json','wood/base_color.png'):
+            original=(self.stage/name).read_bytes()
+            replacement=(self.stage/'wet/base_color.png').read_bytes() if name.endswith('.png') else original+b' '
+            self.substitute(name,replacement)
+            with self.subTest(name=name),self.assertRaises(ValueError):
+                self.replay(self.report)
+            self.substitute(name,original)
+
+    def test_rehashed_alternate_checkout_cannot_supply_the_trusted_renderer(self):
+        name='movie2scene/_weave_facade_renderer.js'
+        path=self.root/name
+        path.write_bytes(path.read_bytes()+b'\n// drift\n')
+        self.proof['source_hashes_lf'][name]=digest(path.read_bytes().replace(b'\r\n',b'\n'))
+        with self.assertRaises(ValueError):
+            self.replay(self.report)
+
+    def test_replay_leaves_input_and_checkout_unchanged(self):
+        def snapshot():
+            return {p.relative_to(self.root):digest(p.read_bytes()) if p.is_file() else None
+                    for p in self.root.rglob('*')}
+        (self.stage/'qa/report.json').write_text(json.dumps(self.report),encoding='utf8')
+        before=snapshot()
+        task_run._starter_report(self.stage,self.root)
+        self.assertEqual(snapshot(),before)
 
     def test_ab_accepted_only_with_matching_state_and_metrics(self):
         self.assertIs(self.replay(self.report)['technical_pass'],True)
@@ -293,5 +328,45 @@ class StarterReportTests(unittest.TestCase):
         del self.proof['artifacts']['context.json']
         with self.assertRaises(ValueError):
             self.replay(self.report)
+
+
+class MaterialMaskTests(unittest.TestCase):
+    """Synthetic pairs isolate pixel attribution from scene and browser validation."""
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base=Path(tmp.name)/'baseline'
+        self.candidate=Path(tmp.name)/'candidate'
+        for stage,color in ((self.base,'black'),(self.candidate,'white')):
+            (stage/'qa').mkdir(parents=True)
+            for i in range(2):
+                for kind,rgb in (('view',color),('object',(1,2,3)),('part',(4,5,6))):
+                    Image.new('RGB',(5,4),rgb).save(stage/f'qa/{kind}_{i:02}.png')
+
+    def pixels(self):
+        compiled={'parts':[{'part_pick':0x040506,'material':'timber'}]}
+        return task_run._material_pixels(self.base,self.candidate,compiled,'timber',2)
+
+    def test_identical_decoded_masks_allow_target_changes(self):
+        for kind in ('object','part'):
+            path=self.candidate/f'qa/{kind}_01.png'
+            with Image.open(path) as image:
+                copy=image.copy()
+            copy.save(path,compress_level=0)
+        result=self.pixels()
+        self.assertTrue(result['passed'])
+        self.assertEqual(result['target_changed_pixels'],40)
+
+    def test_one_changed_id_in_later_view_invalidates_attribution(self):
+        for kind in ('object','part'):
+            path=self.base/f'qa/{kind}_01.png'
+            original=path.read_bytes()
+            with Image.open(path) as image:
+                changed=image.copy()
+            changed.putpixel((4,3),(0,0,0))
+            changed.save(path)
+            with self.subTest(kind=kind),self.assertRaises(ValueError):
+                self.pixels()
+            path.write_bytes(original)
 
 if __name__=='__main__':unittest.main()

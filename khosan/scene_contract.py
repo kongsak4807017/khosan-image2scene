@@ -15,6 +15,8 @@ PROFILES = ("natural_daylight_v1", "warm_editorial_v1")
 # These native slots preserve authored RGB, roughness AND metallic in FS_SOLID.
 PBR_SLOTS = (13, 15, 16, 17)
 IDENTIFIER = re.compile(r"[a-z][a-z0-9_]{0,47}")
+MAX_SCENE_OBJECTS = 64
+MAX_SCENE_PARTS = 512
 MAX_MANIFEST_BYTES = 1024 * 1024
 SIGNATURES = ("geometry_sha256", "collision_sha256", "picking_sha256",
               "material_sha256", "camera_sha256", "lighting_sha256")
@@ -233,6 +235,21 @@ def _geometry(parts):
     return [{"id": p["id"], "origin": p["origin"], "shape": p["shape"]} for p in parts]
 
 
+def _claim_pick(name: str, used: set[int]) -> int:
+    value = int(digest(name.encode("ascii"))[:6], 16)
+    # Match the no-pick sentinel and both RGB8 sky roundings in scene_verify.
+    if value in {0, 0xFAFA7F, 0xFAFA80} or value in used:
+        raise ValueError(f"24-bit pick collision, rename {name}")
+    used.add(value)
+    return value
+
+
+def object_pick_ids(names) -> dict[str, int]:
+    """Check object names and their shared pick namespace, even before task authoring."""
+    used = set()
+    return {name: _claim_pick(_id(name, "object id"), used) for name in names}
+
+
 def _compile(data: dict, profile: dict) -> dict:
     if data["schema"] != "khosan.scene/1" or data["coordinates"] != "weave_cm_zup" or data["features"] != ["static"]:
         raise ValueError("Expected khosan.scene/1, weave_cm_zup and static features only")
@@ -244,31 +261,21 @@ def _compile(data: dict, profile: dict) -> dict:
     _materials(data["materials"], profile["palette_policy"])
     _cameras(data["cameras"])
     objects = data["objects"]
-    if not isinstance(objects, dict) or not 1 <= len(objects) <= 64:
-        raise ValueError("Expected 1..64 named objects")
-    # The native ID passes share the no-pick sentinel and the sky's RGB code.
-    picks = {0, 0xFAFA80}
-
-    def pick(name):
-        value = int(digest(name.encode("ascii"))[:6], 16)
-        if value in picks:
-            raise ValueError(f"24-bit pick collision, rename {name}")
-        picks.add(value)
-        return value
-
-    for oid in objects:
-        _id(oid, "object id")
+    if not isinstance(objects, dict) or not 1 <= len(objects) <= MAX_SCENE_OBJECTS:
+        raise ValueError(f"Expected 1..{MAX_SCENE_OBJECTS} named objects")
+    object_picks = object_pick_ids(objects)
+    picks = set(object_picks.values())
     compiled, parts = {}, []
     for oid, obj in sorted(objects.items()):
         _keys(obj, "role position_cm parts", oid)
         if obj["role"] not in ("primary", "secondary", "ground", "detail"):
             raise ValueError(f"Unsupported object role: {oid}")
         origin = _vector(obj["position_cm"], -8000, 8000, "position_cm")
-        object_pick = pick(oid)
+        object_pick = object_picks[oid]
         group = []
         for part in _array(obj["parts"], 1, 128, f"{oid}.parts"):
-            if len(parts) + len(group) >= 512:
-                raise ValueError("Exceeded 512 scene parts")
+            if len(parts) + len(group) >= MAX_SCENE_PARTS:
+                raise ValueError(f"Exceeded {MAX_SCENE_PARTS} scene parts")
             _keys(part, "id material collision shape", "Part")
             pid = oid + "." + _id(part["id"], "part id")
             mat = _id(part["material"], "material reference")
@@ -278,7 +285,7 @@ def _compile(data: dict, profile: dict) -> dict:
             for (lo, hi), offset, (a, b) in zip(bounds, origin, world):
                 if offset + lo < a - 1e-8 or offset + hi > b + 1e-8:
                     raise ValueError(f"Part outside world bounds: {pid}")
-            group.append({"id": pid, "owner": oid, "object_pick": object_pick, "part_pick": pick(pid),
+            group.append({"id": pid, "owner": oid, "object_pick": object_pick, "part_pick": _claim_pick(pid, picks),
                           "origin": origin, "material": mat, "slot": data["materials"][mat]["slot"],
                           "shape": native, "collision": part["collision"]})
         compiled[oid] = {"role": obj["role"], "object_pick": object_pick, "part_ids": [p["id"] for p in group],

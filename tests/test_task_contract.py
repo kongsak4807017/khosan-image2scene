@@ -7,7 +7,7 @@ import unittest
 def task(kind='new_scene'):
     return {'schema':'khosan.task/1','id':'trial_new','kind':kind,
             'brief':'Build a new static scene using existing documented modules.',
-            'input_scene':None,'requirements':{'required_objects':['Shelter','Bench'],
+            'input_scene':None,'requirements':{'required_objects':['shelter','bench'],
             'min_parts':8,'min_sweeps':1,'min_profile_slabs':0,'material_change':None},
             'budget':{'max_attempts':3,'max_corrective_help':2,'max_seconds':1200},
             'art_rubric':['Coherent silhouette','Readable foreground, middle and background'],
@@ -54,6 +54,39 @@ class TaskContracts(unittest.TestCase):
             d=task();d['requirements']['min_parts']=value
             with self.subTest(value=value),self.assertRaises(ValueError):c.validate_task(d)
 
+    def test_required_scene_objects_must_be_compilable(self):
+        c=self.api()
+        for kind in ('new_scene','material_only'):
+            d=task(kind)
+            if kind=='material_only':
+                d['input_scene']={'path':'examples/scenes/base.json','sha256':'a'*64}
+                d['requirements']['material_change']={'name':'timber','values':{'roughness':0.8}}
+            for ids in (['Upper-Case'],['Bench'],['lower-case'],['a'*49],
+                        ['sky_49716616'],['object_744','object_3937']):
+                d['requirements']['required_objects']=ids
+                with self.subTest(kind=kind,ids=ids),self.assertRaises(ValueError):
+                    c.validate_task(d)
+            d['requirements']['required_objects']=['a'*48,'bench_2']
+            self.assertEqual(c.validate_task(d),d)
+
+    def test_reproduction_keeps_original_lodge_object_ids(self):
+        d=task('reproduce_existing')
+        d['requirements']['required_objects']=['Ground','House','EntryStair']
+        self.assertEqual(self.api().validate_task(d),d)
+        d['requirements']['required_objects']=['Upper-Case']
+        with self.assertRaises(ValueError):self.api().validate_task(d)
+
+    def test_parts_and_disjoint_shape_minima_must_fit_the_scene(self):
+        c=self.api()
+        for parts,sweeps,slabs in ((513,0,0),(1,513,0),(1,0,513),(512,256,257)):
+            d=task()
+            d['requirements'].update(min_parts=parts,min_sweeps=sweeps,min_profile_slabs=slabs)
+            with self.subTest(parts=parts,sweeps=sweeps,slabs=slabs),self.assertRaises(ValueError):
+                c.validate_task(d)
+        d=task()
+        d['requirements'].update(min_parts=512,min_sweeps=256,min_profile_slabs=256)
+        self.assertEqual(c.validate_task(d),d)
+
     def test_material_task_requires_pinned_input_and_explicit_change(self):
         c=self.api();d=task('material_only')
         with self.assertRaises(ValueError):c.validate_task(d)
@@ -90,9 +123,9 @@ class TaskContracts(unittest.TestCase):
             with self.subTest(path=path),self.assertRaises(ValueError):c.validate_task(d)
 
     def test_object_ids_are_unique_and_shape_counts_required(self):
-        c=self.api();d=task();d['requirements']['required_objects']=['Bench','Bench']
+        c=self.api();d=task();d['requirements']['required_objects']=['bench','bench']
         with self.assertRaises(ValueError):c.validate_task(d)
-        d=task();compiled={'parts':[{'owner':'Shelter','shape':{'type':'box'}}], 'objects':{'Shelter':{}}}
+        d=task();compiled={'parts':[{'owner':'shelter','shape':{'type':'box'}}], 'objects':{'shelter':{}}}
         r=c.evaluate_geometry(d,compiled)
         self.assertFalse(r['passed']);self.assertTrue(r['issues'])
 

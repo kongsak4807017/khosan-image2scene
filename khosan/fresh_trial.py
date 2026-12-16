@@ -80,15 +80,92 @@ def _scrub(value):
     return value
 
 
+def _public_metadata(row: dict) -> bool:
+    """Only explicitly public/absent visibility is allowed; unknown channels fail closed."""
+    for key in ('private', 'internal', 'hidden', 'confidential'):
+        if key in row and row[key] is not False:
+            return False
+    if 'public' in row and row['public'] is not True:
+        return False
+    if 'channel' in row and row['channel'] not in ('public', 'commentary', 'final'):
+        return False
+    if 'visibility' in row and row['visibility'] != 'public':
+        return False
+    if 'role' in row and row['role'] not in ('assistant', 'tool'):
+        return False
+    return True
+
+
 def public_event(raw: bytes) -> dict:
-    """Only structured public events reach disk. Preserve a gap marker on parse failure."""
+    """Persist only an explicit public wire allowlist, never opaque provider metadata.
+
+    Private reasoning is dropped before writing. Unknown visibility/schema becomes
+    a content-free gap marker, preventing a complete-observation claim.
+    """
     try:
-        event = _scrub(_loads(raw))
-        _need(isinstance(event.get("type"), str), "Missing event type")
-        canonical(event)
-        return event
-    except (ValueError, RecursionError, UnicodeError):
-        return {"type": "invalid_event"}
+        event = _loads(raw)
+        kind = event.get('type')
+        if kind in ('reasoning', 'analysis', 'thinking'):
+            return {'type':'redacted'}
+        if not _public_metadata(event):
+            return {'type':'invalid_event'}
+        if any(k in event for k in ('resumed_from','forked_from','parent_thread_id','resume','resumed','fork','forked')):
+            return {'type':'invalid_event'}
+        if kind == 'thread.started':
+            _need(isinstance(event.get('thread_id'),str), 'Missing thread id')
+            return {'type':kind,'thread_id':_scrub(event['thread_id'])}
+        if kind in ('turn.started','turn.failed','error','warning'):
+            return {'type':kind}
+        if kind == 'turn.completed':
+            result = {'type':kind}
+            if 'status' in event:
+                _need(event['status'] in ('completed','failed','interrupted'), 'Unknown turn status')
+                result['status'] = event['status']
+            if event.get('error') is not None:
+                result['error'] = {'message':'PROVIDER_ERROR_CONTENT_OMITTED'}
+            if 'usage' in event:
+                usage = event['usage']
+                _need(isinstance(usage,dict) and all(k in ('input_tokens','output_tokens','cached_input_tokens',
+                      'cache_write_input_tokens','reasoning_output_tokens')
+                      and type(v) is int for k,v in usage.items()), 'Unknown usage structure')
+                result['usage'] = usage
+            return result
+        if kind not in ('item.started','item.updated','item.completed'):
+            return {'type':'invalid_event'}
+        item = event.get('item')
+        _need(isinstance(item,dict), 'Missing item')
+        typ = item.get('type')
+        if typ in ('reasoning','analysis','thinking','redacted'):
+            return {'type':'redacted'}
+        if not _public_metadata(item):
+            return {'type':'invalid_event'}
+        fields = {
+            'agent_message':('id','text'),
+            'command_execution':('id','command','aggregated_output','status','exit_code'),
+            'mcp_tool_call':('id','server','tool','name','status'),
+            'dynamic_tool_call':('id','tool','name','status'),
+            'file_change':('id','status'),
+            'todo_list':('id',), 'web_search':('id',), 'context_compaction':('id',)
+        }
+        _need(typ in fields, 'Unknown provider item')
+        chosen = {'type':typ}
+        for key in fields[typ]:
+            if key not in item:
+                continue
+            value = item[key]
+            if key == 'exit_code':
+                _need(value is None or type(value) is int, 'Invalid exit type')
+                chosen[key] = value
+            else:
+                _need(isinstance(value,str), 'Unknown public field structure')
+                # JSON printed by a tool can itself contain explicitly nonpublic data.
+                if re.search(r'''(?i)["'](?:visibility|channel)["']\s*:\s*["'](?:internal|private|hidden)|["'](?:private|internal|hidden)["']\s*:\s*true''', value):
+                    chosen[key] = '[REDACTED]'
+                else:
+                    chosen[key] = _scrub(value)
+        return {'type':kind,'item':chosen}
+    except (ValueError, TypeError, RecursionError, UnicodeError):
+        return {'type':'invalid_event'}
 
 
 def telemetry(events: list[dict]) -> dict:
@@ -98,6 +175,7 @@ def telemetry(events: list[dict]) -> dict:
     sid = usage = None
     started = final = message = False
     failed = 0
+    external_interaction = False
     for i, event in enumerate(events):
         kind = event.get("type")
         if final or any(k in event for k in ("resumed_from", "forked_from", "parent_thread_id",
@@ -144,6 +222,8 @@ def telemetry(events: list[dict]) -> dict:
                     if re.search(r"\bcodex(?:\.js|\.exe|\.cmd)?\b[^\r\n;|&]{0,200}\b(?:exec|resume|fork)\b",
                                  command, re.I):
                         issues.append("Nested session command")
+                    if re.search(r'(?i)\bdevspace\s+agents\s+(?:run|continue)\b|\bclaude(?:\.exe|\.cmd)?\s+(?:-p|--print)\b|\bopencode\s+run\b', command):
+                        issues.append('Nested agent command')
                     for invocation in TASK_COMMAND.split(command)[1:]:
                         runs = RUN_OPT.findall(re.split(r"[;|&\r\n]", invocation, maxsplit=1)[0])
                         if len(runs) != 1:
@@ -162,6 +242,10 @@ def telemetry(events: list[dict]) -> dict:
                         failed += 1
                     done.add(ident)
             elif typ in ("mcp_tool_call", "dynamic_tool_call"):
+                # A single-stdin observer cannot see human/tool followups, even
+                # when the provider labels the tool lifecycle completed.
+                external_interaction = True
+                issues.append('External tool intervention outside observer coverage')
                 if not isinstance(ident, str) or (kind == "item.started") == (ident in pending_tools):
                     issues.append("Inconsistent tool lifecycle")
                 elif kind == "item.started":
@@ -175,7 +259,9 @@ def telemetry(events: list[dict]) -> dict:
     if not sid or not started or not final or set(commands) != done or pending_tools:
         issues.append("Incomplete thread, turn or command history")
     return {"provider_session_id": sid, "usage": usage, "command_count": len(done),
-            "failed_commands": failed, "task_commands": tasks, "issues": sorted(set(issues))}
+            "failed_commands": failed, "task_commands": tasks,
+            "external_interaction_unobserved": external_interaction,
+            "issues": sorted(set(issues))}
 
 
 def codex_argv(checkout: Path, model: str) -> list[str]:
@@ -377,24 +463,32 @@ def _runtime(root):
             "sandbox": "workspace-write", "reasoning_effort": "high", "browser": "msedge"}
 
 
-def _recipe(root, run, engine, model, task, prompt, timeout):
+def _recipe(root, run, engine, model, task, prompt, timeout, release=None):
     _, checkout = _paths(root, run)
     _need(isinstance(engine, str) and re.fullmatch("[0-9a-f]{40}", engine), "Full frozen commit required")
     argv = codex_argv(checkout, model)
     raw, text, data = _inputs(root, task, prompt)
     limit = time_limit(timeout, data["budget"]["max_seconds"])
     _need(_git(root, "rev-parse", "--verify", engine+"^{commit}").decode().strip() == engine, "Unknown commit")
+    release_proof = None
+    if data['kind'] == 'new_scene':
+        _need(isinstance(release,str) and bool(release), 'Verified held-out release required for new_scene')
+        from .heldout import verify_release
+        release_proof = verify_release(release,data,digest(raw.replace(b'\r\n',b'\n')),engine,root)
+    else:
+        _need(release is None, 'Held-out release only applies to new_scene')
     return {"schema": "khosan.fresh-session/1", "run": run, "engine_commit": engine, "model": model,
             "task": task, "prompt": prompt, "task_id": data["id"], "task_kind": data["kind"],
             "task_sha256": digest(raw.replace(b"\r\n", b"\n")), "task_bytes_sha256": digest(raw),
             "prompt_sha256": digest(text), "timeout": limit, "argv": argv, "runtime": _runtime(root),
+            "heldout_release_file": release, "heldout_release": release_proof,
             "observer_sha256": digest(Path(__file__).read_bytes())}
 
 
 def _spec(root, run):
     stage, checkout = _paths(root, run)
     spec = read_json(project_path(stage, "trial.json"))
-    expected = _recipe(root, run, spec["engine_commit"], spec["model"], spec["task"], spec["prompt"], spec["timeout"])
+    expected = _recipe(root, run, spec["engine_commit"], spec["model"], spec["task"], spec["prompt"], spec["timeout"],spec.get('heldout_release_file'))
     _need(canonical(spec) == canonical(expected), "Changed trial specification, inputs or runtime")
     raw, prompt, task = _inputs(root, spec["task"], spec["prompt"])
     _need(digest(raw) == spec["task_bytes_sha256"] and digest(prompt) == spec["prompt_sha256"], "Input drift")
@@ -409,9 +503,9 @@ def _report_failure(stage, exc):
 
 
 def start(run: str, *, engine: str, model: str, task: str, prompt: str, timeout: int | None = None,
-          root: Path = ROOT) -> dict:
+          release: str | None = None, root: Path = ROOT) -> dict:
     root = root.resolve(strict=True)
-    spec = _recipe(root, run, engine, model, task, prompt, timeout)
+    spec = _recipe(root, run, engine, model, task, prompt, timeout, release)
     stage, checkout = _paths(root, run)
     _need(not checkout.exists(), "Each trial needs a new checkout")
     stage.mkdir(parents=True, exist_ok=False)
@@ -517,7 +611,7 @@ def _attempts(checkout, spec, task, begin, end, issues):
     return rows, native
 
 
-def _summary(stage, checkout, spec, task, observation):
+def _summary(stage, checkout, spec, task, observation, root=ROOT):
     receipt = observation["capture"]
     before, after = observation["before"], observation["after"]
     _need(observation["trial_sha256"] == _hash(spec), "Changed trial identity")
@@ -526,6 +620,12 @@ def _summary(stage, checkout, spec, task, observation):
     raw = path.read_bytes()
     _need(digest(raw) == receipt["provider_transcript_sha256"], "Transcript drift")
     begin, end = _timestamp(receipt["started_utc"]), _timestamp(receipt["finished_utc"])
+    heldout = None
+    if task['kind'] == 'new_scene':
+        from .heldout import verify_release
+        heldout = verify_release(spec['heldout_release_file'],task,spec['task_sha256'],
+                                 spec['engine_commit'],root,not_after_utc=receipt['started_utc'])
+        _need(canonical(heldout)==canonical(spec['heldout_release']), 'Held-out release drift')
     previous, events = begin, []
     lines = raw.splitlines()
     _need(len(lines) == receipt["event_count"] <= MAX_EVENTS, "Incomplete event stream")
@@ -568,7 +668,8 @@ def _summary(stage, checkout, spec, task, observation):
             "engine_commit": spec["engine_commit"], "engine_sha256": before["source_sha256"],
             "dirty_before": before["dirty"], "dirty_after": after["dirty"],
             "task_id": task["id"], "task_kind": task["kind"], "task_sha256": spec["task_sha256"],
-            "prompt_sha256": spec["prompt_sha256"], "environment": environment,
+            "prompt_sha256": spec["prompt_sha256"], "heldout_release":heldout,
+            "environment": environment,
             "environment_sha256": _hash(environment), "observer_record_sha256": _hash(observation),
             "provider_transcript_sha256": digest(raw), "started_utc": receipt["started_utc"],
             "session_wall_seconds": seconds, "within_session_budget": within, "timed_out": receipt["timed_out"],
@@ -576,8 +677,10 @@ def _summary(stage, checkout, spec, task, observation):
             "fresh_session_observed": bool(facts["provider_session_id"] and not issues),
             "complete_observer_record": complete, "attempts": rows, "task_attempt_count": len(rows),
             "first_attempt_success": bool(rows and rows[0]["success"]), "technical_pass": success,
-            "corrective_help": 0, "human_help": 0, "orchestrator_help": 0,
-            "external_record_completeness": "SINGLE_STDIN_NO_HOST_FOLLOWUPS",
+            "corrective_help": None if facts['external_interaction_unobserved'] else 0,
+            "human_help": None if facts['external_interaction_unobserved'] else 0,
+            "orchestrator_help": None if facts['external_interaction_unobserved'] else 0,
+            "external_record_completeness": 'UNOBSERVED_TOOL_INTERVENTION' if facts['external_interaction_unobserved'] else 'SINGLE_STDIN_NO_HOST_FOLLOWUPS',
             "internal_command_retries": "UNKNOWN", "infrastructure_failures": int(bool(failed_host)),
             "unassisted_task_run_success": success, "evidence_rechecked": False, "issues": sorted(set(issues)),
             "human_art_review": "NOT_REVIEWED", "quality_equivalence_proven": False,
@@ -603,7 +706,7 @@ def _worker(run, root=ROOT):
         obs = {"schema": "khosan.fresh-observation/1", "trial_sha256": _hash(spec),
                "before": before, "after": source_state(checkout), "capture": receipt}
         write_json(stage / "observation.json", obs)
-        write_json(stage / "summary.json", _summary(stage, checkout, spec, task, obs))
+        write_json(stage / "summary.json", _summary(stage, checkout, spec, task, obs,root))
     except Exception as exc:
         _report_failure(stage, exc)
         return 2
@@ -640,7 +743,7 @@ def check(run: str, root: Path = ROOT) -> dict:
     obs = read_json(project_path(stage, "observation.json"))
     _need(obs["before"] == read_json(project_path(stage, "before.json")), "Source observation changed")
     stored = read_json(project_path(stage, "summary.json"))
-    row = _summary(stage, checkout, spec, task, obs)
+    row = _summary(stage, checkout, spec, task, obs,root)
     _need(canonical(row) == canonical(stored), "Summary differs from replay")
     return {**row, "evidence_rechecked": row["complete_observer_record"]}
 
@@ -657,6 +760,7 @@ def main(argv=None):
             sub.add_argument("--task", required=True)
             sub.add_argument("--prompt", required=True)
             sub.add_argument("--timeout", type=int)
+            sub.add_argument("--release", help='Verified post-freeze release JSON for new_scene only')
     args = vars(parser.parse_args(argv))
     action = args.pop("action")
     try:

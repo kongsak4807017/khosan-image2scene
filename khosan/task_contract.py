@@ -4,8 +4,10 @@ from copy import deepcopy
 import math
 from pathlib import Path
 import re
+from movie2scene.weave_facade import IDENTIFIER as LODGE_IDENTIFIER
 from .core import ROOT, confined, digest, read_json
 from .evidence import canonical, safe_name
+from .scene_contract import MAX_SCENE_OBJECTS, MAX_SCENE_PARTS, object_pick_ids
 
 ID=re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,63}')
 KINDS={'reproduce_existing','material_only','new_scene'}
@@ -36,10 +38,18 @@ def validate_task(data: dict) -> dict:
         raise ValueError('Explicit bounded manual art rubric required')
     req=data['requirements'];_keys(req,{'required_objects','min_parts','min_sweeps','min_profile_slabs','material_change'},'requirements')
     ids=req['required_objects']
-    if not isinstance(ids,list) or len(ids)>64 or any(not isinstance(x,str) or not ID.fullmatch(x) for x in ids) or len(set(ids))!=len(ids):
-        raise ValueError('Required object IDs must be unique and safe')
-    _integer(req['min_parts'],1,1000,'minimum parts')
-    for key in ('min_sweeps','min_profile_slabs'):_integer(req[key],0,1000,key)
+    if not isinstance(ids,list) or len(ids)>MAX_SCENE_OBJECTS:
+        raise ValueError('Expected a bounded list of required objects')
+    if data['kind']=='reproduce_existing':
+        # The fixed A/B plan uses mixed-case names such as Ground and EntryStair.
+        if any(not isinstance(x,str) or not LODGE_IDENTIFIER.fullmatch(x) for x in ids) or len(set(ids))!=len(ids):
+            raise ValueError('Required object IDs must be unique and safe')
+    else:
+        object_pick_ids(ids)
+    _integer(req['min_parts'],1,MAX_SCENE_PARTS,'minimum parts')
+    for key in ('min_sweeps','min_profile_slabs'):_integer(req[key],0,MAX_SCENE_PARTS,key)
+    if req['min_sweeps']+req['min_profile_slabs']>MAX_SCENE_PARTS:
+        raise ValueError('Sweep and slab requirements exceed the scene part budget')
     inp=data['input_scene']
     if inp is not None:
         _keys(inp,{'path','sha256'},'input scene')
