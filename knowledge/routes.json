@@ -1,0 +1,17 @@
+{
+  "schema": "khosan.knowledge-routes/1",
+  "authority": "AGENTS.md",
+  "scope": "Agent Kit A/B onboarding and portable training; not universal authoring or art certification",
+  "active_entrypoints": ["README.md", "AGENTS.md", "START_HERE.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"],
+  "required_files": ["requirements-agentkit.lock", "khosan/__main__.py", "khosan/core.py", "khosan/starter.py", "khosan/verify.py", "docs/agentkit/CONFLICT_RESOLUTIONS.md", "docs/agentkit/ASSETS.md", "docs/agentkit/HANDOFF.md", "docs/archive/README-pre-agentkit.md", "docs/archive/AGENTS-pre-agentkit.md", "assets/packs/joni-r11-owner.json"],
+  "routes": {
+    "onboarding": ["START_HERE.md", "AGENTS.md", "docs/agentkit/ASSETS.md"],
+    "owner-r11": ["qa_runs/CPP_WEAVE_CONTEXT_R11_NEXT_RUN.md", "assets/packs/joni-r11-owner.json", "pipeline/weave_r11_resume.py"],
+    "curved-wood": ["pipeline/weave_curve_uv_r9.py", "pipeline/weave_surface_r11.py", "runtime/weave/curved_uv_r9.js", "tests/test_weave_curve_uv_native_r10.mjs"],
+    "fibre-shadows": ["pipeline/weave_native_fibre_derivative.py", "pipeline/weave_fibre_lighting_r9.py", "pipeline/weave_surface_r11.py", "qa/weave_r11_probe.py"],
+    "art-review": [".agents/skills/art-director-harness/SKILL.md", ".agents/skills/art-director-harness/references/LEARNED_PATTERNS_LEDGER.json", "docs/agentkit/CONFLICT_RESOLUTIONS.md"],
+    "research": ["research/curated_cpp_styles/UPSTREAM_LICENSE.txt", "research/curated_cpp_styles/recipes/419.json", "research/curated_cpp_styles/recipes/503.json", "research/curated_cpp_styles/recipes/627.json"]
+  },
+  "default_reference_status": "REFERENCE_ONLY_NOT_ACTIVE_COMMANDS",
+  "rules": ["Current scope beats old operational recipes, not scientific content.", "Do not delete knowledge to hide conflicts.", "Do not load all research into the prompt; choose a task route.", "Unknown contradictions require an explicit ruling, never silent loss of a safeguard."]
+}
