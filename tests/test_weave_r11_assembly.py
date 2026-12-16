@@ -59,6 +59,18 @@ class BuildIntegration(ResumeContracts):
         self.assertEqual(digest((self.root/result['html']).read_bytes()),result['html_sha256'])
         self.assertFalse(result['source_geometry_verified_in_browser'])
         self.assertTrue((self.root/'run/build_receipt.json').is_file())
+    def test_build_normalizes_equivalent_root_spelling(self):
+        # Reproduces the same lexical/canonical mismatch as Windows RUNNER~1.
+        # Does not require short-name support or special symlink privileges.
+        self.curve=(self.curve.decode()+source_fixture()).encode()
+        (self.root/'curve.html').write_bytes(self.curve)
+        self.receipt['result_html_sha256']=digest(self.curve);self.dump('curve.json',self.receipt)
+        (self.root/'nested').mkdir()
+        equivalent=self.root/'nested'/'..'
+        result=target.build(equivalent,Path('curve.html'),Path('curve.json'),Path('base'),Path('fib'),Path('run'),module_loader=lambda _:constants())
+        self.assertEqual(result['html'],'run/facade_combined_r11.html')
+        self.assertEqual(digest((self.root/result['html']).read_bytes()),result['html_sha256'])
+
     def test_source_drift_during_assembly_blocks_before_write(self):
         self.curve=(self.curve.decode()+source_fixture()).encode()
         (self.root/'curve.html').write_bytes(self.curve)

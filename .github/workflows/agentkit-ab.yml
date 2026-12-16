@@ -1,6 +1,29 @@
 name: Agent Kit A-B clean-machine acceptance
 on:
   pull_request:
+    paths:
+      - 'khosan/**'
+      - 'pipeline/**'
+      - 'movie2scene/**'
+      - 'runtime/**'
+      - 'tests/**'
+      - 'rag_library/**'
+      - 'research/**'
+      - 'assets/**'
+      - 'knowledge/**'
+      - '.agents/**'
+      - 'requirements*.txt'
+      - 'requirements*.lock'
+      - '.gitattributes'
+      - '.github/**'
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'START_HERE.md'
+      - 'CLAUDE.md'
+      - 'GEMINI.md'
+      - 'docs/agentkit/**'
+      - 'docs/archive/**'
+      - 'docs/production/anime/reference/**'
   workflow_dispatch:
 permissions:
   contents: read

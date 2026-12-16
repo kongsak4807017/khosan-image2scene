@@ -38,6 +38,21 @@ python3.12 -m venv .venv
 
 A new Linux host may additionally need OS browser libraries (`playwright install --with-deps chromium`). That may require administrator permission; do not auto-elevate or modify system dependencies without permission. First installation downloads packages/browser. After setup, demo/verify need no external provider or owner media. `requirements-agentkit.lock` pins the complete mandatory Python dependency set of this profile; it is not a universal wheel-hash or GPU-driver lock. Do not silently upgrade a missing version.
 
+### Restricted Windows TEMP / fully local browser cache
+
+In the actual DevSpace clean-clone test, the first browser install could not create a directory in the system TEMP (`EPERM`). No privilege escalation was used. The following project-local alternative was verified. Run these in the same PowerShell session before browser installation AND later browser verification:
+
+```powershell
+New-Item -ItemType Directory -Force workspace/install-tmp | Out-Null
+$env:TEMP = (Resolve-Path workspace/install-tmp).Path
+$env:TMP = $env:TEMP
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location).Path 'workspace/browser-install'
+& $py -m playwright install chromium
+if ($LASTEXITCODE -ne 0) { throw 'Local browser install failed' }
+```
+
+These variables affect this shell/session, not global Windows settings. In a new shell set the same local cache variable again before `verify`, or explicitly select an installed browser channel. Do not silently substitute an unrecorded browser. Workspace installation caches are ignored by Git and contain no owner assets.
+
 ## 3. Build a NEW training run
 
 Use the venv Python for all commands. On Windows the commands below become `& $py -B -m ...`; on Linux use `.venv/bin/python -B -m ...`.

@@ -296,6 +296,9 @@ def write_json_exclusive(path: Path, data: dict):
 
 def build(root: Path, curve: Path, receipt: Path, base: Path, fibres: Path, run: Path,
           *, module_loader=None) -> dict:
+    # Match confined()/inspect_inputs(): Windows short names and lexical aliases
+    # must use the same canonical root before producing relative receipt paths.
+    root = Path(root).resolve(strict=True)
     dest = validate_output(root, run, [confined(root, p) for p in (curve, receipt, base, fibres)])
     info = inspect_inputs(root, curve, receipt, base, fibres)
     native, lighting = (module_loader or load_source_modules)(root)
