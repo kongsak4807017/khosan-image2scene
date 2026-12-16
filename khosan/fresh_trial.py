@@ -96,6 +96,29 @@ def _public_metadata(row: dict) -> bool:
     return True
 
 
+def _nonpublic_json(value) -> bool:
+    if isinstance(value,dict):
+        return not _public_metadata(value) or any(_nonpublic_json(v) for v in value.values())
+    if isinstance(value,list):
+        return any(_nonpublic_json(v) for v in value)
+    return False
+
+
+def _public_string(value: str) -> str:
+    # Command stdout can contain structured provider events or nested metadata.
+    # Apply the same visibility policy recursively, not a second weaker policy.
+    for line in (value, *value.splitlines()):
+        try:
+            parsed=json.loads(line)
+        except (ValueError,RecursionError):
+            continue
+        if _nonpublic_json(parsed):
+            return '[REDACTED]'
+    if re.search(r'''(?i)["'](?:private|internal|hidden|confidential)["']\s*:\s*true|["']public["']\s*:\s*false|["'](?:visibility|channel)["']\s*:\s*["'](?:internal|private|hidden|secret)''',value):
+        return '[REDACTED]'
+    return _scrub(value)
+
+
 def public_event(raw: bytes) -> dict:
     """Persist only an explicit public wire allowlist, never opaque provider metadata.
 
@@ -159,10 +182,7 @@ def public_event(raw: bytes) -> dict:
             else:
                 _need(isinstance(value,str), 'Unknown public field structure')
                 # JSON printed by a tool can itself contain explicitly nonpublic data.
-                if re.search(r'''(?i)["'](?:visibility|channel)["']\s*:\s*["'](?:internal|private|hidden)|["'](?:private|internal|hidden)["']\s*:\s*true''', value):
-                    chosen[key] = '[REDACTED]'
-                else:
-                    chosen[key] = _scrub(value)
+                chosen[key] = _public_string(value)
         return {'type':kind,'item':chosen}
     except (ValueError, TypeError, RecursionError, UnicodeError):
         return {'type':'invalid_event'}
@@ -222,7 +242,7 @@ def telemetry(events: list[dict]) -> dict:
                     if re.search(r"\bcodex(?:\.js|\.exe|\.cmd)?\b[^\r\n;|&]{0,200}\b(?:exec|resume|fork)\b",
                                  command, re.I):
                         issues.append("Nested session command")
-                    if re.search(r'(?i)\bdevspace\s+agents\s+(?:run|continue)\b|\bclaude(?:\.exe|\.cmd)?\s+(?:-p|--print)\b|\bopencode\s+run\b', command):
+                    if re.search(r'(?i)\bdevspace(?:\.exe|\.cmd|\.bat|\.ps1)?\s+agents\s+(?:run|continue)\b|\bclaude(?:\.exe|\.cmd|\.bat|\.ps1)?\s+(?:-p|--print)\b|\bopencode(?:\.exe|\.cmd|\.bat|\.ps1)?\s+run\b', command):
                         issues.append('Nested agent command')
                     for invocation in TASK_COMMAND.split(command)[1:]:
                         runs = RUN_OPT.findall(re.split(r"[;|&\r\n]", invocation, maxsplit=1)[0])
@@ -662,8 +682,9 @@ def _summary(stage, checkout, spec, task, observation, root=ROOT):
         issues.append("Session budget exceeded")
     complete = not issues
     success = complete and rows[-1]["success"]
-    environment = {**spec["runtime"], "native": native}
-    return {"schema": "khosan.trial-summary/1", "provider": "openai", "model": spec["model"],
+    effective_budget = {**task['budget'],'max_seconds':spec['timeout']}
+    environment = {**spec["runtime"], "native": native, 'effective_budget':effective_budget}
+    return {"schema": "khosan.trial-summary/1", 'effective_budget':effective_budget, "provider": "openai", "model": spec["model"],
             "model_identity_scope": "REQUESTED_WITH_RUNTIME_PREFLIGHT_NOT_SERVER_ATTESTED",
             "engine_commit": spec["engine_commit"], "engine_sha256": before["source_sha256"],
             "dirty_before": before["dirty"], "dirty_after": after["dirty"],

@@ -16,8 +16,16 @@
     {"finding":"Task requirements could exceed supported grammar", "repair":"Align IDs/512-part bounds with generic scene compiler while retaining legitimate A/B historical identifiers"},
     {"finding":"Reserved native picking background mismatch", "repair":"Reserve both 0xfafa7f and 0xfafa80 for object and part IDs"}
   ],
+  "second_independent_review": {
+    "host_id":"agt_34033278",
+    "reviewed_commit":"ac025917adbecd5655151210b0af13eba5edc916",
+    "confirmed_repairs":"Trusted regeneration, scoped manual replay, held-out binding, counters, material masks and reserved picks",
+    "followups_reproduced_and_fixed":["Nested JSON public:false/confidential:true uses the same recursive visibility filter", "Executable suffixes on nested agent launch commands are recognized", "Windows extraction replacement characters <>\"|?* are rejected", "Material requirement IDs follow the actual lowercase scene grammar", "Effective deadlines and attempt/help budgets are bound into environment and compared explicitly"],
+    "parent_additional_fix":"Incomplete benchmark comparison returns failure exit rather than exit 0",
+    "tdd":"New regression cases observed failing before fixes, then passing; synthetic material fixtures renamed to valid lowercase without loosening invariants"
+  },
   "implementation_workers": ["agt_5014abad", "agt_514b2347", "agt_707cd510"],
-  "parent_tests_observed": {"portable_root_tests":280,"failures":0,"errors":0,"skips":0,"docs_check":"PASS","diff_check":"PASS"},
+  "parent_tests_observed": {"portable_root_tests":286,"failures":0,"errors":0,"skips":0,"docs_check":"PASS","diff_check":"PASS","movie2scene_passed":40,"node_passed":38,"distinct_cases":364},
   "original_owner_test_files_changed": false,
   "unavailable_owner_modules_not_passes": ["test_cpp_weave_context.py","test_cpp_weave_r8.py","test_cpp_weave_r8_closeout.py","test_weave_texture_intelligence.py"],
   "limits": ["Offline replay checks trusted executable build identity and capture consistency, not cryptographic authenticity of a malicious replacement of every observer record", "Held-out release proves separation from the pinned repository's known task fixtures, not from model training data", "Actual scored trials and final hosted CI are separate from these tests", "Human art and production approvals remain absent"],

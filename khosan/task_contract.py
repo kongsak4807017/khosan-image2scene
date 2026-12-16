@@ -7,7 +7,7 @@ import re
 from movie2scene.weave_facade import IDENTIFIER as LODGE_IDENTIFIER
 from .core import ROOT, confined, digest, read_json
 from .evidence import canonical, safe_name
-from .scene_contract import MAX_SCENE_OBJECTS, MAX_SCENE_PARTS, object_pick_ids
+from .scene_contract import MAX_SCENE_OBJECTS, MAX_SCENE_PARTS, IDENTIFIER as SCENE_IDENTIFIER, object_pick_ids
 
 ID=re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,63}')
 KINDS={'reproduce_existing','material_only','new_scene'}
@@ -70,7 +70,7 @@ def validate_task(data: dict) -> dict:
 
 def validate_material_change(change: dict) -> dict:
     _keys(change,{'name','values'},'material_change')
-    if not isinstance(change['name'],str) or not ID.fullmatch(change['name']):raise ValueError('Invalid material identity')
+    if not isinstance(change['name'],str) or not SCENE_IDENTIFIER.fullmatch(change['name']):raise ValueError('Invalid material identity')
     values=change['values']
     if not isinstance(values,dict) or not values or not set(values)<={'roughness','metallic','albedo_linear'}:
         raise ValueError('Only explicit PBR values may change')

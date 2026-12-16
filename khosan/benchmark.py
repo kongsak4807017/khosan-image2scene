@@ -263,7 +263,7 @@ def _derive(stage, spec, task, events, rows, native):
     budget = task['budget']
     within = (0 < elapsed <= budget['max_seconds'] and len(rows) <= budget['max_attempts']
               and counts['corrective_help'] <= budget['max_corrective_help'])
-    environment = {**spec['environment'], 'native':native}
+    environment = {**spec['environment'], 'native':native, 'effective_budget':budget}
     complete = attested and transcript_sha is not None
     success = rows[-1]['success'] and within
     # The original evidence helper counted only corrective help per actor.
@@ -279,6 +279,7 @@ def _derive(stage, spec, task, events, rows, native):
             'all_help_events':len(help_rows),
             'infrastructure_failures':counts['infrastructure_failures'], 'first_attempt_success':rows[0]['success'],
             'technical_pass':success, 'within_session_budget':within, 'session_wall_seconds':elapsed,
+            'effective_budget':budget,
             'finished_utc':final['recorded_utc'], 'environment':environment,
             'environment_sha256':digest(canonical(environment)), 'provider_transcript_sha256':transcript_sha,
             'complete_observer_record':complete, 'external_record_completeness':'OBSERVER_ATTESTED' if attested else 'NOT_ATTESTED',
@@ -356,7 +357,7 @@ def compare_rows(rows: list[dict]) -> dict:
     issues = []
     seen_sessions, seen_results, seen_bundles = set(), set(), set()
     release = None
-    if not isinstance(rows,list) or not rows:return {'cross_provider_evidence_complete':False,'quality_equivalence_proven':False,'issues':['No trial records']}
+    if not isinstance(rows,list) or not rows:return {'technical_pass':False,'cross_provider_evidence_complete':False,'quality_equivalence_proven':False,'issues':['No trial records']}
     providers=sorted({r.get('provider') for r in rows if isinstance(r,dict) and isinstance(r.get('provider'),str)})
     systems=sorted({(r.get('provider'),r.get('model')) for r in rows if isinstance(r,dict)
                     and isinstance(r.get('provider'),str) and isinstance(r.get('model'),str)})
@@ -390,6 +391,12 @@ def compare_rows(rows: list[dict]) -> dict:
         if type(row.get('corrective_help')) is not int or row['corrective_help']<0:issues.append('Invalid help count')
         elapsed=row.get('session_wall_seconds')
         if type(elapsed) not in (int,float) or not 0 < elapsed < math.inf:issues.append('Session timing missing')
+        budget=row.get('effective_budget')
+        if (not isinstance(budget,dict) or set(budget)!={'max_seconds','max_attempts','max_corrective_help'}
+                or any(type(budget[k]) is not int for k in budget)
+                or not 1<=budget['max_seconds']<=3600 or not 1<=budget['max_attempts']<=10
+                or not 0<=budget['max_corrective_help']<=10):
+            issues.append('Missing or invalid effective trial budget')
         attempts=row.get('attempts')
         if not isinstance(attempts,list) or not attempts:issues.append('No attempt evidence');continue
         count = row.get('task_attempt_count',len(attempts))
@@ -417,8 +424,12 @@ def compare_rows(rows: list[dict]) -> dict:
         for field in ('task_sha256','prompt_sha256','environment_sha256'):
             values={r.get(field) for r in subset if isinstance(r.get(field),str)}
             if len(values)!=1:issues.append(kind+': '+field+' differs/missing')
+        budgets={canonical(r.get('effective_budget')) for r in subset}
+        if len(budgets)!=1:issues.append(kind+': effective budget differs')
     complete=not issues
-    return {'schema':'khosan.handoff-pilot-comparison/1','providers':providers,'rows':rows,'issues':sorted(set(issues)),
+    return {'schema':'khosan.handoff-pilot-comparison/1',
+            'technical_pass':bool(complete and all(r.get('technical_pass') is True for r in rows)),
+            'providers':providers,'rows':rows,'issues':sorted(set(issues)),
             'systems':[{'provider':p,'model':m} for p,m in systems],
             'cross_system_evidence_complete':complete,
             'cross_model_evidence_complete':bool(complete and len(known_models)>=2),

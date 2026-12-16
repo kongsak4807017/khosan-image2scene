@@ -25,7 +25,7 @@ def canonical(value) -> bytes:
 
 
 def safe_name(name: str) -> str:
-    if not isinstance(name,str) or not name or len(name)>240 or '\\' in name or ':' in name:
+    if not isinstance(name,str) or not name or len(name)>240 or any(c in name for c in '\\:<>"|?*'):
         raise ValueError('Evidence member requires a portable relative POSIX name')
     p=PurePosixPath(name)
     if p.is_absolute() or any(x in ('','.','..') for x in name.split('/')):

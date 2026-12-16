@@ -91,15 +91,15 @@ class TaskContracts(unittest.TestCase):
         c=self.api();d=task('material_only')
         with self.assertRaises(ValueError):c.validate_task(d)
         d['input_scene']={'path':'examples/scenes/base.json','sha256':'a'*64}
-        d['requirements']['material_change']={'name':'Timber','values':{'roughness':0.8}}
+        d['requirements']['material_change']={'name':'timber','values':{'roughness':0.8}}
         self.assertEqual(c.validate_task(d)['kind'],'material_only')
 
     def test_material_only_accepts_exact_change_but_not_camera_or_profile_changes(self):
         c=self.api()
-        base={'id':'scene','materials':{'Timber':{'roughness':0.3,'albedo_linear':[0.2,0.1,0.1]}},
-              'objects':[{'id':'Bench'}],'cameras':[{'eye_cm':[10,0,4]}],'art_profile':'natural_daylight_v1'}
-        change={'name':'Timber','values':{'roughness':0.8}}
-        after=copy.deepcopy(base);after['materials']['Timber']['roughness']=0.8
+        base={'id':'scene','materials':{'timber':{'roughness':0.3,'albedo_linear':[0.2,0.1,0.1]}},
+              'objects':[{'id':'bench'}],'cameras':[{'eye_cm':[10,0,4]}],'art_profile':'natural_daylight_v1'}
+        change={'name':'timber','values':{'roughness':0.8}}
+        after=copy.deepcopy(base);after['materials']['timber']['roughness']=0.8
         self.assertTrue(c.material_only_diff(base,after,change)['passed'])
         after['cameras'][0]['eye_cm'][0]=11
         self.assertFalse(c.material_only_diff(base,after,change)['passed'])
@@ -113,11 +113,11 @@ class TaskContracts(unittest.TestCase):
         with self.assertRaises(ValueError):c.validate_material_change({'name':'timber','values':{'roughness':10**400}})
 
     def test_noop_material_change_fails(self):
-        c=self.api();base={'materials':{'Timber':{'roughness':0.8}}}
-        self.assertFalse(c.material_only_diff(base,copy.deepcopy(base),{'name':'Timber','values':{'roughness':0.8}})['passed'])
+        c=self.api();base={'materials':{'timber':{'roughness':0.8}}}
+        self.assertFalse(c.material_only_diff(base,copy.deepcopy(base),{'name':'timber','values':{'roughness':0.8}})['passed'])
 
     def test_task_path_injection_rejected(self):
-        c=self.api();d=task('material_only');d['requirements']['material_change']={'name':'Wood','values':{'roughness':0.8}}
+        c=self.api();d=task('material_only');d['requirements']['material_change']={'name':'wood','values':{'roughness':0.8}}
         for path in ('../secret','C:\\secret','a:stream','/tmp/a'):
             d['input_scene']={'path':path,'sha256':'a'*64}
             with self.subTest(path=path),self.assertRaises(ValueError):c.validate_task(d)

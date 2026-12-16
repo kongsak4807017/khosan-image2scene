@@ -22,7 +22,9 @@ def observed_row(provider,kind):
             'technical_pass':True,'fresh_session_observed':True,'complete_observer_record':True,
             'evidence_rechecked':True,'corrective_help':0,'first_attempt_success':True,
             'started_utc':'2026-12-16T08:00:00+00:00',
-            'session_wall_seconds':45.0,'attempts':[{'success':True,'result_sha256':fingerprint,'bundle_sha256':fingerprint}]}
+            'session_wall_seconds':45.0,
+            'effective_budget':{'max_seconds':1200,'max_attempts':3,'max_corrective_help':2},
+            'attempts':[{'success':True,'result_sha256':fingerprint,'bundle_sha256':fingerprint}]}
     if kind=='new_scene':
         row['heldout_release']={'release_sha256':'7'*64,'engine_commit':'a'*40,'task_sha256':'3'*64,
                                 'released_utc':'2026-12-16T07:59:00+00:00','independently_rechecked':True}
