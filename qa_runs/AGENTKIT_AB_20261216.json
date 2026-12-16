@@ -1,0 +1,101 @@
+{
+  "schema": "khosan.agentkit-ab-verification/1",
+  "date": "2026-12-16",
+  "approved_scope": ["A_CANONICAL_ONBOARDING", "B_PORTABLE_STARTER"],
+  "status": "AB_VERIFIED_CLEAN_CLONE_AND_WINDOWS_LINUX_CI",
+  "source_commit_tested": "297ae4a0b6e6b340fb1fa1d5d0381c35bf871139",
+  "base_commit": "cdfdad45188a2695d7f2967c944cb66033f9d819",
+  "branch": "feature/agent-kit-ab-20261216",
+  "pull_request": 10,
+  "working_tree_clean_before_and_after": true,
+  "acceptance_method": "Fresh Git clone into separate directory; new venv; pip --no-cache-dir; new Chromium download into project-local cache; no owner inputs copied",
+  "environment": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "python": "3.12.10",
+    "node": "24.20.0",
+    "browser": "Chromium 159.0.8154.6 / Playwright build 1255",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dependency_install": "PASS_PINNED_VENV",
+    "pip_check": "PASS_NO_BROKEN_REQUIREMENTS",
+    "used_existing_owner_cache": false,
+    "initial_install_requires_network": true,
+    "native_capture_external_requests": 0
+  },
+  "tests": {
+    "portable_root": {"discovered": 132, "passed": 129, "skipped": 3, "errors": 0, "failures": 0},
+    "movie2scene_checked_in": {"passed": 40, "skipped": 0, "working_directory": "repository_root"},
+    "node_native_uv_and_anime_cpu": {"passed": 38, "skipped": 0},
+    "completed_distinct_passes": 207,
+    "skipped_cases": [
+      "test_symlink_escape_rejected_when_supported: Host does not permit symlinks",
+      "test_metadata_symlink_cannot_escape_project: Symlinks unavailable",
+      "test_symlink_source_cannot_escape_root: Symlink creation is unavailable"
+    ],
+    "excluded_owner_modules_not_passes": ["test_cpp_weave_context.py", "test_cpp_weave_r8.py", "test_cpp_weave_r8_closeout.py", "test_weave_texture_intelligence.py"],
+    "owner_test_files_modified": false,
+    "note": "Portable profile explicitly excludes the owner-dependent modules. The all profile retains their original strict checks and fails without private source photographs. Earlier global-environment runs had no symlink skips; their counts are not added."
+  },
+  "native_starter": {
+    "run": "workspace/runs/clean02",
+    "scene": "training-lodge-not-joni",
+    "source_parts": 199,
+    "material_bindings": 66,
+    "python_reference_roots": 4096,
+    "reference_photographs": 0,
+    "six_authored_views": true,
+    "png_artifacts": 14,
+    "technical_pass": true,
+    "vertices": 81900,
+    "indices": 120492,
+    "geometry_and_ownership_identical_to_training_baseline": true,
+    "loop_frame_0_equals_120": true,
+    "js_errors": 0,
+    "console_errors": 0,
+    "gl_errors": 0,
+    "changed_pixels_gt8": {"motion": 31315, "no_cast": 2630, "no_receive": 778, "no_pbr": 17721, "no_fibres": 51391},
+    "html_sha256": "e09c37dd6105ec5c4591b7e47d51fda9361c87a23b6d94aae13b32cafc65faca",
+    "build_receipt_sha256": "79fe7f79c2177ff3845f5527b8a8d80b6472f3d99d49e532d32bd85b11164fad",
+    "native_report_sha256": "c1ea3461dc33596e4e605c9401939f12f21d90e8b4b194728807edffeb27e479",
+    "before_after_windows_path_fix_pngs_identical": 14,
+    "images_inspected": ["clean02/qa/view_0.png", "clean01/qa/full.png", "clean01/qa/view_3.png", "ab-dev01/qa/view_0.png"],
+    "cpp20_parity_verified": false,
+    "hardware_performance_verified": false,
+    "human_art_approval": "NOT_REVIEWED"
+  },
+  "knowledge_review": {
+    "tracked_text_inventory_at_code_commit": 42,
+    "exact_duplicate_text_groups": 0,
+    "legacy_workflow_mention_candidates": 6,
+    "known_operational_conflict_rulings": 12,
+    "research_files_deleted": 0,
+    "historic_root_documents": "Immutable Git commit/blob pointers, NOT duplicate editable full-text snapshots",
+    "semantic_review_of_all_accumulated_local_knowledge_complete": false
+  },
+  "initial_failures_retained_in_record": [
+    "Full root discovery: four original owner-image setUpClass errors; private photos not bundled",
+    "Historical Movie2Scene cwd instruction: four package import errors; actual Git source needs repository-root invocation",
+    "Broad text normalization made four legacy CRLF files appear dirty; fixed by restricting attributes to new A/B paths",
+    "First Playwright install failed on system TEMP permissions; project-local TEMP/cache succeeded without elevation",
+    "CI 49709484652: Linux succeeded, Windows exposed R11 short/long TEMP-path mismatch; fixed canonical root, added a failing-then-passing alias regression and strengthened race test to assert mutation was executed"
+  ],
+  "remote_ci": {
+    "run_id": 49710541042,
+    "head_sha": "297ae4a0b6e6b340fb1fa1d5d0381c35bf871139",
+    "status": "COMPLETED",
+    "conclusion": "SUCCESS",
+    "jobs": [
+      {"os": "windows-latest", "job_id": 153129762393, "conclusion": "SUCCESS", "portable_root_passed": 132, "movie2scene_passed": 40, "node_passed": 38, "skipped": 0, "native_smoke": "PASS"},
+      {"os": "ubuntu-latest", "job_id": 153129762904, "conclusion": "SUCCESS", "portable_root_passed": 132, "movie2scene_passed": 40, "node_passed": 38, "skipped": 0, "native_smoke": "PASS"}
+    ],
+    "distinct_tests_per_os": 210,
+    "same_tests_on_two_platforms_not_420_unique_cases": true,
+    "evidence_artifacts_uploaded": true,
+    "nonblocking_warning": "Pinned Actions use Node20 metadata; GitHub ran them on Node24 and emitted a deprecation notice. Workflow completed successfully. A future Actions major upgrade is not falsely claimed here."
+  },
+  "limits": ["A/B training smoke is not all seven production gates", "Owner manifest is explicitly a required subset, not a complete distributable owner pack", "Current branch still requires repository access; main is not automatically updated", "Tool adapters are routing files, not proof of all hosts auto-loading them", "Generic authoring C and comparative AI quality D are outside scope"],
+  "original_production_checkout_modified": false,
+  "main_merged": false,
+  "production_approved": false,
+  "auto_publish": false
+}
